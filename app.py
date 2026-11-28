@@ -1,10 +1,16 @@
-
 import streamlit as st
 from pypdf import PdfReader
 from pathlib import Path
 from io import BytesIO
 from ia import gerar_resposta
 from biblioteca import listar_materiais, ler_material
+from conversa import (
+    iniciar_conversa,
+    adicionar_mensagem,
+    obter_historico,
+    limpar_conversa,
+    exibir_conversa
+)
 
 st.set_page_config(
     page_title="Professor IA",
@@ -27,6 +33,9 @@ DISCIPLINAS = [
 ]
 
 materiais = sorted(PASTA.glob("*/*.pdf"))
+
+# Inicialização da memória
+iniciar_conversa()
 
 # Menu lateral
 st.sidebar.title("🎓 Professor IA")
@@ -71,6 +80,7 @@ if pagina == "Início":
 
     if st.button("Iniciar estudos"):
         st.success(f"Disciplina selecionada: {disciplina}")
+
 
 # Biblioteca
 elif pagina == "Meus materiais":
@@ -177,9 +187,9 @@ elif pagina == "Meus materiais":
                 st.error(f"Erro ao ler material: {erro}")
 
 
-# Sala de aula
+# Sala de aula conversacional
 elif pagina == "Sala de aula":
-    st.title("🧠 Sala de aula inteligente")
+    st.title("🎓 Professor IA")
     st.caption("Seu professor particular de Economia")
 
     disciplina = st.selectbox(
@@ -212,30 +222,77 @@ elif pagina == "Sala de aula":
             horizontal=True
         )
 
-        pergunta = st.text_area(
-            "O que você deseja aprender?",
-            placeholder="Exemplo: explique a maximização do lucro na concorrência perfeita.",
-            height=120
+        # Identificar a sessão de estudos
+        sessao_atual = (
+            disciplina,
+            str(material)
         )
 
-        if st.button("Consultar professor", type="primary"):
+        # Evitar misturar assuntos e materiais
+        if st.session_state.get("sessao_estudos") != sessao_atual:
+            limpar_conversa()
+            st.session_state["sessao_estudos"] = sessao_atual
 
-            if not pergunta.strip():
-                st.warning("Digite uma pergunta.")
+        # Botão de nova conversa
+        if st.button("➕ Nova conversa"):
+            limpar_conversa()
+            st.rerun()
 
-            else:
-                st.session_state.pop("ultima_aula", None)
+        st.divider()
+
+        # Mensagem inicial
+        if not obter_historico():
+            with st.chat_message("assistant"):
+                st.markdown(
+                    f"""
+Olá! Sou seu professor particular de **{disciplina}**.
+
+Vamos estudar utilizando o seguinte material:
+
+📚 **{material.name}**
+
+Você pode pedir explicações, resolver exercícios,
+revisar conceitos ou aprofundar um assunto.
+
+**O que vamos aprender hoje?**
+"""
+                )
+
+        # Mostrar as mensagens anteriores
+        exibir_conversa()
+
+        # Campo de conversa
+        pergunta = st.chat_input(
+            "Digite sua pergunta ao professor..."
+        )
+
+        if pergunta and pergunta.strip():
+
+            # Recuperar o histórico anterior
+            historico = obter_historico()
+
+            with st.chat_message("user"):
+                st.markdown(pergunta)
+
+            with st.chat_message("assistant"):
 
                 try:
-                    with st.spinner("O professor está preparando sua resposta..."):
+                    with st.spinner(
+                        "O professor está preparando sua resposta..."
+                    ):
 
                         contexto = ler_material(material)
 
                         if not contexto.strip():
-                            st.warning("O material não possui texto extraível.")
+                            st.warning(
+                                "O material não possui texto extraível."
+                            )
 
                         elif len(contexto) > 100000:
-                            st.warning("Material muito extenso para esta versão. Selecione um PDF menor.")
+                            st.warning(
+                                "Material muito extenso para esta versão. "
+                                "Selecione um PDF menor."
+                            )
 
                         else:
                             instrucao = f"""
@@ -248,35 +305,56 @@ Indique as páginas que fundamentam a resposta.
 Não invente referências.
 Explique os cálculos passo a passo.
 Apresente as fórmulas em LaTeX.
+Utilize $ para fórmulas em linha.
+Utilize $$ para fórmulas em destaque.
 Diferencie o material de conhecimentos complementares.
+Considere as mensagens anteriores.
+Evite repetir conteúdos desnecessariamente.
 
 Solicitação do aluno:
 {pergunta}
 """
 
                             resposta = gerar_resposta(
-                                instrucao,
-                                contexto
+                                pergunta=instrucao,
+                                contexto=contexto,
+                                historico=historico
                             )
 
-                            st.session_state["ultima_aula"] = {
-                                "material": str(material),
-                                "modo": modo,
-                                "resposta": resposta
-                            }
+                            if resposta and resposta.strip():
+                                st.markdown(resposta)
 
-                except Exception:
+                                # Salvar a conversa na memória
+                                adicionar_mensagem(
+                                    "user",
+                                    pergunta
+                                )
+
+                                adicionar_mensagem(
+                                    "assistant",
+                                    resposta
+                                )
+
+                            else:
+                                st.warning(
+                                    "O professor não retornou uma resposta. "
+                                    "Tente novamente."
+                                )
+
+                except Exception as erro:
                     st.error(
                         "Não foi possível gerar a resposta. "
                         "Verifique a conexão e a disponibilidade da API."
                     )
+                    st.exception(erro)
 
-        aula = st.session_state.get("ultima_aula")
+                    codigo = getattr(erro, "code", None)
 
-        if aula and aula["material"] == str(material) and aula["modo"] == modo:
-            st.divider()
-            st.subheader("🎓 Professor IA")
-            st.markdown(aula["resposta"])
+                    if codigo == 429:
+                        st.warning(
+                            "Limite de utilização da API atingido. "
+                            "Aguarde e tente novamente."
+                        )
 
 
 # Exercícios
@@ -284,10 +362,12 @@ elif pagina == "Exercícios":
     st.title("📝 Exercícios")
     st.info("Aqui serão gerados exercícios personalizados.")
 
+
 # Revisão
 elif pagina == "Revisão inteligente":
     st.title("🔄 Revisão inteligente")
     st.info("Aqui você poderá revisar suas dificuldades.")
+
 
 # Desempenho
 elif pagina == "Meu desempenho":
