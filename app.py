@@ -3,6 +3,8 @@ import streamlit as st
 from pypdf import PdfReader
 from pathlib import Path
 from io import BytesIO
+from ia import gerar_resposta
+from biblioteca import listar_materiais, ler_material
 
 st.set_page_config(
     page_title="Professor IA",
@@ -174,10 +176,108 @@ elif pagina == "Meus materiais":
             except Exception as erro:
                 st.error(f"Erro ao ler material: {erro}")
 
+
 # Sala de aula
 elif pagina == "Sala de aula":
-    st.title("🧠 Sala de aula")
-    st.info("A inteligência artificial será integrada na próxima etapa.")
+    st.title("🧠 Sala de aula inteligente")
+    st.caption("Seu professor particular de Economia")
+
+    disciplina = st.selectbox(
+        "Selecione a disciplina",
+        DISCIPLINAS
+    )
+
+    arquivos = listar_materiais(disciplina)
+
+    if not arquivos:
+        st.warning(
+            "Nenhum material cadastrado nesta disciplina."
+        )
+
+    else:
+        material = st.selectbox(
+            "Material de referência",
+            arquivos,
+            format_func=lambda arquivo: arquivo.name
+        )
+
+        modo = st.radio(
+            "Modo de aprendizagem",
+            [
+                "Aula completa",
+                "Tirar dúvidas",
+                "Resolver exercícios",
+                "Revisão para prova"
+            ],
+            horizontal=True
+        )
+
+        pergunta = st.text_area(
+            "O que você deseja aprender?",
+            placeholder="Exemplo: explique a maximização do lucro na concorrência perfeita.",
+            height=120
+        )
+
+        if st.button("Consultar professor", type="primary"):
+
+            if not pergunta.strip():
+                st.warning("Digite uma pergunta.")
+
+            else:
+                st.session_state.pop("ultima_aula", None)
+
+                try:
+                    with st.spinner("O professor está preparando sua resposta..."):
+
+                        contexto = ler_material(material)
+
+                        if not contexto.strip():
+                            st.warning("O material não possui texto extraível.")
+
+                        elif len(contexto) > 100000:
+                            st.warning("Material muito extenso para esta versão. Selecione um PDF menor.")
+
+                        else:
+                            instrucao = f"""
+Disciplina: {disciplina}
+Modo de aprendizagem: {modo}
+Material: {material.name}
+
+Priorize o material fornecido.
+Indique as páginas que fundamentam a resposta.
+Não invente referências.
+Explique os cálculos passo a passo.
+Apresente as fórmulas em LaTeX.
+Diferencie o material de conhecimentos complementares.
+
+Solicitação do aluno:
+{pergunta}
+"""
+
+                            resposta = gerar_resposta(
+                                instrucao,
+                                contexto
+                            )
+
+                            st.session_state["ultima_aula"] = {
+                                "material": str(material),
+                                "modo": modo,
+                                "resposta": resposta
+                            }
+
+                except Exception:
+                    st.error(
+                        "Não foi possível gerar a resposta. "
+                        "Verifique a conexão e a disponibilidade da API."
+                    )
+
+        aula = st.session_state.get("ultima_aula")
+
+        if aula and aula["material"] == str(material) and aula["modo"] == modo:
+            st.divider()
+            st.subheader("🎓 Professor IA")
+            st.markdown(aula["resposta"])
+
 
 # Exercícios
 elif pagina == "Exercícios":
