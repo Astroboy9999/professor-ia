@@ -519,3 +519,20 @@ Os resultados correspondem aos cenários específicos utilizados durante a valid
 Versão funcional validada em ambiente local, com 46 verificações automatizadas aprovadas e integração gráfica operacional.
 
 Publicação e validação no Streamlit Cloud pendentes.
+## Versao 0.8 - Sistema Inteligente de Exercicios
+
+- Geracao de exercicios fundamentados nos materiais academicos.
+- Selecao de assunto, dificuldade e tipo de questao.
+- Correcao automatica de questoes objetivas.
+- Correcao discursiva com feedback pedagogico.
+- Gabarito e resolucao comentada.
+- Indicadores de aproveitamento.
+- Preservacao dos resultados durante a sessao.
+- 11 novos testes unitarios.
+
+### Limitacoes conhecidas
+
+- Resultados ainda nao possuem armazenamento permanente.
+- Notas discursivas dependem da avaliacao da IA.
+- Correcao matematica ainda requer validacao funcional.
+- Gabaritos gerados pela IA podem conter erros.

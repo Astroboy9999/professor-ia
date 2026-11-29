@@ -3,6 +3,7 @@ from pypdf import PdfReader
 from pathlib import Path
 from io import BytesIO
 from ia import gerar_resposta
+from exercicios import exibir_exercicios
 import matplotlib.pyplot as plt
 
 from graficos import (
@@ -149,7 +150,7 @@ if pagina == "Início":
 
     col1.metric("Disciplinas", len(disciplinas_ativas))
     col2.metric("Materiais", len(materiais))
-    col3.metric("Exercícios", 0)
+    col3.metric("Exercícios respondidos", len(st.session_state.get("resultados_exercicios", [])))
 
     st.divider()
 
@@ -478,8 +479,10 @@ Solicitação do aluno:
 
 # Exercícios
 elif pagina == "Exercícios":
-    st.title("📝 Exercícios")
-    st.info("Aqui serão gerados exercícios personalizados.")
+    exibir_exercicios(
+        DISCIPLINAS, listar_materiais, ler_material, dividir_material,
+        recuperar_fragmentos, montar_contexto_rag, gerar_resposta
+    )
 
 
 # Revisão
