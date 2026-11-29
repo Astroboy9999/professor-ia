@@ -3,6 +3,7 @@ import time
 import streamlit as st
 from google import genai
 from google.genai import types
+from ferramentas import FERRAMENTAS
 
 
 # Configuracoes da inteligencia artificial
@@ -140,7 +141,32 @@ resolva passo a passo e interprete o resultado.
 Revisão para prova:
 Priorize os conceitos fundamentais, fórmulas,
 erros frequentes e possíveis questões de avaliação.
-"""
+UTILIZAÇÃO DE FERRAMENTAS MATEMÁTICAS
+
+- Utilize as ferramentas matemáticas disponíveis
+  sempre que forem aplicáveis ao problema.
+
+- Para exercícios de maximização do lucro com
+  funções de custo quadráticas, utilize a
+  ferramenta maximizar_lucro_firma.
+
+- Identifique corretamente os parâmetros
+  antes de executar uma ferramenta.
+
+- Nunca invente parâmetros ausentes.
+
+- Utilize os resultados das ferramentas como
+  base para a explicação matemática.
+
+- Demonstre os cálculos passo a passo, mesmo
+  quando utilizar uma ferramenta.
+
+- Não afirme ter utilizado uma ferramenta
+  caso ela não tenha sido executada.
+
+- Informe quando uma operação matemática
+  não for suportada pelas ferramentas.
+   """
 
 
 # Criacao do cliente Gemini
@@ -231,8 +257,9 @@ def gerar_resposta(pergunta, contexto="", historico=None):
                 model=MODELO,
                 contents=prompt,
                 config=types.GenerateContentConfig(
-                    system_instruction=PROMPT_PROFESSOR
-                )
+    system_instruction=PROMPT_PROFESSOR,
+    tools=FERRAMENTAS
+)
             )
 
             texto = resposta.text
