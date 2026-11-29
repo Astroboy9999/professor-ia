@@ -296,8 +296,18 @@ https://economia-ia.streamlit.app/
 
 ### Status
 
-Versão funcional validada em ambiente local e na nuvem,
-com pendências de validação e melhorias futuras.
+### Status
+
+Versão funcional validada em ambiente local e em produção no Streamlit Community Cloud.
+
+- 46 verificações automatizadas aprovadas.
+- 5 testes funcionais em ambiente local aprovados.
+- 5 testes funcionais em produção aprovados.
+- Integração entre Gemini, SymPy, RAG, Matplotlib e Streamlit operacional.
+- Persistência dos gráficos no histórico da sessão validada.
+- Compatibilidade das novas dependências com o ambiente de produção validada.
+
+Versão 0.7 aprovada para publicação oficial.
 
 ---
 
