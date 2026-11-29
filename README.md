@@ -200,7 +200,7 @@ inteligência artificial aplicada à Economia.
 
 ## Status
 
-Versão atual: 0.5.1
+Versão atual: 0.6
 
 Projeto acadêmico e pessoal em desenvolvimento.
 
@@ -253,3 +253,97 @@ https://economia-ia.streamlit.app/
 
 Versão funcional validada em ambiente local e na nuvem,
 com pendências de validação e melhorias futuras.
+
+---
+
+## Versão 0.6 — Recuperação Inteligente de Conhecimento (RAG)
+
+### Objetivo
+
+Implementar uma arquitetura RAG (Retrieval-Augmented Generation)
+para recuperar os trechos mais relevantes dos materiais acadêmicos,
+reduzindo o volume de contexto enviado à inteligência artificial.
+
+### Melhorias implementadas
+
+- Motor de recuperação de conhecimento em rag.py.
+- Fragmentação dos documentos por página.
+- Fragmentos de até 1.500 caracteres.
+- Sobreposição de 200 caracteres entre fragmentos.
+- Vetorização textual utilizando TF-IDF.
+- Recuperação por similaridade de cosseno.
+- Seleção de até cinco fragmentos relevantes.
+- Normalização de acentos e letras maiúsculas.
+- Preservação do nome do material e número da página.
+- Fallback para o contexto original quando não há recuperação.
+- Integração entre RAG, Gemini e SymPy.
+- Monitoramento do consumo de tokens.
+- Benchmark de eficiência do sistema RAG.
+
+### Arquitetura de recuperação
+
+1. Recebimento da pergunta do aluno.
+2. Extração do conteúdo do material acadêmico.
+3. Divisão do conteúdo em fragmentos.
+4. Vetorização utilizando TF-IDF.
+5. Cálculo da similaridade de cosseno.
+6. Seleção dos fragmentos mais relevantes.
+7. Montagem do contexto recuperado.
+8. Envio do contexto ao modelo Gemini.
+9. Utilização do motor matemático quando solicitado pelo modelo.
+10. Apresentação da resposta acadêmica.
+
+### Benchmark de desempenho
+
+Material: CONC_PERFEITA_2024 (1).pdf
+
+Modelo: Gemini 3.5 Flash Lite
+
+Pergunta: Explique brevemente o conceito de custo marginal
+em microeconomia.
+
+| Indicador | Resultado |
+|---|---:|
+| Caracteres originais | 14.780 |
+| Caracteres com RAG | 6.861 |
+| Redução de caracteres | 53,58% |
+| Tokens do prompt original | 5.072 |
+| Tokens do prompt com RAG | 2.488 |
+| Tokens economizados | 2.584 |
+| Redução de tokens | 50,95% |
+| Fragmentos totais | 14 |
+| Fragmentos recuperados | 5 |
+| Tempo de recuperação | 0,0148 segundos |
+
+Os resultados representam um cenário específico de teste,
+não uma média geral de desempenho da aplicação.
+
+### Validação técnica
+
+- 19 testes unitários do sistema RAG aprovados.
+- 11 testes unitários do motor matemático aprovados.
+- Teste de retentativas aprovado.
+- Teste simulado de fallback automático aprovado.
+- Integração local entre RAG, Gemini e SymPy validada.
+- Benchmark de redução de tokens executado.
+- Dependências locais verificadas com pip check.
+
+### Novos arquivos
+
+- rag.py: motor de recuperação de conhecimento.
+- teste_rag.py: testes automatizados do sistema RAG.
+- benchmark_rag.py: avaliação de eficiência da recuperação.
+
+### Nova dependência
+
+- scikit-learn 1.9.1.
+
+### Limitações atuais
+
+- Recuperação baseada em similaridade lexical.
+- Ausência de embeddings semânticos.
+- Ausência de banco de dados vetorial persistente.
+- Possibilidade de recuperação de fragmentos pouco relevantes.
+- Dependência da qualidade da extração textual dos PDFs.
+- Limites de utilização da API Gemini.
+- Validação da versão 0.6 em produção ainda pendente.

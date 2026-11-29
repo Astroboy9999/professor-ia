@@ -4,6 +4,11 @@ from pathlib import Path
 from io import BytesIO
 from ia import gerar_resposta
 from biblioteca import listar_materiais, ler_material
+from rag import (
+    dividir_material,
+    recuperar_fragmentos,
+    montar_contexto_rag
+)
 from conversa import (
     iniciar_conversa,
     adicionar_mensagem,
@@ -281,7 +286,28 @@ revisar conceitos ou aprofundar um assunto.
                         "O professor está preparando sua resposta..."
                     ):
 
-                        contexto = ler_material(material)
+                        contexto_original = ler_material(material)
+
+                        fragmentos = dividir_material(
+                            contexto_original,
+                            material.name
+                        )
+
+                        resultados = recuperar_fragmentos(
+                            pergunta,
+                            fragmentos
+                        )
+
+                        contexto = montar_contexto_rag(resultados)
+
+                        # Fallback caso nenhum fragmento seja recuperado
+                        if not contexto.strip():
+                            contexto = contexto_original
+
+                        # Monitoramento da reducao do contexto
+                        print(f"[RAG] Contexto original: {len(contexto_original)} caracteres")
+                        print(f"[RAG] Contexto selecionado: {len(contexto)} caracteres")
+                        print(f"[RAG] Fragmentos recuperados: {len(resultados)}")
 
                         if not contexto.strip():
                             st.warning(

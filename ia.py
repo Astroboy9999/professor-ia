@@ -239,6 +239,40 @@ def erro_temporario(erro):
     }
 
 
+# Monitoramento do consumo de tokens
+def registrar_tokens(resposta, modelo):
+    metadados = getattr(resposta, "usage_metadata", None)
+
+    if metadados is None and isinstance(resposta, dict):
+        metadados = resposta.get("usage_metadata")
+
+    if metadados is None:
+        print(f"[TOKENS] Modelo: {modelo}")
+        print("[TOKENS] Metadados de uso indisponiveis")
+        return
+
+    def obter_valor(nome, valor_padrao=None):
+        if isinstance(metadados, dict):
+            return metadados.get(nome, valor_padrao)
+        return getattr(metadados, nome, valor_padrao)
+
+    entrada = obter_valor("prompt_token_count")
+    saida = obter_valor("candidates_token_count")
+    total = obter_valor("total_token_count")
+
+    entrada = entrada if entrada is not None else 0
+    saida = saida if saida is not None else 0
+
+    if total is None:
+        total = entrada + saida
+
+    print(f"[TOKENS] Modelo: {modelo}")
+    print(f"[TOKENS] Entrada: {entrada}")
+    print(f"[TOKENS] Saida: {saida}")
+    print(f"[TOKENS] Total: {total}")
+
+
+
 # Geracao de respostas
 
 def gerar_resposta(pergunta, contexto="", historico=None):
@@ -269,7 +303,7 @@ def gerar_resposta(pergunta, contexto="", historico=None):
                         tools=FERRAMENTAS
                     )
                 )
-
+                registrar_tokens(resposta, modelo)
                 texto = resposta.text
 
                 if not texto or not texto.strip():
