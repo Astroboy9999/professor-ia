@@ -7,7 +7,8 @@ from ferramentas import FERRAMENTAS
 
 
 # Configuracoes da inteligencia artificial
-MODELO = "gemini-3.8-flash"
+MODELO = "gemini-3.5-flash-lite"
+MODELO_FALLBACK = "gemini-3.1-flash-lite"
 MAX_TENTATIVAS = 3
 
 
@@ -239,6 +240,7 @@ def erro_temporario(erro):
 
 
 # Geracao de respostas
+
 def gerar_resposta(pergunta, contexto="", historico=None):
 
     cliente = criar_cliente()
@@ -249,38 +251,66 @@ def gerar_resposta(pergunta, contexto="", historico=None):
         historico
     )
 
-    for tentativa in range(MAX_TENTATIVAS):
+    modelos = [MODELO, MODELO_FALLBACK]
 
-        try:
+    for modelo in modelos:
 
-            resposta = cliente.models.generate_content(
-                model=MODELO,
-                contents=prompt,
-                config=types.GenerateContentConfig(
-    system_instruction=PROMPT_PROFESSOR,
-    tools=FERRAMENTAS
-)
-            )
+        for tentativa in range(MAX_TENTATIVAS):
 
-            texto = resposta.text
+            try:
 
-            if not texto or not texto.strip():
-                raise RuntimeError(
-                    "A inteligência artificial retornou "
-                    "uma resposta vazia."
+                print(f"[IA] Utilizando modelo: {modelo}")
+
+                resposta = cliente.models.generate_content(
+                    model=modelo,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        system_instruction=PROMPT_PROFESSOR,
+                        tools=FERRAMENTAS
+                    )
                 )
 
-            return texto
+                texto = resposta.text
 
-        except Exception as erro:
+                if not texto or not texto.strip():
+                    raise RuntimeError(
+                        "A inteligência artificial retornou "
+                        "uma resposta vazia."
+                    )
 
-            ultima_tentativa = (
-                tentativa == MAX_TENTATIVAS - 1
-            )
+                return texto
 
-            if ultima_tentativa or not erro_temporario(erro):
-                raise
+            except Exception as erro:
 
-            espera = 2 ** (tentativa + 1)
+                codigo = getattr(erro, "code", None)
 
-            time.sleep(espera)
+                ultimo_modelo = modelo == modelos[-1]
+
+                ultima_tentativa = (
+                    tentativa == MAX_TENTATIVAS - 1
+                )
+
+                if str(codigo) == "429":
+
+                    print(f"[IA] Limite atingido: {modelo}")
+
+                    if ultimo_modelo:
+                        raise
+
+                    print("[IA] Ativando fallback...")
+                    break
+
+                if not erro_temporario(erro):
+                    raise
+
+                if ultima_tentativa:
+
+                    if ultimo_modelo:
+                        raise
+
+                    print("[IA] Ativando fallback...")
+                    break
+
+                espera = 2 ** (tentativa + 1)
+
+                time.sleep(espera)

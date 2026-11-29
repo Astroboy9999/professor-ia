@@ -346,8 +346,7 @@ Solicitação do aluno:
                         "Não foi possível gerar a resposta. "
                         "Verifique a conexão e a disponibilidade da API."
                     )
-                    st.exception(erro)
-
+                    print(f"[ERRO IA] {type(erro).__name__}")   
                     codigo = getattr(erro, "code", None)
 
                     if codigo == 429:
