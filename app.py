@@ -5,6 +5,9 @@ from io import BytesIO
 from ia import gerar_resposta
 from exercicios import exibir_exercicios
 import matplotlib.pyplot as plt
+from autenticacao import exigir_autenticacao
+from memoria import salvar_conversa, carregar_conversas
+from uuid import uuid4
 
 from graficos import (
     grafico_oferta_demanda,
@@ -30,6 +33,7 @@ st.set_page_config(
     page_icon="🎓",
     layout="wide"
 )
+cliente, usuario_id = exigir_autenticacao()
 
 # Processamento das solicitacoes graficas
 def processar_graficos(solicitacoes):
@@ -305,21 +309,57 @@ elif pagina == "Sala de aula":
             horizontal=True
         )
 
-        # Identificar a sessão de estudos
-        sessao_atual = (
-            disciplina,
-            str(material)
-        )
-
-        # Evitar misturar assuntos e materiais
+        sessao_atual = (disciplina, material.name)
         if st.session_state.get("sessao_estudos") != sessao_atual:
-            limpar_conversa()
-            st.session_state["sessao_estudos"] = sessao_atual
+            if st.session_state.get("conversa_pendente"):
+                st.warning("Volte ao material anterior e salve a conversa pendente antes de trocar.")
+                st.stop()
+            try:
+                registros = carregar_conversas(cliente, usuario_id)
+            except Exception:
+                st.error("Não foi possível recuperar o histórico. Tente novamente.")
+                st.stop()
+            registros = [r for r in registros if (r["disciplina"], r["material"]) == sessao_atual]
+            st.session_state.conversas_material = registros
+            st.session_state.conversa_id = registros[0]["id"] if registros else str(uuid4())
+            st.session_state.mensagens = registros[0]["mensagens"] if registros else []
+            st.session_state.sessao_estudos = sessao_atual
+            st.session_state.conversa_pendente = False
 
-        # Botão de nova conversa
-        if st.button("➕ Nova conversa"):
+        def persistir_conversa():
+            try:
+                salvar_conversa(cliente, usuario_id, disciplina, material.name,
+                                st.session_state.mensagens, st.session_state.conversa_id)
+                st.session_state.conversa_pendente = False
+                return True
+            except Exception:
+                st.session_state.conversa_pendente = True
+                st.warning("Conversa mantida nesta sessão, mas não salva no banco.")
+                return False
+
+        if st.session_state.get("conversa_pendente"):
+            st.warning("Há mensagens ainda não salvas. Não feche a página.")
+            if st.button("Tentar salvar novamente"):
+                if persistir_conversa():
+                    st.rerun()
+
+        if st.button("➕ Nova conversa", disabled=st.session_state.get("conversa_pendente", False)):
             limpar_conversa()
+            st.session_state.conversa_id = str(uuid4())
             st.rerun()
+
+        if st.button("Consultar conversas anteriores", disabled=st.session_state.get("conversa_pendente", False)):
+            try:
+                st.session_state.conversas_material = [r for r in carregar_conversas(cliente, usuario_id)
+                    if (r["disciplina"], r["material"]) == sessao_atual]
+            except Exception:
+                st.warning("Não foi possível consultar as conversas.")
+        for registro in st.session_state.get("conversas_material", []):
+            if registro["id"] != st.session_state.conversa_id:
+                if st.button("Abrir conversa — " + registro["atualizado_em"], key="abrir_" + registro["id"], disabled=st.session_state.get("conversa_pendente", False)):
+                    st.session_state.conversa_id = registro["id"]
+                    st.session_state.mensagens = registro["mensagens"]
+                    st.rerun()
 
         st.divider()
 
@@ -454,6 +494,7 @@ Solicitação do aluno:
                                     resposta,
                                     graficos=graficos
                                 )
+                                persistir_conversa()
 
 
                             else:
@@ -477,12 +518,21 @@ Solicitação do aluno:
                         )
 
 
+
 # Exercícios
 elif pagina == "Exercícios":
     exibir_exercicios(
-        DISCIPLINAS, listar_materiais, ler_material, dividir_material,
-        recuperar_fragmentos, montar_contexto_rag, gerar_resposta
+        DISCIPLINAS,
+        listar_materiais,
+        ler_material,
+        dividir_material,
+        recuperar_fragmentos,
+        montar_contexto_rag,
+        gerar_resposta,
+        cliente=cliente,
+        usuario_id=usuario_id
     )
+
 
 
 # Revisão

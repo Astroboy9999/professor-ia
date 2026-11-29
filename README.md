@@ -1,6 +1,6 @@
-# Professor IA
+﻿# Professor IA
 
-![Versão](https://img.shields.io/badge/versão-0.7-blue)
+![Versão](https://img.shields.io/badge/versão-0.9-blue)
 ![Python](https://img.shields.io/badge/Python-3.x-yellow)
 ![Status](https://img.shields.io/badge/status-em%20desenvolvimento-green)
 
@@ -245,7 +245,7 @@ inteligência artificial aplicada à Economia.
 
 ## Status
 
-Versão atual: 0.7
+Versão atual: 0.9
 
 Projeto acadêmico e pessoal em desenvolvimento.
 
@@ -536,3 +536,47 @@ Publicação e validação no Streamlit Cloud pendentes.
 - Notas discursivas dependem da avaliacao da IA.
 - Correcao matematica ainda requer validacao funcional.
 - Gabaritos gerados pela IA podem conter erros.
+
+
+## Versão 0.9 — Memória acadêmica persistente
+
+### Funcionalidades implementadas
+
+- Autenticação individual com Supabase.
+- Banco de dados PostgreSQL.
+- Persistência de conversas e gráficos.
+- Histórico de exercícios, respostas e notas.
+- Recuperação do histórico acadêmico.
+- Isolamento dos registros por usuário com RLS.
+- Prevenção de duplicidade dos resultados.
+
+### Configuração adicional
+
+Adicionar aos secrets do Streamlit:
+
+- SUPABASE_URL
+- SUPABASE_KEY (chave publicável)
+
+### Validação técnica
+
+- 88 testes unitários aprovados.
+- 12 verificações básicas de segurança RLS aprovadas.
+- Dependências e sintaxe verificadas.
+- Validação local concluída.
+- Validação em produção pendente.
+
+### Próximas versões
+
+- v0.9.1: Biblioteca privada individual.
+- v0.10: Revisão inteligente personalizada.
+- v0.11: Dashboard de desempenho.
+- v0.12: RAG semântico.
+- v0.13: Evolução matemática e gráfica.
+- v1.0: Consolidação da plataforma.
+
+### Limitações atuais
+
+- Os PDFs ainda não possuem isolamento individual.
+- A avaliação discursiva depende da IA.
+- O sistema ainda não passou por auditoria completa de segurança.
+
