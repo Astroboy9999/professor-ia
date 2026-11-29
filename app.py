@@ -3,6 +3,13 @@ from pypdf import PdfReader
 from pathlib import Path
 from io import BytesIO
 from ia import gerar_resposta
+import matplotlib.pyplot as plt
+
+from graficos import (
+    grafico_oferta_demanda,
+    grafico_custos_producao,
+    grafico_maximizacao_lucro
+)
 from biblioteca import listar_materiais, ler_material
 from rag import (
     dividir_material,
@@ -22,6 +29,76 @@ st.set_page_config(
     page_icon="🎓",
     layout="wide"
 )
+
+# Processamento das solicitacoes graficas
+def processar_graficos(solicitacoes):
+    graficos = []
+
+    funcoes = {
+        "oferta_demanda": (
+            grafico_oferta_demanda,
+            "Equilíbrio de Mercado"
+        ),
+        "custos": (
+            grafico_custos_producao,
+            "Curvas de Custos de Produção"
+        ),
+        "lucro": (
+            grafico_maximizacao_lucro,
+            "Maximização de Lucro"
+        )
+    }
+
+    for solicitacao in solicitacoes:
+        fig = None
+
+        try:
+            tipo = solicitacao["tipo"]
+            parametros = solicitacao["parametros"]
+
+            if tipo not in funcoes:
+                continue
+
+            funcao, titulo = funcoes[tipo]
+
+            fig = funcao(**parametros)
+
+            buffer = BytesIO()
+
+            fig.savefig(
+                buffer,
+                format="png",
+                dpi=150,
+                bbox_inches="tight"
+            )
+
+            graficos.append({
+                "titulo": titulo,
+                "imagem": buffer.getvalue()
+            })
+
+            buffer.close()
+
+            print(
+                f"[GRAFICOS] Gerado: {tipo}",
+                flush=True
+            )
+
+        except Exception as erro:
+            print(
+                f"[ERRO GRAFICO] {type(erro).__name__}: {erro}",
+                flush=True
+            )
+
+            st.warning(
+                "Não foi possível gerar um dos gráficos solicitados."
+            )
+
+        finally:
+            if fig is not None:
+                plt.close(fig)
+
+    return graficos
 
 # Configuração da biblioteca
 PASTA = Path(__file__).resolve().parent / "materiais"
@@ -341,14 +418,29 @@ Solicitação do aluno:
 {pergunta}
 """
 
+
+                            solicitacoes_graficas = []
+
                             resposta = gerar_resposta(
                                 pergunta=instrucao,
                                 contexto=contexto,
-                                historico=historico
+                                historico=historico,
+                                solicitacoes_graficas=solicitacoes_graficas
                             )
 
                             if resposta and resposta.strip():
                                 st.markdown(resposta)
+
+                                graficos = processar_graficos(
+                                    solicitacoes_graficas
+                                )
+
+                                for grafico in graficos:
+                                    st.image(
+                                        grafico["imagem"],
+                                        caption=grafico["titulo"],
+                                        width="stretch"
+                                    )
 
                                 # Salvar a conversa na memória
                                 adicionar_mensagem(
@@ -358,8 +450,10 @@ Solicitação do aluno:
 
                                 adicionar_mensagem(
                                     "assistant",
-                                    resposta
+                                    resposta,
+                                    graficos=graficos
                                 )
+
 
                             else:
                                 st.warning(
@@ -372,7 +466,7 @@ Solicitação do aluno:
                         "Não foi possível gerar a resposta. "
                         "Verifique a conexão e a disponibilidade da API."
                     )
-                    print(f"[ERRO IA] {type(erro).__name__}")   
+                    print(f"[ERRO IA] {type(erro).__name__}")
                     codigo = getattr(erro, "code", None)
 
                     if codigo == 429:

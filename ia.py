@@ -1,5 +1,6 @@
 
 import time
+from functools import wraps
 import streamlit as st
 from google import genai
 from google.genai import types
@@ -272,11 +273,48 @@ def registrar_tokens(resposta, modelo):
     print(f"[TOKENS] Total: {total}")
 
 
+# Captura das solicitacoes de graficos
+def preparar_ferramentas(solicitacoes):
+    ferramentas = []
 
+    def envolver(funcao):
+        @wraps(funcao)
+        def executar(*args, **kwargs):
+            resultado = funcao(*args, **kwargs)
+
+            if isinstance(resultado, dict):
+                tipo = resultado.get("tipo")
+
+                if tipo in {
+                    "oferta_demanda",
+                    "custos",
+                    "lucro"
+                }:
+                    if resultado not in solicitacoes:
+                        solicitacoes.append(resultado)
+
+                    print(
+                        f"[GRAFICOS] Solicitacao: {tipo}",
+                        flush=True
+                    )
+
+            return resultado
+
+        return executar
+
+    for ferramenta in FERRAMENTAS:
+        ferramentas.append(envolver(ferramenta))
+
+    return ferramentas
 # Geracao de respostas
 
-def gerar_resposta(pergunta, contexto="", historico=None):
 
+def gerar_resposta(
+    pergunta,
+    contexto="",
+    historico=None,
+    solicitacoes_graficas=None
+):
     cliente = criar_cliente()
 
     prompt = montar_prompt(
@@ -291,6 +329,14 @@ def gerar_resposta(pergunta, contexto="", historico=None):
 
         for tentativa in range(MAX_TENTATIVAS):
 
+            solicitacoes_tentativa = []
+
+            ferramentas_ativas = (
+                preparar_ferramentas(solicitacoes_tentativa)
+                if solicitacoes_graficas is not None
+                else FERRAMENTAS
+            )
+
             try:
 
                 print(f"[IA] Utilizando modelo: {modelo}")
@@ -300,16 +346,23 @@ def gerar_resposta(pergunta, contexto="", historico=None):
                     contents=prompt,
                     config=types.GenerateContentConfig(
                         system_instruction=PROMPT_PROFESSOR,
-                        tools=FERRAMENTAS
+                        tools=ferramentas_ativas
                     )
                 )
+
                 registrar_tokens(resposta, modelo)
+
                 texto = resposta.text
 
                 if not texto or not texto.strip():
                     raise RuntimeError(
                         "A inteligência artificial retornou "
                         "uma resposta vazia."
+                    )
+
+                if solicitacoes_graficas is not None:
+                    solicitacoes_graficas.extend(
+                        solicitacoes_tentativa
                     )
 
                 return texto

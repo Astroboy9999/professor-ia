@@ -1,6 +1,6 @@
 # Professor IA
 
-![Versão](https://img.shields.io/badge/versão-0.5-blue)
+![Versão](https://img.shields.io/badge/versão-0.7-blue)
 ![Python](https://img.shields.io/badge/Python-3.x-yellow)
 ![Status](https://img.shields.io/badge/status-em%20desenvolvimento-green)
 
@@ -47,6 +47,13 @@ indo além do simples fornecimento de respostas.
 - Motor matemático simbólico com SymPy.
 - Integração de ferramentas matemáticas com a IA.
 - Testes automatizados.
+- Recuperação inteligente de conhecimento (RAG).
+- Recuperação textual utilizando TF-IDF.
+- Monitoramento do consumo de tokens.
+- Fallback automático entre modelos de IA.
+- Motor de visualização gráfica econômica.
+- Geração automática e seletiva de gráficos.
+- Persistência dos gráficos no histórico da sessão.
 
 ## Motor matemático
 
@@ -80,6 +87,9 @@ e apresentar sua interpretação econômica.
 | Unittest | Testes automatizados |
 | Git | Controle de versões |
 | GitHub | Hospedagem do código-fonte |
+| Scikit-learn | Recuperação inteligente de conhecimento |
+| Matplotlib | Visualização gráfica econômica |
+| NumPy | Computação numérica |
 
 ## Estrutura do projeto
 
@@ -91,8 +101,14 @@ professor-ia/
 ├── conversa.py
 ├── matematica.py
 ├── ferramentas.py
+├── rag.py
+├── graficos.py
+├── benchmark_rag.py
 ├── teste_matematica.py
 ├── teste_retry.py
+├── teste_fallback.py
+├── teste_rag.py
+├── teste_graficos.py
 ├── materiais/
 ├── requirements.txt
 ├── .gitignore
@@ -145,14 +161,40 @@ python -m streamlit run app.py
 
 Para executar os testes matemáticos:
 
+```## Testes
+
+O Professor IA possui testes automatizados para validar seus principais componentes.
+
 ```bash
 python teste_matematica.py
+python teste_rag.py
+python teste_graficos.py
+python teste_retry.py
+python teste_fallback.py
 ```
 
-Para testar a recuperação de erros temporários:
+### Cobertura atual
+
+| Componente | Verificações |
+|---|---:|
+| Motor matemático | 11 |
+| Sistema RAG | 19 |
+| Motor gráfico | 14 |
+| Retentativas da API | 1 |
+| Fallback automático | 1 |
+| Total | 46 |
+
+Para verificar a integridade das dependências:
 
 ```bash
-python teste_retry.py
+python -m pip check
+```
+
+Para executar o benchmark do sistema RAG:
+
+```bash
+python benchmark_rag.py
+```
 ```
 
 ## Histórico de versões
@@ -164,6 +206,9 @@ python teste_retry.py
 | 0.3 | Memória conversacional |
 | 0.4 | Qualidade acadêmica e estabilidade |
 | 0.5 | Motor matemático simbólico |
+| 0.5.1 | Otimização e estabilidade da API |
+| 0.6 | Recuperação inteligente de conhecimento (RAG) |
+| 0.7 | Motor gráfico econômico |
 
 ## Roadmap
 
@@ -174,8 +219,8 @@ python teste_retry.py
 - [x] Aprimoramento da qualidade acadêmica.
 - [x] Tratamento de erros temporários.
 - [x] Motor matemático simbólico.
-- [ ] Motor de gráficos econômicos.
-- [ ] Recuperação inteligente de conteúdo (RAG).
+- [x] Motor de gráficos econômicos.
+- [x] Recuperação inteligente de conteúdo (RAG).
 - [ ] Motor estatístico e econométrico.
 - [ ] Sistema personalizado de aprendizagem.
 - [ ] Consolidação da versão 1.0.
@@ -200,7 +245,7 @@ inteligência artificial aplicada à Economia.
 
 ## Status
 
-Versão atual: 0.6
+Versão atual: 0.7
 
 Projeto acadêmico e pessoal em desenvolvimento.
 
@@ -346,4 +391,121 @@ não uma média geral de desempenho da aplicação.
 - Possibilidade de recuperação de fragmentos pouco relevantes.
 - Dependência da qualidade da extração textual dos PDFs.
 - Limites de utilização da API Gemini.
-- Validação da versão 0.6 em produção ainda pendente.
+- Integração entre RAG, Gemini e SymPy validada em produção.
+---
+
+## Versão 0.7 — Motor Gráfico Econômico
+
+### Objetivo
+
+Implementar um motor de visualização gráfica capaz de representar modelos econômicos de forma matemática, determinística e didática, integrando recursos visuais às respostas acadêmicas do Professor IA.
+
+### Melhorias implementadas
+
+- Motor gráfico econômico desenvolvido em Python.
+- Geração de gráficos utilizando Matplotlib e NumPy.
+- Representação do equilíbrio de mercado.
+- Representação das curvas de custos de produção.
+- Representação da maximização de lucro em concorrência perfeita.
+- Integração das ferramentas gráficas com o Google Gemini.
+- Geração seletiva de gráficos conforme a solicitação do aluno.
+- Captura estruturada dos parâmetros gráficos.
+- Conversão das figuras para imagens PNG em memória.
+- Persistência dos gráficos no histórico da sessão.
+- Separação entre histórico textual e conteúdo gráfico.
+- Prevenção de solicitações gráficas duplicadas dentro de uma tentativa.
+- Isolamento das solicitações gráficas entre retentativas da API.
+- Tratamento de erros durante a geração dos gráficos.
+- Liberação das figuras do Matplotlib após o processamento.
+- Utilização do backend Agg para execução em servidores sem interface gráfica.
+
+### Modelos econômicos disponíveis
+
+| Modelo | Recursos |
+|---|---|
+| Oferta e demanda | Curvas lineares, preço e quantidade de equilíbrio |
+| Custos de produção | CMg, CTMe, CVMe, CFMe e mínimo do CTMe |
+| Maximização de lucro | Receita total, custo total, lucro econômico e quantidade ótima |
+
+### Arquitetura do motor gráfico
+
+1. Recebimento da pergunta do aluno.
+2. Recuperação do contexto acadêmico pelo sistema RAG.
+3. Envio da solicitação ao modelo Gemini.
+4. Identificação da necessidade de representação gráfica.
+5. Acionamento da ferramenta gráfica autorizada.
+6. Captura dos parâmetros econômicos.
+7. Processamento matemático e geração da figura.
+8. Conversão da figura para PNG em memória.
+9. Exibição da resposta acadêmica e do gráfico.
+10. Armazenamento da resposta e da imagem no histórico da sessão.
+
+### Validação econômica
+
+| Cenário | Resultado |
+|---|---|
+| Quantidade de equilíbrio | 20 unidades |
+| Preço de equilíbrio | R$ 60,00 |
+| Quantidade de mínimo do CTMe | 11,18 unidades |
+| Custo total médio mínimo | R$ 109,44 |
+| Quantidade de maximização do lucro | 20 unidades |
+| Receita total | R$ 3.600,00 |
+| Custo total | R$ 2.500,00 |
+| Lucro máximo | R$ 1.100,00 |
+
+Os resultados correspondem aos cenários específicos utilizados durante a validação local.
+
+### Validação técnica
+
+| Sistema | Verificações aprovadas |
+|---|---:|
+| Motor gráfico | 14 |
+| Motor matemático | 11 |
+| Sistema RAG | 19 |
+| Retentativas da API | 1 |
+| Fallback automático | 1 |
+| Total | 46 |
+
+- Todos os testes automatizados executados foram aprovados.
+- Integração local entre Gemini, RAG, SymPy e Matplotlib validada.
+- Geração dos três modelos gráficos validada.
+- Persistência dos gráficos durante a sessão validada.
+- Preservação das mensagens anteriores validada.
+- Ausência de novas chamadas à API durante a reexibição dos gráficos.
+- Ausência de geração gráfica desnecessária em perguntas conceituais testadas.
+- Dependências locais verificadas com pip check.
+
+### Novos arquivos
+
+- graficos.py: motor de visualização gráfica econômica.
+- teste_graficos.py: testes automatizados do motor gráfico.
+
+### Arquivos modificados
+
+- app.py: processamento e exibição dos gráficos.
+- conversa.py: armazenamento dos gráficos no histórico da sessão.
+- ferramentas.py: ferramentas gráficas autorizadas para utilização pela IA.
+- ia.py: captura das solicitações gráficas e integração com o Gemini.
+- requirements.txt: inclusão das dependências gráficas.
+
+### Novas dependências
+
+- Matplotlib 3.11.2.
+- NumPy 2.5.5.
+
+### Limitações atuais
+
+- Suporte inicial a modelos lineares de oferta e demanda.
+- Suporte inicial a funções quadráticas de custos de produção.
+- Ausência de gráficos interativos.
+- Ausência de armazenamento permanente dos gráficos.
+- Persistência limitada à sessão do Streamlit.
+- Dependência da interpretação correta dos parâmetros pelo modelo Gemini.
+- Ausência de suporte gráfico para todos os modelos microeconômicos, macroeconômicos e econométricos.
+- Compatibilidade das novas dependências com o ambiente de produção ainda pendente de validação.
+
+### Status
+
+Versão funcional validada em ambiente local, com 46 verificações automatizadas aprovadas e integração gráfica operacional.
+
+Publicação e validação no Streamlit Cloud pendentes.

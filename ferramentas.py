@@ -3,6 +3,12 @@ import sympy as sp
 
 from matematica import maximizar_lucro, q
 
+from graficos import (
+    grafico_oferta_demanda,
+    grafico_custos_producao,
+    grafico_maximizacao_lucro
+)
+
 
 def maximizar_lucro_firma(
     custo_fixo: float,
@@ -72,7 +78,95 @@ def maximizar_lucro_firma(
     }
 
 
+# Ferramentas graficas
+
+
+def gerar_grafico_oferta_demanda(
+    a: float,
+    b: float,
+    c: float,
+    d: float
+) -> dict:
+    """
+    Solicita um grafico de equilibrio de mercado.
+
+    Demanda inversa: P = a - b*Q
+    Oferta inversa: P = c + d*Q
+
+    Args:
+        a: Intercepto da demanda.
+        b: Coeficiente positivo da demanda.
+        c: Intercepto da oferta.
+        d: Coeficiente positivo da oferta.
+    """
+    return {
+        "tipo": "oferta_demanda",
+        "parametros": {
+            "a": a,
+            "b": b,
+            "c": c,
+            "d": d
+        }
+    }
+
+
+def gerar_grafico_custos(
+    custo_fixo: float,
+    coeficiente_linear: float,
+    coeficiente_quadratico: float
+) -> dict:
+    """
+    Solicita um grafico das curvas de custos.
+
+    Funcao de custo total:
+    C(q) = a + b*q + c*q**2
+
+    Args:
+        custo_fixo: Custo fixo da empresa.
+        coeficiente_linear: Coeficiente de q.
+        coeficiente_quadratico: Coeficiente de q ao quadrado.
+    """
+    return {
+        "tipo": "custos",
+        "parametros": {
+            "cf": custo_fixo,
+            "b": coeficiente_linear,
+            "c": coeficiente_quadratico
+        }
+    }
+
+
+def gerar_grafico_lucro(
+    custo_fixo: float,
+    coeficiente_linear: float,
+    coeficiente_quadratico: float,
+    preco: float
+) -> dict:
+    """
+    Solicita um grafico de maximizacao de lucro
+    em concorrencia perfeita.
+
+    Args:
+        custo_fixo: Custo fixo da empresa.
+        coeficiente_linear: Coeficiente de q.
+        coeficiente_quadratico: Coeficiente de q ao quadrado.
+        preco: Preco unitario de mercado.
+    """
+    return {
+        "tipo": "lucro",
+        "parametros": {
+            "cf": custo_fixo,
+            "b": coeficiente_linear,
+            "c": coeficiente_quadratico,
+            "preco": preco
+        }
+    }
+
+# Ferramentas autorizadas para uso pela IA
 # Ferramentas autorizadas para uso pela IA
 FERRAMENTAS = [
-    maximizar_lucro_firma
+    maximizar_lucro_firma,
+    gerar_grafico_oferta_demanda,
+    gerar_grafico_custos,
+    gerar_grafico_lucro
 ]

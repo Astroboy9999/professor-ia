@@ -1,3 +1,4 @@
+
 import streamlit as st
 
 
@@ -6,19 +7,26 @@ def iniciar_conversa():
         st.session_state.mensagens = []
 
 
-def adicionar_mensagem(papel, conteudo):
+def adicionar_mensagem(papel, conteudo, graficos=None):
     iniciar_conversa()
 
     st.session_state.mensagens.append({
         "role": papel,
-        "content": conteudo
+        "content": conteudo,
+        "graficos": list(graficos) if graficos else []
     })
 
 
 def obter_historico():
     iniciar_conversa()
 
-    return st.session_state.mensagens.copy()
+    return [
+        {
+            "role": mensagem["role"],
+            "content": mensagem["content"]
+        }
+        for mensagem in st.session_state.mensagens
+    ]
 
 
 def limpar_conversa():
@@ -31,3 +39,10 @@ def exibir_conversa():
     for mensagem in st.session_state.mensagens:
         with st.chat_message(mensagem["role"]):
             st.markdown(mensagem["content"])
+
+            for grafico in mensagem.get("graficos", []):
+                st.image(
+                    grafico["imagem"],
+                    caption=grafico.get("titulo", ""),
+                    width="stretch"
+                )
