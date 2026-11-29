@@ -200,6 +200,56 @@ inteligência artificial aplicada à Economia.
 
 ## Status
 
-Versão atual: 0.5
+Versão atual: 0.5.1
 
 Projeto acadêmico e pessoal em desenvolvimento.
+
+
+---
+
+## Versão 0.5.1 — Otimização e estabilidade da API
+
+### Melhorias implementadas
+
+- Modelo principal: Gemini 3.5 Flash Lite.
+- Modelo secundário: Gemini 3.1 Flash Lite.
+- Sistema de fallback automático em caso de erro 429.
+- Sistema de retentativas para erros temporários.
+- Melhor tratamento de erros na interface.
+- Remoção da exposição de detalhes técnicos das exceções.
+- Otimização da capacidade de utilização da API gratuita.
+
+### Validação técnica
+
+- 11 testes unitários do motor matemático aprovados.
+- Teste de retentativas aprovado.
+- Teste simulado de fallback automático aprovado.
+- Integração entre Gemini e SymPy validada na nuvem.
+- Geração de respostas acadêmicas validada online.
+- Aplicação acessível por computador e dispositivos móveis.
+
+### Limites da API
+
+- Modelo principal: 500 solicitações diárias.
+- Modelo secundário: 500 solicitações diárias.
+- Capacidade combinada teórica: 1.000 solicitações diárias.
+
+Os limites correspondem às cotas observadas no Google AI Studio
+e estão sujeitos a alterações pelo provedor.
+
+### Aplicação online
+
+https://economia-ia.streamlit.app/
+
+### Melhorias futuras
+
+- Aprimoramento da renderização das equações matemáticas.
+- Maior rigor na demonstração das condições de otimização.
+- Validação das referências bibliográficas.
+- Validação do fallback em condições reais na nuvem.
+- Aprimoramento do sistema de chamadas de ferramentas.
+
+### Status
+
+Versão funcional validada em ambiente local e na nuvem,
+com pendências de validação e melhorias futuras.
