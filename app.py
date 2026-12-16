@@ -1,6 +1,4 @@
 import streamlit as st
-from pypdf import PdfReader
-from pathlib import Path
 from io import BytesIO
 from ia import gerar_resposta
 from exercicios import exibir_exercicios
@@ -14,7 +12,14 @@ from graficos import (
     grafico_custos_producao,
     grafico_maximizacao_lucro
 )
-from biblioteca import listar_materiais, ler_material
+from biblioteca import (
+    listar_materiais as listar_materiais_privados,
+    ler_material as ler_material_privado,
+    listar_todos_materiais,
+    salvar_material,
+    excluir_material,
+    validar_pdf
+)
 from rag import (
     dividir_material,
     recuperar_fragmentos,
@@ -34,6 +39,27 @@ st.set_page_config(
     layout="wide"
 )
 cliente, usuario_id = exigir_autenticacao()
+
+
+def listar_materiais(disciplina):
+    try:
+        return listar_materiais_privados(cliente, usuario_id, disciplina)
+    except Exception:
+        st.error("Não foi possível consultar a biblioteca privada.")
+        st.stop()
+
+
+def ler_material(material):
+    return ler_material_privado(cliente, usuario_id, material)
+
+
+def todos_materiais():
+    try:
+        return listar_todos_materiais(cliente, usuario_id, DISCIPLINAS)
+    except Exception:
+        st.error("Não foi possível consultar a biblioteca privada.")
+        st.stop()
+
 
 # Processamento das solicitacoes graficas
 def processar_graficos(solicitacoes):
@@ -106,8 +132,6 @@ def processar_graficos(solicitacoes):
     return graficos
 
 # Configuração da biblioteca
-PASTA = Path(__file__).resolve().parent / "materiais"
-PASTA.mkdir(exist_ok=True)
 
 DISCIPLINAS = [
     "Microeconomia",
@@ -119,7 +143,6 @@ DISCIPLINAS = [
     "Outras"
 ]
 
-materiais = sorted(PASTA.glob("*/*.pdf"))
 
 # Inicialização da memória
 iniciar_conversa()
@@ -148,9 +171,8 @@ if pagina == "Início":
 
     col1, col2, col3 = st.columns(3)
 
-    disciplinas_ativas = {
-        arquivo.parent.name for arquivo in materiais
-    }
+    materiais = todos_materiais()
+    disciplinas_ativas = {arquivo.disciplina for arquivo in materiais}
 
     col1.metric("Disciplinas", len(disciplinas_ativas))
     col2.metric("Materiais", len(materiais))
@@ -169,109 +191,64 @@ if pagina == "Início":
         st.success(f"Disciplina selecionada: {disciplina}")
 
 
-# Biblioteca
+# Biblioteca privada
 elif pagina == "Meus materiais":
     st.title("📚 Minha biblioteca")
-
-    st.subheader("Adicionar novo material")
-
-    disciplina = st.selectbox(
-        "Disciplina",
-        DISCIPLINAS
-    )
-
-    arquivo = st.file_uploader(
-        "Envie seu material em PDF",
-        type=["pdf"]
-    )
+    st.caption("Seus materiais privados, disponíveis na sua conta.")
+    disciplina = st.selectbox("Disciplina", DISCIPLINAS)
+    arquivo = st.file_uploader("Envie seu material em PDF (até 20 MB)", type=["pdf"])
 
     if arquivo is not None:
         try:
-            leitor = PdfReader(BytesIO(arquivo.getvalue()))
-
-            textos = [
-                pagina_pdf.extract_text() or ""
-                for pagina_pdf in leitor.pages
-            ]
-
-            texto = "\n\n".join(textos)
-
+            dados = arquivo.getvalue()
+            leitor = validar_pdf(arquivo.name, dados)
+            texto = "\n\n".join(p.extract_text() or "" for p in leitor.pages)
             col1, col2 = st.columns(2)
-
             col1.metric("Páginas", len(leitor.pages))
             col2.metric("Palavras extraídas", len(texto.split()))
-
             if texto.strip():
-                st.success("Conteúdo extraído com sucesso!")
-
                 with st.expander("Visualizar texto extraído"):
-                    st.text_area(
-                        "Prévia do conteúdo",
-                        texto[:10000],
-                        height=300,
-                        disabled=True
-                    )
+                    st.text_area("Prévia do conteúdo", texto[:10000], height=300, disabled=True)
             else:
-                st.warning(
-                    "O PDF não possui texto extraível. "
-                    "Pode ser um documento digitalizado."
-                )
-
+                st.warning("O PDF não possui texto extraível.")
             if st.button("Salvar na biblioteca"):
-                destino = PASTA / disciplina
-                destino.mkdir(exist_ok=True)
-
-                nome = Path(arquivo.name).name
-                caminho = destino / nome
-
-                if caminho.exists():
-                    st.warning("Já existe um material com esse nome.")
-                else:
-                    caminho.write_bytes(arquivo.getvalue())
+                try:
+                    salvar_material(cliente, usuario_id, disciplina, arquivo.name, dados)
                     st.success("Material salvo com sucesso!")
-
-        except Exception as erro:
-            st.error(f"Não foi possível ler o PDF: {erro}")
+                except Exception:
+                    st.error("Não foi possível salvar. Verifique a conexão e se já existe um arquivo com esse nome.")
+        except Exception:
+            st.error("Não foi possível ler o PDF. Verifique o formato, tamanho e proteção por senha.")
 
     st.divider()
     st.subheader("Materiais cadastrados")
-
-    materiais = sorted(PASTA.glob("*/*.pdf"))
-
+    materiais = todos_materiais()
     if not materiais:
         st.info("Sua biblioteca ainda está vazia.")
-
     for material in materiais:
-        with st.expander(
-            f"📄 {material.name} — {material.parent.name}"
-        ):
-            try:
-                leitor = PdfReader(str(material))
-
-                st.write(f"Páginas: {len(leitor.pages)}")
-                st.write(f"Disciplina: {material.parent.name}")
-
-                if st.button(
-                    "Consultar conteúdo",
-                    key=f"ler_{material}"
-                ):
-                    texto = "\n\n".join(
-                        p.extract_text() or ""
-                        for p in leitor.pages
-                    )
-
+        with st.expander(f"📄 {material.name} — {material.disciplina}"):
+            st.write(f"Disciplina: {material.disciplina}")
+            if st.button("Consultar conteúdo", key=f"ler_{material.caminho}"):
+                try:
+                    texto = ler_material(material)
                     if texto.strip():
-                        st.text_area(
-                            "Conteúdo do material",
-                            texto[:20000],
-                            height=300,
-                            key=f"texto_{material}"
-                        )
+                        st.text_area("Conteúdo do material", texto[:20000], height=300,
+                                     key=f"texto_{material.caminho}", disabled=True)
                     else:
                         st.warning("Nenhum texto extraível.")
-
-            except Exception as erro:
-                st.error(f"Erro ao ler material: {erro}")
+                except Exception:
+                    st.error("Não foi possível ler o material.")
+            confirmar = st.checkbox("Confirmar exclusão do PDF", key=f"confirmar_{material.caminho}")
+            if st.button("Excluir material", key=f"excluir_{material.caminho}", disabled=not confirmar):
+                if st.session_state.get("conversa_pendente"):
+                    st.warning("Salve a conversa pendente antes de excluir materiais.")
+                else:
+                    try:
+                        excluir_material(cliente, usuario_id, material)
+                    except Exception:
+                        st.error("Não foi possível excluir o material.")
+                    else:
+                        st.rerun()
 
 
 # Sala de aula conversacional
