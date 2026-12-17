@@ -579,4 +579,32 @@ Adicionar aos secrets do Streamlit:
 - Os PDFs ainda não possuem isolamento individual.
 - A avaliação discursiva depende da IA.
 - O sistema ainda não passou por auditoria completa de segurança.
+## v0.10 - Revisão Inteligente Personalizada
 
+### Novas funcionalidades
+
+- Diagnóstico acadêmico por disciplina e assunto.
+- Análise do histórico de exercícios e resultados.
+- Cálculo automático do aproveitamento.
+- Classificação do desempenho acadêmico.
+- Identificação de questões incorretas e parcialmente corretas.
+- Priorização dos assuntos com dificuldades.
+- Geração de revisões personalizadas com inteligência artificial.
+- Exemplos resolvidos e exercícios de reforço.
+- Gabarito comentado e recomendações de estudo.
+- Isolamento dos dados acadêmicos entre usuários.
+
+### Validação
+
+- 101 testes automatizados aprovados.
+- 13 testes específicos do módulo de revisão.
+- Dependências verificadas sem incompatibilidades.
+- Testes funcionais locais aprovados.
+- Isolamento entre contas validado na interface.
+
+### Limitações atuais
+
+- Diagnóstico preliminar para assuntos com menos de cinco questões respondidas.
+- Revisões geradas ainda não possuem armazenamento permanente.
+- Exercícios de reforço ainda não possuem correção interativa.
+- Respostas geradas pela IA podem apresentar imprecisões.

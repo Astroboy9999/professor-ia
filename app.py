@@ -6,7 +6,15 @@ import matplotlib.pyplot as plt
 from autenticacao import exigir_autenticacao
 from memoria import salvar_conversa, carregar_conversas
 from uuid import uuid4
-
+import streamlit as st
+from io import BytesIO
+from ia import gerar_resposta
+from exercicios import exibir_exercicios
+import matplotlib.pyplot as plt
+from autenticacao import exigir_autenticacao
+from memoria import salvar_conversa, carregar_conversas
+from uuid import uuid4
+from revisao import carregar_diagnostico, montar_prompt_revisao
 from graficos import (
     grafico_oferta_demanda,
     grafico_custos_producao,
@@ -514,9 +522,180 @@ elif pagina == "Exercícios":
 
 # Revisão
 elif pagina == "Revisão inteligente":
-    st.title("🔄 Revisão inteligente")
-    st.info("Aqui você poderá revisar suas dificuldades.")
 
+    st.title("🔄 Revisão inteligente")
+
+    st.caption(
+        "Aprenda com seus erros e fortaleça "
+        "seus conhecimentos."
+    )
+
+    try:
+        diagnosticos = carregar_diagnostico(
+            cliente,
+            usuario_id
+        )
+
+        if not diagnosticos:
+            st.info(
+                "Responda exercícios para receber "
+                "seu diagnóstico acadêmico."
+            )
+
+        else:
+            st.subheader("📊 Diagnóstico acadêmico")
+
+            selecionado = st.selectbox(
+                "Selecione o assunto para revisar",
+                diagnosticos,
+                format_func=lambda item: (
+                    f"{item['disciplina']} — "
+                    f"{item['assunto']}"
+                )
+            )
+
+            aproveitamento = selecionado["aproveitamento"]
+
+            col1, col2, col3 = st.columns(3)
+
+            col1.metric(
+                "Aproveitamento",
+                f"{aproveitamento:.0%}"
+            )
+
+            col2.metric(
+                "Respondidas",
+                selecionado["respondidas"]
+            )
+
+            col3.metric(
+                "Acertos",
+                selecionado["acertos"]
+            )
+
+            st.progress(aproveitamento)
+
+            st.write(
+                f"**Classificação:** "
+                f"{selecionado['classificacao']}"
+            )
+
+            if selecionado["preliminar"]:
+                st.info(
+                    "Diagnóstico preliminar. Responda "
+                    "mais questões para obter uma "
+                    "avaliação mais precisa."
+                )
+
+            elif aproveitamento < 0.50:
+                st.error(
+                    "Este assunto precisa de "
+                    "atenção prioritária."
+                )
+
+            elif aproveitamento < 0.70:
+                st.warning(
+                    "Recomendamos revisar este assunto."
+                )
+
+            else:
+                st.success(
+                    "Continue consolidando "
+                    "seus conhecimentos."
+                )
+
+            st.divider()
+
+            st.subheader("📝 Questões para revisar")
+
+            erros = selecionado["questoes_para_revisar"]
+
+            if erros:
+                for numero, erro in enumerate(
+                    erros, start=1
+                ):
+                    with st.expander(
+                        f"Questão {numero} — "
+                        f"Nota: {erro['nota']:.0%}"
+                    ):
+                        st.markdown(erro["enunciado"])
+
+                        st.markdown("**Sua resposta:**")
+                        st.markdown(
+                            str(erro["resposta"])
+                        )
+
+                        st.markdown("**Gabarito registrado:**")
+                        st.markdown(
+                            str(erro["gabarito"])
+                        )
+
+                        st.markdown("**Feedback:**")
+                        st.markdown(
+                            str(erro["feedback"])
+                        )
+
+            else:
+                st.success(
+                    "Nenhum erro registrado neste assunto."
+                )
+
+            st.divider()
+
+            st.subheader("🎯 Revisão personalizada")
+
+            chave_revisao = (
+                usuario_id,
+                selecionado["disciplina"],
+                selecionado["assunto"]
+            )
+
+            if st.button(
+                "Gerar revisão personalizada",
+                type="primary"
+            ):
+                with st.spinner(
+                    "Preparando sua revisão..."
+                ):
+                    prompt = montar_prompt_revisao(
+                        selecionado
+                    )
+
+                    resposta = gerar_resposta(prompt)
+
+                    if resposta:
+                        st.session_state[
+                            "revisao_personalizada"
+                        ] = {
+                            "chave": chave_revisao,
+                            "texto": resposta
+                        }
+
+                    else:
+                        st.warning(
+                            "Não foi possível gerar "
+                            "a revisão."
+                        )
+
+            revisao_salva = st.session_state.get(
+                "revisao_personalizada"
+            )
+
+            if (
+                isinstance(revisao_salva, dict)
+                and revisao_salva.get("chave")
+                == chave_revisao
+            ):
+                st.markdown(revisao_salva["texto"])
+
+    except Exception as erro:
+        st.error(
+            "Não foi possível carregar "
+            "a revisão inteligente."
+        )
+
+        import traceback
+        traceback.print_exc()
 
 # Desempenho
 elif pagina == "Meu desempenho":
