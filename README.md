@@ -608,3 +608,110 @@ Adicionar aos secrets do Streamlit:
 - Revisões geradas ainda não possuem armazenamento permanente.
 - Exercícios de reforço ainda não possuem correção interativa.
 - Respostas geradas pela IA podem apresentar imprecisões.
+
+
+---
+
+## v0.11 — Painel de desempenho acadêmico
+
+A versão v0.11 introduz um painel de acompanhamento
+acadêmico individual, permitindo que o aluno acompanhe
+seu progresso, identifique dificuldades e organize
+suas prioridades de estudo.
+
+### Novas funcionalidades
+
+- Aproveitamento geral do aluno.
+- Total de questões respondidas.
+- Contagem de acertos, erros e acertos parciais.
+- Quantidade de disciplinas e assuntos estudados.
+- Quantidade de listas geradas e praticadas.
+- Gráfico de evolução acadêmica diária e acumulada.
+- Indicadores de desempenho por disciplina.
+- Indicadores de desempenho por assunto.
+- Filtros por disciplina.
+- Identificação automática de prioridades de estudo.
+- Integração com a revisão inteligente personalizada.
+- Recuperação do histórico acadêmico pelo Supabase.
+- Isolamento dos indicadores entre usuários.
+
+### Classificação de desempenho
+
+| Aproveitamento | Classificação |
+|---|---|
+| Menos de 50% | Dificuldade elevada |
+| De 50% a menos de 70% | Precisa revisar |
+| De 70% a menos de 90% | Bom desempenho |
+| De 90% a 100% | Desempenho elevado |
+
+A classificação exige pelo menos cinco questões
+respondidas no grupo analisado.
+
+Abaixo desse limite, o sistema apresenta um
+diagnóstico preliminar.
+
+O aproveitamento considera a média das notas,
+incluindo os acertos parciais.
+
+### Arquitetura
+
+- desempenho.py: motor de análise estatística.
+- teste_desempenho.py: testes automatizados.
+- app.py: interface do painel acadêmico.
+- memoria.py: recuperação dos dados persistentes.
+- revisao.py: diagnóstico e classificação acadêmica.
+
+Os indicadores são calculados deterministicamente
+em Python, sem necessidade de chamadas à API de IA.
+
+### Ambiente de desenvolvimento
+
+Ambiente local validado:
+
+- Windows 11.
+- WSL 2.
+- Ubuntu 26.04 LTS.
+- Python 3.14.4.
+- Ambiente virtual Python independente.
+- Streamlit.
+- Supabase.
+- Matplotlib.
+- NumPy.
+- Scikit-learn.
+
+O ambiente Linux foi adotado após bloqueios de
+bibliotecas Python pelo controle de aplicativos
+do Windows, sem desativar a proteção do sistema.
+
+### Validação técnica
+
+- 18 novos testes automatizados de desempenho.
+- 119 testes automatizados aprovados no total.
+- Dependências verificadas com pip check.
+- Validação funcional dos indicadores.
+- Validação dos filtros por disciplina.
+- Validação dos gráficos de evolução.
+- Validação da atualização após novos exercícios.
+- Validação da persistência dos indicadores.
+- Teste funcional de isolamento entre duas contas.
+- Validação do painel sem histórico acadêmico.
+
+### Limitações conhecidas
+
+- Assuntos semelhantes com nomes diferentes podem
+  ser contabilizados separadamente.
+- Diagnósticos com poucas questões são preliminares.
+- As datas da evolução acadêmica utilizam UTC.
+- A causa de um ValueError observado na geração
+  de exercícios ainda precisa ser investigada.
+- Os indicadores dependem da qualidade dos
+  exercícios, gabaritos e correções anteriores.
+- Os testes de isolamento não substituem uma
+  auditoria completa de segurança.
+- A validação em produção permanece pendente.
+
+### Próximas evoluções planejadas
+
+- v0.12: RAG semântico.
+- v0.13: aprimoramento matemático e gráfico.
+- v1.0: consolidação da plataforma acadêmica.

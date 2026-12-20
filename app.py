@@ -6,15 +6,8 @@ import matplotlib.pyplot as plt
 from autenticacao import exigir_autenticacao
 from memoria import salvar_conversa, carregar_conversas
 from uuid import uuid4
-import streamlit as st
-from io import BytesIO
-from ia import gerar_resposta
-from exercicios import exibir_exercicios
-import matplotlib.pyplot as plt
-from autenticacao import exigir_autenticacao
-from memoria import salvar_conversa, carregar_conversas
-from uuid import uuid4
 from revisao import carregar_diagnostico, montar_prompt_revisao
+from desempenho import carregar_painel
 from graficos import (
     grafico_oferta_demanda,
     grafico_custos_producao,
@@ -697,7 +690,367 @@ elif pagina == "Revisão inteligente":
         import traceback
         traceback.print_exc()
 
+
 # Desempenho
 elif pagina == "Meu desempenho":
+
     st.title("📊 Meu desempenho")
-    st.info("Aqui você acompanhará sua evolução.")
+
+    st.caption(
+        "Acompanhe sua evolução acadêmica, "
+        "identifique dificuldades e organize seus estudos."
+    )
+
+    try:
+        painel = carregar_painel(
+            cliente,
+            usuario_id
+        )
+
+        indicadores = painel["indicadores"]
+        disciplinas = painel["disciplinas"]
+        assuntos = painel["assuntos"]
+        evolucao = painel["evolucao"]
+        prioridades = painel["prioridades"]
+
+        # ==========================================
+        # INDICADORES GERAIS
+        # ==========================================
+
+        st.subheader("Visão geral")
+
+        col1, col2, col3, col4 = st.columns(4)
+
+        col1.metric(
+            "Aproveitamento",
+            (
+                f"{indicadores['aproveitamento']:.0%}"
+                if indicadores["respondidas"] > 0
+                else "—"
+            )
+        )
+
+        col2.metric(
+            "Questões respondidas",
+            indicadores["respondidas"]
+        )
+
+        col3.metric(
+            "Disciplinas estudadas",
+            indicadores["disciplinas_estudadas"]
+        )
+
+        col4.metric(
+            "Listas praticadas",
+            indicadores["listas_praticadas"]
+        )
+
+        col5, col6, col7, col8 = st.columns(4)
+
+        col5.metric(
+            "Acertos",
+            indicadores["acertos"]
+        )
+
+        col6.metric(
+            "Erros",
+            indicadores["erros"]
+        )
+
+        col7.metric(
+            "Acertos parciais",
+            indicadores["acertos_parciais"]
+        )
+
+        col8.metric(
+            "Assuntos estudados",
+            indicadores["assuntos_estudados"]
+        )
+
+        st.caption(
+            f"Listas geradas: "
+            f"{indicadores['listas_geradas']}"
+        )
+
+        if indicadores["respondidas"] == 0:
+
+            st.info(
+                "Você ainda não possui questões respondidas. "
+                "Acesse a página Exercícios para começar "
+                "a construir seu histórico acadêmico."
+            )
+
+        else:
+
+            st.progress(
+                indicadores["aproveitamento"]
+            )
+
+            st.markdown(
+                f"**Classificação geral:** "
+                f"{indicadores['classificacao']}"
+            )
+
+            if indicadores["respondidas"] < 5:
+                st.info(
+                    "Seu diagnóstico ainda é preliminar. "
+                    "Responda mais questões para obter "
+                    "uma avaliação mais representativa."
+                )
+
+            st.divider()
+
+            # ==========================================
+            # EVOLUCAO TEMPORAL
+            # ==========================================
+
+            st.subheader("📈 Evolução acadêmica")
+
+            if evolucao:
+
+                datas = [
+                    item["data"]
+                    for item in evolucao
+                ]
+
+                medias = [
+                    item["aproveitamento_acumulado"] * 100
+                    for item in evolucao
+                ]
+
+                medias_diarias = [
+                    item["aproveitamento_diario"] * 100
+                    for item in evolucao
+                ]
+
+                fig, ax = plt.subplots(
+                    figsize=(10, 4)
+                )
+
+                try:
+                    ax.plot(
+                        datas,
+                        medias,
+                        marker="o",
+                        linewidth=2,
+                        color="#2563eb",
+                        label="Aproveitamento acumulado"
+                    )
+
+                    ax.plot(
+                        datas,
+                        medias_diarias,
+                        marker="s",
+                        linestyle="--",
+                        alpha=0.65,
+                        color="#16a34a",
+                        label="Aproveitamento diário"
+                    )
+
+                    ax.set_ylim(0, 105)
+                    ax.set_ylabel("Aproveitamento (%)")
+                    ax.set_xlabel("Data")
+                    ax.grid(alpha=0.2)
+                    ax.legend()
+
+                    fig.autofmt_xdate()
+                    fig.tight_layout()
+
+                    st.pyplot(fig)
+
+                finally:
+                    plt.close(fig)
+
+                st.caption(
+                    "O aproveitamento acumulado considera "
+                    "todas as questões respondidas até cada data. "
+                    "As datas são registradas em UTC."
+                )
+
+            else:
+                st.info(
+                    "Ainda não existem datas válidas "
+                    "para construir o gráfico."
+                )
+
+            st.divider()
+
+            # ==========================================
+            # DESEMPENHO POR DISCIPLINA
+            # ==========================================
+
+            st.subheader("📚 Desempenho por disciplina")
+
+            for disciplina in disciplinas:
+
+                st.markdown(
+                    f"**{disciplina['disciplina']}**"
+                )
+
+                col_a, col_b, col_c = st.columns(3)
+
+                col_a.metric(
+                    "Aproveitamento",
+                    f"{disciplina['aproveitamento']:.0%}"
+                )
+
+                col_b.metric(
+                    "Respondidas",
+                    disciplina["respondidas"]
+                )
+
+                col_c.metric(
+                    "Acertos",
+                    disciplina["acertos"]
+                )
+
+                st.progress(
+                    disciplina["aproveitamento"]
+                )
+
+                st.caption(
+                    disciplina["classificacao"]
+                )
+
+            st.divider()
+
+            # ==========================================
+            # DESEMPENHO POR ASSUNTO
+            # ==========================================
+
+            st.subheader("📋 Desempenho por assunto")
+
+            filtro = st.selectbox(
+                "Filtrar por disciplina",
+                ["Todas"] + [
+                    item["disciplina"]
+                    for item in disciplinas
+                ],
+                key="filtro_desempenho_disciplina"
+            )
+
+            tabela = []
+
+            for assunto in assuntos:
+
+                if (
+                    filtro != "Todas"
+                    and assunto["disciplina"] != filtro
+                ):
+                    continue
+
+                tabela.append({
+                    "Disciplina": assunto["disciplina"],
+                    "Assunto": assunto["assunto"],
+                    "Respondidas": assunto["respondidas"],
+                    "Aproveitamento": (
+                        f"{assunto['aproveitamento']:.0%}"
+                    ),
+                    "Classificação": assunto["classificacao"]
+                })
+
+            if tabela:
+                st.dataframe(
+                    tabela,
+                    hide_index=True,
+                    width="stretch"
+                )
+
+            st.divider()
+
+            # ==========================================
+            # PRIORIDADES DE ESTUDO
+            # ==========================================
+
+            st.subheader("🎯 Prioridades de estudo")
+
+            if prioridades:
+
+                st.caption(
+                    "Assuntos com aproveitamento inferior "
+                    "a 70%, organizados por prioridade."
+                )
+
+                for numero, prioridade in enumerate(
+                    prioridades,
+                    start=1
+                ):
+
+                    with st.container(border=True):
+
+                        st.markdown(
+                            f"**{numero}. "
+                            f"{prioridade['assunto']}**"
+                        )
+
+                        st.caption(
+                            prioridade["disciplina"]
+                        )
+
+                        col_p1, col_p2 = st.columns(2)
+
+                        col_p1.metric(
+                            "Aproveitamento",
+                            f"{prioridade['aproveitamento']:.0%}"
+                        )
+
+                        col_p2.metric(
+                            "Questões respondidas",
+                            prioridade["respondidas"]
+                        )
+
+                        st.progress(
+                            prioridade["aproveitamento"]
+                        )
+
+                        if prioridade["preliminar"]:
+                            st.info(
+                                "Diagnóstico preliminar. "
+                                "Pratique mais questões "
+                                "sobre este assunto."
+                            )
+
+                        elif prioridade["aproveitamento"] < 0.50:
+                            st.error(
+                                "Dificuldade elevada. "
+                                "Priorize este conteúdo."
+                            )
+
+                        else:
+                            st.warning(
+                                "Este assunto precisa "
+                                "ser revisado."
+                            )
+
+                st.info(
+                    "Acesse a página Revisão inteligente "
+                    "para gerar uma revisão personalizada "
+                    "sobre esses assuntos."
+                )
+
+            else:
+
+                st.success(
+                    "Nenhum assunto apresenta "
+                    "aproveitamento inferior a 70%."
+                )
+
+                st.caption(
+                    "Continue praticando. Uma amostra "
+                    "pequena não comprova domínio do conteúdo."
+                )
+
+    except Exception as erro:
+
+        st.error(
+            "Não foi possível carregar "
+            "seu painel de desempenho."
+        )
+
+        print(
+            f"[ERRO DESEMPENHO] "
+            f"{type(erro).__name__}"
+        )
+
+        import traceback
+        traceback.print_exc()
