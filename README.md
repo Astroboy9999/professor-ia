@@ -799,6 +799,7 @@ python -m unittest discover -s . -p "teste_*.py" -v
 
 - 139 testes automatizados aprovados.
 - 8 testes funcionais locais aprovados.
+- 7 testes funcionais em produção aprovados.
 - 20 novos testes em relação à v0.11.
 - 6 testes de geração robusta.
 - 6 testes de normalização de assuntos.
@@ -831,7 +832,6 @@ de segurança.
 - Renderização de algumas expressões LaTeX.
 - Referências de imagens inválidas geradas pela IA.
 - Possíveis imprecisões conceituais nas respostas.
-- Validação em produção pendente.
 
 ### Novos arquivos
 
@@ -842,5 +842,5 @@ de segurança.
 
 ### Status
 
-Desenvolvimento concluído e validação local aprovada.
-Aguardando publicação e validação em produção.
+Desenvolvimento concluído.
+Publicação e validação em produção aprovadas.
