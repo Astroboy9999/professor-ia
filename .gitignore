@@ -6,3 +6,19 @@ __pycache__/
 materiais/
 # Arquivos de backup
 *.bak
+
+# Protecao adicional do ambiente local
+.venv*/
+venv/
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/

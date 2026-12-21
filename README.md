@@ -715,3 +715,132 @@ do Windows, sem desativar a proteção do sistema.
 - v0.12: RAG semântico.
 - v0.13: aprimoramento matemático e gráfico.
 - v1.0: consolidação da plataforma acadêmica.
+
+---
+
+## v0.11.1 — Manutenção e estabilidade
+
+Versão dedicada à confiabilidade, segurança preventiva
+e consistência dos dados acadêmicos.
+
+### Melhorias implementadas
+
+- Tratamento amigável da ausência de trechos relevantes.
+- Tratamento de respostas inválidas na geração de exercícios.
+- Validação da estrutura das questões geradas pela IA.
+- Normalização dos nomes dos assuntos.
+- Consolidação de variações de acentos, espaços e maiúsculas.
+- Preservação dos registros acadêmicos originais.
+- Padronização das datas no horário de Brasília.
+- Correção do agrupamento diário do painel acadêmico.
+- Formatação brasileira das datas na interface.
+- Ampliação das regras de proteção do .gitignore.
+
+### Horário e datas
+
+Os registros persistentes continuam armazenados em UTC.
+
+A apresentação das datas e o agrupamento diário
+utilizam o fuso America/Sao_Paulo.
+
+Datas inválidas ou ausentes recebem tratamento específico.
+
+### Ambiente de desenvolvimento — Ubuntu WSL
+
+Ambiente local validado:
+
+- Windows 11.
+- WSL 2.
+- Ubuntu 26.04 LTS.
+- Python 3.14.4.
+- Ambiente virtual independente.
+- Git e GitHub CLI.
+
+O ambiente Linux permite desenvolver o projeto sem
+desativar os mecanismos de segurança do Windows.
+
+### Retomando o desenvolvimento
+
+Abra o Ubuntu e execute:
+
+```bash
+cd /mnt/c/Users/mathe/professor-ia
+source ~/.venvs/professor-ia/bin/activate
+```
+
+Os caminhos podem variar em outros computadores.
+
+Verifique o ambiente:
+
+```bash
+python --version
+git branch --show-current
+git status
+python -m pip check
+```
+
+### Executando a aplicação localmente
+
+```bash
+python -m streamlit run app.py --server.address 127.0.0.1
+```
+
+Acesse http://127.0.0.1:8501 pelo navegador.
+
+Para interromper a aplicação, pressione Ctrl+C.
+
+### Executando os testes automatizados
+
+```bash
+python -m unittest discover -s . -p "teste_*.py" -v
+```
+
+### Validação técnica
+
+- 139 testes automatizados aprovados.
+- 8 testes funcionais locais aprovados.
+- 20 novos testes em relação à v0.11.
+- 6 testes de geração robusta.
+- 6 testes de normalização de assuntos.
+- 8 testes de datas e fuso horário.
+- Dependências verificadas sem incompatibilidades.
+- 14 novas regras de proteção no .gitignore.
+- Auditoria preventiva de credenciais realizada.
+
+### Segurança preventiva
+
+- Credenciais locais excluídas do versionamento.
+- Ambientes virtuais excluídos do versionamento.
+- Materiais acadêmicos locais ignorados pelo Git.
+- Proteção adicional para backups, logs e certificados.
+- Busca por padrões conhecidos de credenciais no código
+  e no histórico acessível do Git.
+- Permissão 600 nas credenciais do GitHub CLI.
+
+As verificações não substituem uma auditoria completa
+de segurança.
+
+### Limitações e pendências
+
+- Token do GitHub CLI armazenado em texto simples,
+  com acesso restrito ao proprietário.
+- Normalização textual não identifica todos os sinônimos.
+- Respostas da inteligência artificial podem conter erros.
+- Diagnósticos com poucas questões são preliminares.
+- Revisão do limite acumulado de chamadas à API.
+- Renderização de algumas expressões LaTeX.
+- Referências de imagens inválidas geradas pela IA.
+- Possíveis imprecisões conceituais nas respostas.
+- Validação em produção pendente.
+
+### Novos arquivos
+
+- datas.py
+- teste_datas.py
+- teste_geracao_robusta.py
+- teste_normalizacao.py
+
+### Status
+
+Desenvolvimento concluído e validação local aprovada.
+Aguardando publicação e validação em produção.

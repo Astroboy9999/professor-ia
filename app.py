@@ -1,3 +1,4 @@
+from datas import formatar_data_brasilia
 import streamlit as st
 from io import BytesIO
 from ia import gerar_resposta
@@ -334,7 +335,7 @@ elif pagina == "Sala de aula":
                 st.warning("Não foi possível consultar as conversas.")
         for registro in st.session_state.get("conversas_material", []):
             if registro["id"] != st.session_state.conversa_id:
-                if st.button("Abrir conversa — " + registro["atualizado_em"], key="abrir_" + registro["id"], disabled=st.session_state.get("conversa_pendente", False)):
+                if st.button("Abrir conversa — " + formatar_data_brasilia(registro.get("atualizado_em"), incluir_hora=True), key="abrir_" + registro["id"], disabled=st.session_state.get("conversa_pendente", False)):
                     st.session_state.conversa_id = registro["id"]
                     st.session_state.mensagens = registro["mensagens"]
                     st.rerun()

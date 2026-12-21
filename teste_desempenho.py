@@ -244,7 +244,7 @@ class TesteDesempenho(unittest.TestCase):
 
         self.assertEqual(
             data.isoformat(),
-            "2026-12-17"
+            "2026-12-16"
         )
 
     def test_evolucao_sem_data(self):

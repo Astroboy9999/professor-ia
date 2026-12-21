@@ -1,7 +1,7 @@
 
 import math
 from collections import defaultdict
-from datetime import datetime, timezone
+from datas import data_brasilia
 
 from memoria import carregar_exercicios, carregar_resultados
 from revisao import analisar_desempenho, classificar_desempenho
@@ -137,21 +137,7 @@ def analisar_disciplinas(resultados):
 # ==========================================
 
 def interpretar_data(valor):
-    if not isinstance(valor, str):
-        return None
-
-    try:
-        data = datetime.fromisoformat(
-            valor.replace("Z", "+00:00")
-        )
-
-        if data.tzinfo is None:
-            data = data.replace(tzinfo=timezone.utc)
-
-        return data.astimezone(timezone.utc).date()
-
-    except (ValueError, OverflowError):
-        return None
+    return data_brasilia(valor)
 
 
 def calcular_evolucao(resultados):

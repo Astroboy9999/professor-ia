@@ -1,3 +1,4 @@
+from datas import formatar_data_brasilia
 
 import json
 import re
@@ -16,6 +17,10 @@ TIPOS = (
     'Discursiva',
     'Matemática'
 )
+
+
+class ErroGeracaoExercicios(ValueError):
+    pass
 
 
 def ler_json(texto):
@@ -114,13 +119,35 @@ Não revele respostas no enunciado.
 Confira cálculos e hipóteses.
 Escape barras de LaTeX corretamente no JSON.'''
 
-    return validar_questoes(
-        ler_json(
-            gerador(pergunta=prompt, contexto=contexto)
-        ),
-        quantidade,
-        tipo
-    )
+    for tentativa in range(2):
+        resposta = gerador(
+            pergunta=prompt,
+            contexto=contexto
+        )
+
+        try:
+            return validar_questoes(
+                ler_json(resposta),
+                quantidade,
+                tipo
+            )
+
+        except ValueError as erro:
+            print(
+                f'[EXERCICIOS] Resposta invalida. '
+                f'Tentativa {tentativa + 1}/2.'
+            )
+
+            if tentativa == 1:
+                raise ErroGeracaoExercicios(
+                    'A IA nao conseguiu gerar questoes validas.'
+                ) from erro
+
+            prompt += (
+                '\nRevise rigorosamente o formato JSON, '
+                'a quantidade de questoes, as alternativas '
+                'e os gabaritos antes de responder.'
+            )
 
 
 def corrigir(questao, resposta, gerador, contexto):
@@ -308,7 +335,7 @@ def exibir_exercicios(
             st.caption(
                 f"{registro['nivel']} | "
                 f"{len(registro['questoes'])} questões | "
-                f"{registro['criado_em'][:10]}"
+                f"{formatar_data_brasilia(registro.get('criado_em'))}"
             )
 
             if st.button(
@@ -372,9 +399,11 @@ def exibir_exercicios(
                     )
 
                     if not contexto.strip():
-                        raise ValueError(
-                            'Nenhum trecho relevante encontrado.'
+                        st.warning(
+                            'Nenhum trecho relacionado ao assunto foi encontrado. '
+                            'Tente reformular o assunto ou selecionar outro material.'
                         )
+                        return
 
                     questoes = gerar_questoes(
                         gerador,
@@ -386,10 +415,20 @@ def exibir_exercicios(
                         contexto
                     )
 
+            except ErroGeracaoExercicios:
+                st.warning(
+                    'A inteligência artificial não conseguiu '
+                    'gerar questões válidas. '
+                    'Tente novamente ou reduza a quantidade.'
+                )
+
             except Exception as erro:
                 st.error(
-                    f'Não foi possível gerar a lista: '
-                    f'{type(erro).__name__}.'
+                    'Não foi possível gerar a lista. '
+                    'Tente novamente mais tarde.'
+                )
+                print(
+                    f'[ERRO EXERCICIOS] {type(erro).__name__}'
                 )
 
             else:

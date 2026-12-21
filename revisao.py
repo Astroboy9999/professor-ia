@@ -1,5 +1,6 @@
 
 import math
+import unicodedata
 from memoria import carregar_exercicios, carregar_resultados
 
 
@@ -20,6 +21,18 @@ def classificar_desempenho(media, quantidade):
         return "Bom desempenho"
 
     return "Desempenho elevado"
+
+
+def normalizar_assunto(assunto):
+    texto = unicodedata.normalize("NFD", assunto.casefold())
+
+    texto = "".join(
+        caractere
+        for caractere in texto
+        if not unicodedata.combining(caractere)
+    )
+
+    return " ".join(texto.split())
 
 
 def analisar_desempenho(exercicios, resultados):
@@ -65,7 +78,7 @@ def analisar_desempenho(exercicios, resultados):
         disciplina = exercicio["disciplina"]
         assunto = exercicio["assunto"].strip()
 
-        chave = (disciplina, assunto.casefold())
+        chave = (disciplina, normalizar_assunto(assunto))
 
         grupo = grupos.setdefault(
             chave,
