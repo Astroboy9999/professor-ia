@@ -926,10 +926,10 @@ não uma média geral de desempenho.
 - A latência da recuperação local não representa
   o tempo total das chamadas à API.
 - Respostas e gabaritos gerados pela IA podem conter erros.
-- Validação em produção ainda pendente.
+- Validação em produção: 4 testes funcionais aprovados.
 
 ### Status
 
 Desenvolvimento concluído.
 Validação local aprovada.
-Publicação e validação em produção pendentes.
+Publicação e validação em produção aprovadas.
