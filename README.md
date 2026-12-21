@@ -844,3 +844,92 @@ de segurança.
 
 Desenvolvimento concluído.
 Publicação e validação em produção aprovadas.
+
+---
+
+## v0.12 — RAG híbrido e recuperação inteligente
+
+### Objetivo
+
+Melhorar a recuperação de conteúdo acadêmico,
+combinando busca lexical e semântica, reduzindo
+o contexto desnecessário enviado à inteligência artificial.
+
+### Funcionalidades implementadas
+
+- Motor de busca lexical baseado em TF-IDF.
+- Motor de busca semântica baseado em embeddings.
+- Modelo gemini-embedding-2 com 768 dimensões.
+- Similaridade de cosseno.
+- Motor híbrido com fusão ponderada de rankings (RRF).
+- Cache de embeddings com reutilização de índices.
+- Fallback lexical em caso de falha do motor semântico.
+- Filtro de relevância semântica.
+- Integração com a sala de aula e exercícios.
+- Benchmark acadêmico comparativo.
+- Diagnóstico da recuperação de fragmentos.
+
+### Configuração inicial
+
+- Peso semântico: 70%.
+- Peso lexical: 30%.
+- Constante RRF: 60.
+- Limite de similaridade na integração: 0.60.
+- Até 5 fragmentos recuperados por consulta.
+
+### Benchmark acadêmico
+
+O benchmark semântico utilizou 50 perguntas:
+
+- 40 perguntas com resposta esperada.
+- 10 perguntas sem resposta no material de referência.
+
+Com limite de similaridade de 0.70:
+
+- Hit Rate@1: 97,5%.
+- Hit Rate@5: 97,5%.
+- Recall@5: 97,5%.
+- MRR: 0,975.
+- Rejeição correta: 100%.
+
+Os testes funcionais com materiais reais demonstraram
+a necessidade de ajustar o limite de similaridade.
+
+O limite de 0.60 foi adotado como configuração inicial
+da integração, sem garantia de validade universal.
+
+### Validação técnica
+
+- 352 testes automatizados aprovados.
+- 3 testes funcionais finais locais aprovados.
+- Recuperação de conteúdo acadêmico validada.
+- Reutilização do cache validada.
+- Rejeição de pergunta irrelevante validada.
+- Geração e correção de exercícios validadas.
+
+Em uma consulta sobre custo marginal:
+
+- Contexto original: 14.780 caracteres.
+- Contexto recuperado: 796 caracteres.
+- Redução do contexto: 94,6%.
+
+Esse resultado representa uma consulta específica,
+não uma média geral de desempenho.
+
+### Limitações e pendências
+
+- O limite de similaridade pode exigir ajustes futuros.
+- Perguntas relevantes podem ser rejeitadas.
+- Perguntas irrelevantes podem recuperar fragmentos.
+- A redução do contexto não garante maior precisão.
+- Os benchmarks não representam todos os materiais.
+- A latência da recuperação local não representa
+  o tempo total das chamadas à API.
+- Respostas e gabaritos gerados pela IA podem conter erros.
+- Validação em produção ainda pendente.
+
+### Status
+
+Desenvolvimento concluído.
+Validação local aprovada.
+Publicação e validação em produção pendentes.

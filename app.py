@@ -1,7 +1,7 @@
 from datas import formatar_data_brasilia
 import streamlit as st
 from io import BytesIO
-from ia import gerar_resposta
+from ia import gerar_resposta, criar_cliente
 from exercicios import exibir_exercicios
 import matplotlib.pyplot as plt
 from autenticacao import exigir_autenticacao
@@ -24,8 +24,11 @@ from biblioteca import (
 )
 from rag import (
     dividir_material,
-    recuperar_fragmentos,
     montar_contexto_rag
+)
+
+from rag_integrado import (
+    recuperar_fragmentos_integrados
 )
 from conversa import (
     iniciar_conversa,
@@ -41,7 +44,14 @@ st.set_page_config(
     layout="wide"
 )
 cliente, usuario_id = exigir_autenticacao()
-
+def recuperar_fragmentos(pergunta, fragmentos):
+    return recuperar_fragmentos_integrados(
+        cliente_storage=cliente,
+        cliente_embedding=criar_cliente(),
+        usuario_id=usuario_id,
+        pergunta=pergunta,
+        fragmentos=fragmentos
+    )
 
 def listar_materiais(disciplina):
     try:
@@ -397,9 +407,7 @@ revisar conceitos ou aprofundar um assunto.
 
                         contexto = montar_contexto_rag(resultados)
 
-                        # Fallback caso nenhum fragmento seja recuperado
-                        if not contexto.strip():
-                            contexto = contexto_original
+
 
                         # Monitoramento da reducao do contexto
                         print(f"[RAG] Contexto original: {len(contexto_original)} caracteres")
@@ -408,7 +416,8 @@ revisar conceitos ou aprofundar um assunto.
 
                         if not contexto.strip():
                             st.warning(
-                                "O material não possui texto extraível."
+                                "Nenhum trecho relevante foi encontrado. "
+                                "Tente reformular sua pergunta ou selecionar outro material."
                             )
 
                         elif len(contexto) > 100000:
