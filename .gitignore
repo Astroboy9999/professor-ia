@@ -22,3 +22,7 @@ venv/
 .mypy_cache/
 .coverage
 htmlcov/
+
+# Cache local de embeddings
+benchmarks/cache_*.json
+benchmarks/cache_*.tmp
