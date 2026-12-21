@@ -1,0 +1,353 @@
+
+[
+  {
+    "id": "P001",
+    "disciplina": "Microeconomia",
+    "categoria": "direta",
+    "pergunta": "Quais são as características da concorrência perfeita?",
+    "relevantes": ["MIC01"]
+  },
+  {
+    "id": "P002",
+    "disciplina": "Microeconomia",
+    "categoria": "direta",
+    "pergunta": "Como funciona o modelo de Cournot?",
+    "relevantes": ["MIC07"]
+  },
+  {
+    "id": "P003",
+    "disciplina": "Microeconomia",
+    "categoria": "parafrase",
+    "pergunta": "Qual estrutura possui somente um vendedor e obstáculos ao ingresso de rivais?",
+    "relevantes": ["MIC04"]
+  },
+  {
+    "id": "P004",
+    "disciplina": "Microeconomia",
+    "categoria": "parafrase",
+    "pergunta": "Qual modelo de oligopólio pressupõe que os concorrentes disputam clientes escolhendo valores de venda?",
+    "relevantes": ["MIC08"]
+  },
+  {
+    "id": "P005",
+    "disciplina": "Microeconomia",
+    "categoria": "natural",
+    "pergunta": "Por que uma empresa continua funcionando mesmo perdendo dinheiro?",
+    "relevantes": ["MIC03"]
+  },
+  {
+    "id": "P006",
+    "disciplina": "Microeconomia",
+    "categoria": "natural",
+    "pergunta": "Por que duas pessoas podem pagar valores diferentes pelo mesmo produto sem que exista diferença nos gastos para produzi-lo?",
+    "relevantes": ["MIC06"]
+  },
+  {
+    "id": "P007",
+    "disciplina": "Microeconomia",
+    "categoria": "formula",
+    "pergunta": "Como calcular L = (P - CMg) / P quando P = 100 e CMg = 60?",
+    "relevantes": ["MIC05"]
+  },
+  {
+    "id": "P008",
+    "disciplina": "Microeconomia",
+    "categoria": "formula",
+    "pergunta": "Qual é a condição RMg = CMg e como ela se aplica à maximização do lucro?",
+    "relevantes": ["MIC02"]
+  },
+  {
+    "id": "P009",
+    "disciplina": "Microeconomia",
+    "categoria": "sem_resposta",
+    "pergunta": "Como calcular a variação compensatória utilizando a função de despesa?",
+    "relevantes": []
+  },
+  {
+    "id": "P010",
+    "disciplina": "Microeconomia",
+    "categoria": "sem_resposta",
+    "pergunta": "Como funciona a fotossíntese?",
+    "relevantes": []
+  },
+  {
+    "id": "P011",
+    "disciplina": "Macroeconomia",
+    "categoria": "direta",
+    "pergunta": "O que é o Produto Interno Bruto?",
+    "relevantes": ["MAC01"]
+  },
+  {
+    "id": "P012",
+    "disciplina": "Macroeconomia",
+    "categoria": "direta",
+    "pergunta": "Quais são os instrumentos da política fiscal?",
+    "relevantes": ["MAC04"]
+  },
+  {
+    "id": "P013",
+    "disciplina": "Macroeconomia",
+    "categoria": "parafrase",
+    "pergunta": "Como distinguir o crescimento da produção do simples encarecimento dos produtos?",
+    "relevantes": ["MAC10"]
+  },
+  {
+    "id": "P014",
+    "disciplina": "Macroeconomia",
+    "categoria": "parafrase",
+    "pergunta": "O que acontece quando são necessárias mais unidades da moeda nacional para adquirir uma unidade estrangeira?",
+    "relevantes": ["MAC09"]
+  },
+  {
+    "id": "P015",
+    "disciplina": "Macroeconomia",
+    "categoria": "natural",
+    "pergunta": "Por que meu salário compra menos coisas do que comprava antes?",
+    "relevantes": ["MAC02"]
+  },
+  {
+    "id": "P016",
+    "disciplina": "Macroeconomia",
+    "categoria": "natural",
+    "pergunta": "Por que o banco central torna os empréstimos mais caros para tentar conter a alta dos preços?",
+    "relevantes": ["MAC03"]
+  },
+  {
+    "id": "P017",
+    "disciplina": "Macroeconomia",
+    "categoria": "formula",
+    "pergunta": "Como calcular o multiplicador k = 1 / (1 - c) quando c = 0,8?",
+    "relevantes": ["MAC05"]
+  },
+  {
+    "id": "P018",
+    "disciplina": "Macroeconomia",
+    "categoria": "formula",
+    "pergunta": "Quais componentes econômicos estão representados em DA = C + I + G + NX?",
+    "relevantes": ["MAC06"]
+  },
+  {
+    "id": "P019",
+    "disciplina": "Macroeconomia",
+    "categoria": "sem_resposta",
+    "pergunta": "Como derivar a regra de ouro da acumulação de capital no modelo de Solow?",
+    "relevantes": []
+  },
+  {
+    "id": "P020",
+    "disciplina": "Macroeconomia",
+    "categoria": "sem_resposta",
+    "pergunta": "Quais são as etapas da divisão celular por mitose?",
+    "relevantes": []
+  },
+  {
+    "id": "P021",
+    "disciplina": "Econometria",
+    "categoria": "direta",
+    "pergunta": "O que é heterocedasticidade?",
+    "relevantes": ["ECO04"]
+  },
+  {
+    "id": "P022",
+    "disciplina": "Econometria",
+    "categoria": "direta",
+    "pergunta": "Explique o teorema de Gauss-Markov.",
+    "relevantes": ["ECO03"]
+  },
+  {
+    "id": "P023",
+    "disciplina": "Econometria",
+    "categoria": "parafrase",
+    "pergunta": "Qual procedimento ajusta uma reta reduzindo ao mínimo a soma das diferenças quadráticas entre previsões e observações?",
+    "relevantes": ["ECO02"]
+  },
+  {
+    "id": "P024",
+    "disciplina": "Econometria",
+    "categoria": "parafrase",
+    "pergunta": "Como se chama a dependência linear entre perturbações de períodos distintos?",
+    "relevantes": ["ECO05"]
+  },
+  {
+    "id": "P025",
+    "disciplina": "Econometria",
+    "categoria": "natural",
+    "pergunta": "Por que fica difícil separar o efeito de dois fatores quando eles se movimentam quase sempre juntos?",
+    "relevantes": ["ECO06"]
+  },
+  {
+    "id": "P026",
+    "disciplina": "Econometria",
+    "categoria": "natural",
+    "pergunta": "O que acontece com minhas estimativas quando deixo de fora um fator importante que está relacionado com uma das variáveis incluídas?",
+    "relevantes": ["ECO10"]
+  },
+  {
+    "id": "P027",
+    "disciplina": "Econometria",
+    "categoria": "formula",
+    "pergunta": "Como interpretar R² = 1 - SQR / SQT?",
+    "relevantes": ["ECO07"]
+  },
+  {
+    "id": "P028",
+    "disciplina": "Econometria",
+    "categoria": "formula",
+    "pergunta": "Qual procedimento utiliza t = (beta estimado - beta hipotético) / erro-padrão?",
+    "relevantes": ["ECO08"]
+  },
+  {
+    "id": "P029",
+    "disciplina": "Econometria",
+    "categoria": "sem_resposta",
+    "pergunta": "Como implementar o teste de raiz unitária de Dickey-Fuller aumentado?",
+    "relevantes": []
+  },
+  {
+    "id": "P030",
+    "disciplina": "Econometria",
+    "categoria": "sem_resposta",
+    "pergunta": "Como ocorre a formação das rochas vulcânicas?",
+    "relevantes": []
+  },
+  {
+    "id": "P031",
+    "disciplina": "Estatística",
+    "categoria": "direta",
+    "pergunta": "O que é a distribuição normal?",
+    "relevantes": ["EST06"]
+  },
+  {
+    "id": "P032",
+    "disciplina": "Estatística",
+    "categoria": "direta",
+    "pergunta": "Explique o teorema central do limite.",
+    "relevantes": ["EST10"]
+  },
+  {
+    "id": "P033",
+    "disciplina": "Estatística",
+    "categoria": "parafrase",
+    "pergunta": "Qual medida divide uma sequência ordenada de dados em duas metades?",
+    "relevantes": ["EST02"]
+  },
+  {
+    "id": "P034",
+    "disciplina": "Estatística",
+    "categoria": "parafrase",
+    "pergunta": "Qual modelo probabilístico contabiliza ocorrências favoráveis em repetições independentes de um experimento com duas possibilidades?",
+    "relevantes": ["EST07"]
+  },
+  {
+    "id": "P035",
+    "disciplina": "Estatística",
+    "categoria": "natural",
+    "pergunta": "Como descobrir o quanto meus dados estão espalhados usando a mesma unidade dos valores coletados?",
+    "relevantes": ["EST04"]
+  },
+  {
+    "id": "P036",
+    "disciplina": "Estatística",
+    "categoria": "natural",
+    "pergunta": "Como construir uma faixa de valores por um método que acerte o parâmetro verdadeiro em 95% das repetições?",
+    "relevantes": ["EST08"]
+  },
+  {
+    "id": "P037",
+    "disciplina": "Estatística",
+    "categoria": "formula",
+    "pergunta": "Como calcular a média aritmética usando x_barra = soma(x_i) / n?",
+    "relevantes": ["EST01"]
+  },
+  {
+    "id": "P038",
+    "disciplina": "Estatística",
+    "categoria": "formula",
+    "pergunta": "Como calcular P(A|B) = P(A interseção B) / P(B)?",
+    "relevantes": ["EST05"]
+  },
+  {
+    "id": "P039",
+    "disciplina": "Estatística",
+    "categoria": "sem_resposta",
+    "pergunta": "Como executar uma análise de variância ANOVA de dois fatores com interação?",
+    "relevantes": []
+  },
+  {
+    "id": "P040",
+    "disciplina": "Estatística",
+    "categoria": "sem_resposta",
+    "pergunta": "Quais são os principais movimentos tectônicos?",
+    "relevantes": []
+  },
+  {
+    "id": "P041",
+    "disciplina": "Matemática",
+    "categoria": "direta",
+    "pergunta": "O que é a matriz Hessiana?",
+    "relevantes": ["MAT07"]
+  },
+  {
+    "id": "P042",
+    "disciplina": "Matemática",
+    "categoria": "direta",
+    "pergunta": "Como funciona o método dos multiplicadores de Lagrange?",
+    "relevantes": ["MAT06"]
+  },
+  {
+    "id": "P043",
+    "disciplina": "Matemática",
+    "categoria": "parafrase",
+    "pergunta": "Qual operação permite determinar a área com sinal delimitada por uma curva e o eixo horizontal?",
+    "relevantes": ["MAT08"]
+  },
+  {
+    "id": "P044",
+    "disciplina": "Matemática",
+    "categoria": "parafrase",
+    "pergunta": "Qual conceito matemático descreve a inclinação instantânea de uma curva?",
+    "relevantes": ["MAT01"]
+  },
+  {
+    "id": "P045",
+    "disciplina": "Matemática",
+    "categoria": "natural",
+    "pergunta": "Como descubro o efeito de alterar somente uma entrada de uma expressão sem mexer nas outras?",
+    "relevantes": ["MAT03"]
+  },
+  {
+    "id": "P046",
+    "disciplina": "Matemática",
+    "categoria": "natural",
+    "pergunta": "Como verificar se um ponto com inclinação zero corresponde a um pico da curva?",
+    "relevantes": ["MAT05"]
+  },
+  {
+    "id": "P047",
+    "disciplina": "Matemática",
+    "categoria": "formula",
+    "pergunta": "Qual regra permite calcular a derivada de x^5?",
+    "relevantes": ["MAT02"]
+  },
+  {
+    "id": "P048",
+    "disciplina": "Matemática",
+    "categoria": "formula",
+    "pergunta": "Como derivar uma composição f(g(x)) utilizando f'(g(x)) vezes g'(x)?",
+    "relevantes": ["MAT04"]
+  },
+  {
+    "id": "P049",
+    "disciplina": "Matemática",
+    "categoria": "sem_resposta",
+    "pergunta": "Como calcular a transformada de Laplace de uma função periódica?",
+    "relevantes": []
+  },
+  {
+    "id": "P050",
+    "disciplina": "Matemática",
+    "categoria": "sem_resposta",
+    "pergunta": "Como funciona a síntese de proteínas nos ribossomos?",
+    "relevantes": []
+  }
+]

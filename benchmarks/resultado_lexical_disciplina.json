@@ -1,0 +1,1256 @@
+{
+  "motor": "RAG lexical - TF-IDF",
+  "escopo": "disciplina",
+  "resumo": {
+    "hit_rate_1": 0.775,
+    "hit_rate_5": 0.9,
+    "precision_5": 0.18000000000000002,
+    "recall_5": 0.9,
+    "mrr": 0.8229166666666666,
+    "rejeicao_correta": 0.1,
+    "latencia_media_ms": 2.5841482602481847,
+    "latencia_p95_ms": 2.991789999214234,
+    "total": 50,
+    "com_resposta": 40,
+    "sem_resposta": 10
+  },
+  "por_disciplina": {
+    "Microeconomia": {
+      "hit_rate_1": 0.625,
+      "hit_rate_5": 0.75,
+      "precision_5": 0.15000000000000002,
+      "recall_5": 0.75,
+      "mrr": 0.6875,
+      "rejeicao_correta": 0,
+      "latencia_media_ms": 3.2988663002470275,
+      "latencia_p95_ms": 9.02959100130829,
+      "total": 10,
+      "com_resposta": 8,
+      "sem_resposta": 2
+    },
+    "Macroeconomia": {
+      "hit_rate_1": 0.625,
+      "hit_rate_5": 0.875,
+      "precision_5": 0.17500000000000002,
+      "recall_5": 0.875,
+      "mrr": 0.7083333333333334,
+      "rejeicao_correta": 0,
+      "latencia_media_ms": 2.41036060051556,
+      "latencia_p95_ms": 2.673110999239725,
+      "total": 10,
+      "com_resposta": 8,
+      "sem_resposta": 2
+    },
+    "Econometria": {
+      "hit_rate_1": 1,
+      "hit_rate_5": 1,
+      "precision_5": 0.2,
+      "recall_5": 1.0,
+      "mrr": 1.0,
+      "rejeicao_correta": 0,
+      "latencia_media_ms": 2.4453909005387686,
+      "latencia_p95_ms": 2.8154629999335157,
+      "total": 10,
+      "com_resposta": 8,
+      "sem_resposta": 2
+    },
+    "Estatística": {
+      "hit_rate_1": 0.75,
+      "hit_rate_5": 0.875,
+      "precision_5": 0.17500000000000002,
+      "recall_5": 0.875,
+      "mrr": 0.8125,
+      "rejeicao_correta": 0.5,
+      "latencia_media_ms": 2.356034300282772,
+      "latencia_p95_ms": 2.6064240009873174,
+      "total": 10,
+      "com_resposta": 8,
+      "sem_resposta": 2
+    },
+    "Matemática": {
+      "hit_rate_1": 0.875,
+      "hit_rate_5": 1,
+      "precision_5": 0.2,
+      "recall_5": 1.0,
+      "mrr": 0.90625,
+      "rejeicao_correta": 0,
+      "latencia_media_ms": 2.4100891996567952,
+      "latencia_p95_ms": 2.991789999214234,
+      "total": 10,
+      "com_resposta": 8,
+      "sem_resposta": 2
+    }
+  },
+  "por_categoria": {
+    "direta": {
+      "hit_rate_1": 0.8,
+      "hit_rate_5": 1,
+      "precision_5": 0.2,
+      "recall_5": 1.0,
+      "mrr": 0.9,
+      "latencia_media_ms": 3.0157764003888587,
+      "latencia_p95_ms": 9.02959100130829,
+      "total": 10,
+      "com_resposta": 10,
+      "sem_resposta": 0
+    },
+    "parafrase": {
+      "hit_rate_1": 0.7,
+      "hit_rate_5": 0.8,
+      "precision_5": 0.16,
+      "recall_5": 0.8,
+      "mrr": 0.7333333333333333,
+      "latencia_media_ms": 2.595833400118863,
+      "latencia_p95_ms": 3.3421930002077715,
+      "total": 10,
+      "com_resposta": 10,
+      "sem_resposta": 0
+    },
+    "natural": {
+      "hit_rate_1": 0.7,
+      "hit_rate_5": 0.8,
+      "precision_5": 0.16,
+      "recall_5": 0.8,
+      "mrr": 0.725,
+      "latencia_media_ms": 2.3927615000502556,
+      "latencia_p95_ms": 2.6064240009873174,
+      "total": 10,
+      "com_resposta": 10,
+      "sem_resposta": 0
+    },
+    "formula": {
+      "hit_rate_1": 0.9,
+      "hit_rate_5": 1,
+      "precision_5": 0.2,
+      "recall_5": 1.0,
+      "mrr": 0.9333333333333333,
+      "latencia_media_ms": 2.4633047005409026,
+      "latencia_p95_ms": 2.8154629999335157,
+      "total": 10,
+      "com_resposta": 10,
+      "sem_resposta": 0
+    },
+    "sem_resposta": {
+      "rejeicao_correta": 0.1,
+      "latencia_media_ms": 2.4530653001420433,
+      "latencia_p95_ms": 2.8741490004904335,
+      "total": 10,
+      "com_resposta": 0,
+      "sem_resposta": 10
+    }
+  },
+  "resultados": [
+    {
+      "id": "P001",
+      "disciplina": "Microeconomia",
+      "categoria": "direta",
+      "pergunta": "Quais são as características da concorrência perfeita?",
+      "relevantes": [
+        "MIC01"
+      ],
+      "recuperados": [
+        "MIC02",
+        "MIC01",
+        "MIC09",
+        "MIC10",
+        "MIC06"
+      ],
+      "metricas": {
+        "hit_rate_1": 0,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 0.5
+      },
+      "tempo_ms": 9.02959100130829
+    },
+    {
+      "id": "P002",
+      "disciplina": "Microeconomia",
+      "categoria": "direta",
+      "pergunta": "Como funciona o modelo de Cournot?",
+      "relevantes": [
+        "MIC07"
+      ],
+      "recuperados": [
+        "MIC07",
+        "MIC09",
+        "MIC08",
+        "MIC06",
+        "MIC04"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.388188000622904
+    },
+    {
+      "id": "P003",
+      "disciplina": "Microeconomia",
+      "categoria": "parafrase",
+      "pergunta": "Qual estrutura possui somente um vendedor e obstáculos ao ingresso de rivais?",
+      "relevantes": [
+        "MIC04"
+      ],
+      "recuperados": [
+        "MIC04",
+        "MIC02",
+        "MIC08",
+        "MIC10",
+        "MIC07"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.903651000451646
+    },
+    {
+      "id": "P004",
+      "disciplina": "Microeconomia",
+      "categoria": "parafrase",
+      "pergunta": "Qual modelo de oligopólio pressupõe que os concorrentes disputam clientes escolhendo valores de venda?",
+      "relevantes": [
+        "MIC08"
+      ],
+      "recuperados": [
+        "MIC07",
+        "MIC09",
+        "MIC06",
+        "MIC04",
+        "MIC05"
+      ],
+      "metricas": {
+        "hit_rate_1": 0,
+        "hit_rate_5": 0,
+        "precision_5": 0.0,
+        "recall_5": 0.0,
+        "mrr": 0
+      },
+      "tempo_ms": 3.3421930002077715
+    },
+    {
+      "id": "P005",
+      "disciplina": "Microeconomia",
+      "categoria": "natural",
+      "pergunta": "Por que uma empresa continua funcionando mesmo perdendo dinheiro?",
+      "relevantes": [
+        "MIC03"
+      ],
+      "recuperados": [
+        "MIC10",
+        "MIC06",
+        "MIC08",
+        "MIC09",
+        "MIC02"
+      ],
+      "metricas": {
+        "hit_rate_1": 0,
+        "hit_rate_5": 0,
+        "precision_5": 0.0,
+        "recall_5": 0.0,
+        "mrr": 0
+      },
+      "tempo_ms": 2.5960639995901147
+    },
+    {
+      "id": "P006",
+      "disciplina": "Microeconomia",
+      "categoria": "natural",
+      "pergunta": "Por que duas pessoas podem pagar valores diferentes pelo mesmo produto sem que exista diferença nos gastos para produzi-lo?",
+      "relevantes": [
+        "MIC06"
+      ],
+      "recuperados": [
+        "MIC06",
+        "MIC05",
+        "MIC09",
+        "MIC04",
+        "MIC08"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.285692000441486
+    },
+    {
+      "id": "P007",
+      "disciplina": "Microeconomia",
+      "categoria": "formula",
+      "pergunta": "Como calcular L = (P - CMg) / P quando P = 100 e CMg = 60?",
+      "relevantes": [
+        "MIC05"
+      ],
+      "recuperados": [
+        "MIC05",
+        "MIC07",
+        "MIC06",
+        "MIC02",
+        "MIC03"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.7602769987424836
+    },
+    {
+      "id": "P008",
+      "disciplina": "Microeconomia",
+      "categoria": "formula",
+      "pergunta": "Qual é a condição RMg = CMg e como ela se aplica à maximização do lucro?",
+      "relevantes": [
+        "MIC02"
+      ],
+      "recuperados": [
+        "MIC02",
+        "MIC03",
+        "MIC07",
+        "MIC05",
+        "MIC04"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.4286650004796684
+    },
+    {
+      "id": "P009",
+      "disciplina": "Microeconomia",
+      "categoria": "sem_resposta",
+      "pergunta": "Como calcular a variação compensatória utilizando a função de despesa?",
+      "relevantes": [],
+      "recuperados": [
+        "MIC09",
+        "MIC10",
+        "MIC07",
+        "MIC06",
+        "MIC04"
+      ],
+      "metricas": {
+        "rejeicao_correta": 0
+      },
+      "tempo_ms": 2.3801930001354776
+    },
+    {
+      "id": "P010",
+      "disciplina": "Microeconomia",
+      "categoria": "sem_resposta",
+      "pergunta": "Como funciona a fotossíntese?",
+      "relevantes": [],
+      "recuperados": [
+        "MIC07"
+      ],
+      "metricas": {
+        "rejeicao_correta": 0
+      },
+      "tempo_ms": 2.8741490004904335
+    },
+    {
+      "id": "P011",
+      "disciplina": "Macroeconomia",
+      "categoria": "direta",
+      "pergunta": "O que é o Produto Interno Bruto?",
+      "relevantes": [
+        "MAC01"
+      ],
+      "recuperados": [
+        "MAC01",
+        "MAC07",
+        "MAC10",
+        "MAC08"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.646961000209558
+    },
+    {
+      "id": "P012",
+      "disciplina": "Macroeconomia",
+      "categoria": "direta",
+      "pergunta": "Quais são os instrumentos da política fiscal?",
+      "relevantes": [
+        "MAC04"
+      ],
+      "recuperados": [
+        "MAC04",
+        "MAC03",
+        "MAC08",
+        "MAC01",
+        "MAC02"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.186744000937324
+    },
+    {
+      "id": "P013",
+      "disciplina": "Macroeconomia",
+      "categoria": "parafrase",
+      "pergunta": "Como distinguir o crescimento da produção do simples encarecimento dos produtos?",
+      "relevantes": [
+        "MAC10"
+      ],
+      "recuperados": [
+        "MAC02",
+        "MAC07",
+        "MAC10",
+        "MAC05",
+        "MAC03"
+      ],
+      "metricas": {
+        "hit_rate_1": 0,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 0.3333333333333333
+      },
+      "tempo_ms": 2.3958620004123077
+    },
+    {
+      "id": "P014",
+      "disciplina": "Macroeconomia",
+      "categoria": "parafrase",
+      "pergunta": "O que acontece quando são necessárias mais unidades da moeda nacional para adquirir uma unidade estrangeira?",
+      "relevantes": [
+        "MAC09"
+      ],
+      "recuperados": [
+        "MAC09",
+        "MAC02",
+        "MAC07",
+        "MAC01",
+        "MAC08"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.1190430015849415
+    },
+    {
+      "id": "P015",
+      "disciplina": "Macroeconomia",
+      "categoria": "natural",
+      "pergunta": "Por que meu salário compra menos coisas do que comprava antes?",
+      "relevantes": [
+        "MAC02"
+      ],
+      "recuperados": [
+        "MAC02",
+        "MAC07",
+        "MAC10",
+        "MAC08",
+        "MAC09"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.5453979997109855
+    },
+    {
+      "id": "P016",
+      "disciplina": "Macroeconomia",
+      "categoria": "natural",
+      "pergunta": "Por que o banco central torna os empréstimos mais caros para tentar conter a alta dos preços?",
+      "relevantes": [
+        "MAC03"
+      ],
+      "recuperados": [
+        "MAC02",
+        "MAC07",
+        "MAC10",
+        "MAC08",
+        "MAC06"
+      ],
+      "metricas": {
+        "hit_rate_1": 0,
+        "hit_rate_5": 0,
+        "precision_5": 0.0,
+        "recall_5": 0.0,
+        "mrr": 0
+      },
+      "tempo_ms": 2.2849209999549203
+    },
+    {
+      "id": "P017",
+      "disciplina": "Macroeconomia",
+      "categoria": "formula",
+      "pergunta": "Como calcular o multiplicador k = 1 / (1 - c) quando c = 0,8?",
+      "relevantes": [
+        "MAC05"
+      ],
+      "recuperados": [
+        "MAC05",
+        "MAC03",
+        "MAC02",
+        "MAC09"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.5829660007730126
+    },
+    {
+      "id": "P018",
+      "disciplina": "Macroeconomia",
+      "categoria": "formula",
+      "pergunta": "Quais componentes econômicos estão representados em DA = C + I + G + NX?",
+      "relevantes": [
+        "MAC06"
+      ],
+      "recuperados": [
+        "MAC09",
+        "MAC07",
+        "MAC06",
+        "MAC08",
+        "MAC02"
+      ],
+      "metricas": {
+        "hit_rate_1": 0,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 0.3333333333333333
+      },
+      "tempo_ms": 2.3283130012714537
+    },
+    {
+      "id": "P019",
+      "disciplina": "Macroeconomia",
+      "categoria": "sem_resposta",
+      "pergunta": "Como derivar a regra de ouro da acumulação de capital no modelo de Solow?",
+      "relevantes": [],
+      "recuperados": [
+        "MAC05",
+        "MAC08",
+        "MAC03",
+        "MAC09",
+        "MAC02"
+      ],
+      "metricas": {
+        "rejeicao_correta": 0
+      },
+      "tempo_ms": 2.673110999239725
+    },
+    {
+      "id": "P020",
+      "disciplina": "Macroeconomia",
+      "categoria": "sem_resposta",
+      "pergunta": "Quais são as etapas da divisão celular por mitose?",
+      "relevantes": [],
+      "recuperados": [
+        "MAC09",
+        "MAC07",
+        "MAC01",
+        "MAC08",
+        "MAC03"
+      ],
+      "metricas": {
+        "rejeicao_correta": 0
+      },
+      "tempo_ms": 2.3402870010613697
+    },
+    {
+      "id": "P021",
+      "disciplina": "Econometria",
+      "categoria": "direta",
+      "pergunta": "O que é heterocedasticidade?",
+      "relevantes": [
+        "ECO04"
+      ],
+      "recuperados": [
+        "ECO04"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.3583010006404947
+    },
+    {
+      "id": "P022",
+      "disciplina": "Econometria",
+      "categoria": "direta",
+      "pergunta": "Explique o teorema de Gauss-Markov.",
+      "relevantes": [
+        "ECO03"
+      ],
+      "recuperados": [
+        "ECO03",
+        "ECO10",
+        "ECO05",
+        "ECO09",
+        "ECO04"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.2448840009019477
+    },
+    {
+      "id": "P023",
+      "disciplina": "Econometria",
+      "categoria": "parafrase",
+      "pergunta": "Qual procedimento ajusta uma reta reduzindo ao mínimo a soma das diferenças quadráticas entre previsões e observações?",
+      "relevantes": [
+        "ECO02"
+      ],
+      "recuperados": [
+        "ECO02",
+        "ECO09",
+        "ECO01",
+        "ECO06",
+        "ECO05"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.7419529997132486
+    },
+    {
+      "id": "P024",
+      "disciplina": "Econometria",
+      "categoria": "parafrase",
+      "pergunta": "Como se chama a dependência linear entre perturbações de períodos distintos?",
+      "relevantes": [
+        "ECO05"
+      ],
+      "recuperados": [
+        "ECO05",
+        "ECO01",
+        "ECO03",
+        "ECO10",
+        "ECO08"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.4173930014512734
+    },
+    {
+      "id": "P025",
+      "disciplina": "Econometria",
+      "categoria": "natural",
+      "pergunta": "Por que fica difícil separar o efeito de dois fatores quando eles se movimentam quase sempre juntos?",
+      "relevantes": [
+        "ECO06"
+      ],
+      "recuperados": [
+        "ECO06",
+        "ECO10",
+        "ECO07",
+        "ECO05",
+        "ECO04"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.262146999782999
+    },
+    {
+      "id": "P026",
+      "disciplina": "Econometria",
+      "categoria": "natural",
+      "pergunta": "O que acontece com minhas estimativas quando deixo de fora um fator importante que está relacionado com uma das variáveis incluídas?",
+      "relevantes": [
+        "ECO10"
+      ],
+      "recuperados": [
+        "ECO10",
+        "ECO06",
+        "ECO07",
+        "ECO02",
+        "ECO01"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.3208500006148824
+    },
+    {
+      "id": "P027",
+      "disciplina": "Econometria",
+      "categoria": "formula",
+      "pergunta": "Como interpretar R² = 1 - SQR / SQT?",
+      "relevantes": [
+        "ECO07"
+      ],
+      "recuperados": [
+        "ECO07",
+        "ECO01"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.8154629999335157
+    },
+    {
+      "id": "P028",
+      "disciplina": "Econometria",
+      "categoria": "formula",
+      "pergunta": "Qual procedimento utiliza t = (beta estimado - beta hipotético) / erro-padrão?",
+      "relevantes": [
+        "ECO08"
+      ],
+      "recuperados": [
+        "ECO08",
+        "ECO04",
+        "ECO05",
+        "ECO01",
+        "ECO10"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.600844001790392
+    },
+    {
+      "id": "P029",
+      "disciplina": "Econometria",
+      "categoria": "sem_resposta",
+      "pergunta": "Como implementar o teste de raiz unitária de Dickey-Fuller aumentado?",
+      "relevantes": [],
+      "recuperados": [
+        "ECO01",
+        "ECO09",
+        "ECO10",
+        "ECO08",
+        "ECO03"
+      ],
+      "metricas": {
+        "rejeicao_correta": 0
+      },
+      "tempo_ms": 2.3710250006843125
+    },
+    {
+      "id": "P030",
+      "disciplina": "Econometria",
+      "categoria": "sem_resposta",
+      "pergunta": "Como ocorre a formação das rochas vulcânicas?",
+      "relevantes": [],
+      "recuperados": [
+        "ECO01",
+        "ECO06",
+        "ECO02",
+        "ECO05",
+        "ECO10"
+      ],
+      "metricas": {
+        "rejeicao_correta": 0
+      },
+      "tempo_ms": 2.3210489998746198
+    },
+    {
+      "id": "P031",
+      "disciplina": "Estatística",
+      "categoria": "direta",
+      "pergunta": "O que é a distribuição normal?",
+      "relevantes": [
+        "EST06"
+      ],
+      "recuperados": [
+        "EST10",
+        "EST06",
+        "EST05",
+        "EST07",
+        "EST08"
+      ],
+      "metricas": {
+        "hit_rate_1": 0,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 0.5
+      },
+      "tempo_ms": 2.5588429998606443
+    },
+    {
+      "id": "P032",
+      "disciplina": "Estatística",
+      "categoria": "direta",
+      "pergunta": "Explique o teorema central do limite.",
+      "relevantes": [
+        "EST10"
+      ],
+      "recuperados": [
+        "EST10",
+        "EST01",
+        "EST09",
+        "EST02"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.3255679989233613
+    },
+    {
+      "id": "P033",
+      "disciplina": "Estatística",
+      "categoria": "parafrase",
+      "pergunta": "Qual medida divide uma sequência ordenada de dados em duas metades?",
+      "relevantes": [
+        "EST02"
+      ],
+      "recuperados": [
+        "EST04",
+        "EST01",
+        "EST07",
+        "EST09",
+        "EST08"
+      ],
+      "metricas": {
+        "hit_rate_1": 0,
+        "hit_rate_5": 0,
+        "precision_5": 0.0,
+        "recall_5": 0.0,
+        "mrr": 0
+      },
+      "tempo_ms": 2.1334519988158718
+    },
+    {
+      "id": "P034",
+      "disciplina": "Estatística",
+      "categoria": "parafrase",
+      "pergunta": "Qual modelo probabilístico contabiliza ocorrências favoráveis em repetições independentes de um experimento com duas possibilidades?",
+      "relevantes": [
+        "EST07"
+      ],
+      "recuperados": [
+        "EST07",
+        "EST08",
+        "EST02",
+        "EST05",
+        "EST09"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.1897400001762435
+    },
+    {
+      "id": "P035",
+      "disciplina": "Estatística",
+      "categoria": "natural",
+      "pergunta": "Como descobrir o quanto meus dados estão espalhados usando a mesma unidade dos valores coletados?",
+      "relevantes": [
+        "EST04"
+      ],
+      "recuperados": [
+        "EST04",
+        "EST03",
+        "EST01",
+        "EST02"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.6064240009873174
+    },
+    {
+      "id": "P036",
+      "disciplina": "Estatística",
+      "categoria": "natural",
+      "pergunta": "Como construir uma faixa de valores por um método que acerte o parâmetro verdadeiro em 95% das repetições?",
+      "relevantes": [
+        "EST08"
+      ],
+      "recuperados": [
+        "EST08",
+        "EST05",
+        "EST07",
+        "EST03",
+        "EST02"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.589261001048726
+    },
+    {
+      "id": "P037",
+      "disciplina": "Estatística",
+      "categoria": "formula",
+      "pergunta": "Como calcular a média aritmética usando x_barra = soma(x_i) / n?",
+      "relevantes": [
+        "EST01"
+      ],
+      "recuperados": [
+        "EST01",
+        "EST06",
+        "EST03",
+        "EST02",
+        "EST10"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.0846590014116373
+    },
+    {
+      "id": "P038",
+      "disciplina": "Estatística",
+      "categoria": "formula",
+      "pergunta": "Como calcular P(A|B) = P(A interseção B) / P(B)?",
+      "relevantes": [
+        "EST05"
+      ],
+      "recuperados": [
+        "EST05"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.2575880011572735
+    },
+    {
+      "id": "P039",
+      "disciplina": "Estatística",
+      "categoria": "sem_resposta",
+      "pergunta": "Como executar uma análise de variância ANOVA de dois fatores com interação?",
+      "relevantes": [],
+      "recuperados": [
+        "EST07",
+        "EST02",
+        "EST08",
+        "EST06",
+        "EST01"
+      ],
+      "metricas": {
+        "rejeicao_correta": 0
+      },
+      "tempo_ms": 2.53943600000639
+    },
+    {
+      "id": "P040",
+      "disciplina": "Estatística",
+      "categoria": "sem_resposta",
+      "pergunta": "Quais são os principais movimentos tectônicos?",
+      "relevantes": [],
+      "recuperados": [],
+      "metricas": {
+        "rejeicao_correta": 1
+      },
+      "tempo_ms": 2.2753720004402567
+    },
+    {
+      "id": "P041",
+      "disciplina": "Matemática",
+      "categoria": "direta",
+      "pergunta": "O que é a matriz Hessiana?",
+      "relevantes": [
+        "MAT07"
+      ],
+      "recuperados": [
+        "MAT07",
+        "MAT02"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.1115899999131216
+    },
+    {
+      "id": "P042",
+      "disciplina": "Matemática",
+      "categoria": "direta",
+      "pergunta": "Como funciona o método dos multiplicadores de Lagrange?",
+      "relevantes": [
+        "MAT06"
+      ],
+      "recuperados": [
+        "MAT06",
+        "MAT10",
+        "MAT01",
+        "MAT05",
+        "MAT03"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.3070940005709417
+    },
+    {
+      "id": "P043",
+      "disciplina": "Matemática",
+      "categoria": "parafrase",
+      "pergunta": "Qual operação permite determinar a área com sinal delimitada por uma curva e o eixo horizontal?",
+      "relevantes": [
+        "MAT08"
+      ],
+      "recuperados": [
+        "MAT08",
+        "MAT04",
+        "MAT06",
+        "MAT03",
+        "MAT07"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.991789999214234
+    },
+    {
+      "id": "P044",
+      "disciplina": "Matemática",
+      "categoria": "parafrase",
+      "pergunta": "Qual conceito matemático descreve a inclinação instantânea de uma curva?",
+      "relevantes": [
+        "MAT01"
+      ],
+      "recuperados": [
+        "MAT01",
+        "MAT03",
+        "MAT05",
+        "MAT08",
+        "MAT07"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.7232569991610944
+    },
+    {
+      "id": "P045",
+      "disciplina": "Matemática",
+      "categoria": "natural",
+      "pergunta": "Como descubro o efeito de alterar somente uma entrada de uma expressão sem mexer nas outras?",
+      "relevantes": [
+        "MAT03"
+      ],
+      "recuperados": [
+        "MAT03",
+        "MAT01",
+        "MAT05",
+        "MAT07",
+        "MAT02"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.199307999035227
+    },
+    {
+      "id": "P046",
+      "disciplina": "Matemática",
+      "categoria": "natural",
+      "pergunta": "Como verificar se um ponto com inclinação zero corresponde a um pico da curva?",
+      "relevantes": [
+        "MAT05"
+      ],
+      "recuperados": [
+        "MAT01",
+        "MAT08",
+        "MAT07",
+        "MAT05",
+        "MAT02"
+      ],
+      "metricas": {
+        "hit_rate_1": 0,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 0.25
+      },
+      "tempo_ms": 2.237549999335897
+    },
+    {
+      "id": "P047",
+      "disciplina": "Matemática",
+      "categoria": "formula",
+      "pergunta": "Qual regra permite calcular a derivada de x^5?",
+      "relevantes": [
+        "MAT02"
+      ],
+      "recuperados": [
+        "MAT02",
+        "MAT04",
+        "MAT06",
+        "MAT01",
+        "MAT05"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.13124699985201
+    },
+    {
+      "id": "P048",
+      "disciplina": "Matemática",
+      "categoria": "formula",
+      "pergunta": "Como derivar uma composição f(g(x)) utilizando f'(g(x)) vezes g'(x)?",
+      "relevantes": [
+        "MAT04"
+      ],
+      "recuperados": [
+        "MAT04",
+        "MAT03",
+        "MAT05",
+        "MAT01",
+        "MAT08"
+      ],
+      "metricas": {
+        "hit_rate_1": 1,
+        "hit_rate_5": 1,
+        "precision_5": 0.2,
+        "recall_5": 1.0,
+        "mrr": 1.0
+      },
+      "tempo_ms": 2.6430249999975786
+    },
+    {
+      "id": "P049",
+      "disciplina": "Matemática",
+      "categoria": "sem_resposta",
+      "pergunta": "Como calcular a transformada de Laplace de uma função periódica?",
+      "relevantes": [],
+      "recuperados": [
+        "MAT03",
+        "MAT01",
+        "MAT05",
+        "MAT08",
+        "MAT07"
+      ],
+      "metricas": {
+        "rejeicao_correta": 0
+      },
+      "tempo_ms": 2.549209999415325
+    },
+    {
+      "id": "P050",
+      "disciplina": "Matemática",
+      "categoria": "sem_resposta",
+      "pergunta": "Como funciona a síntese de proteínas nos ribossomos?",
+      "relevantes": [],
+      "recuperados": [
+        "MAT02",
+        "MAT01",
+        "MAT06",
+        "MAT05",
+        "MAT03"
+      ],
+      "metricas": {
+        "rejeicao_correta": 0
+      },
+      "tempo_ms": 2.206821000072523
+    }
+  ]
+}

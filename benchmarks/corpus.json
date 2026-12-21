@@ -1,0 +1,403 @@
+
+[
+  {
+    "id": "MIC01",
+    "disciplina": "Microeconomia",
+    "material": "microeconomia_referencia.pdf",
+    "pagina": 1,
+    "assunto": "Concorrência perfeita",
+    "texto": "Na concorrência perfeita, existem muitos compradores e vendedores, produtos homogêneos e livre entrada e saída. A firma individual é tomadora de preços e não consegue influenciar o preço de mercado."
+  },
+  {
+    "id": "MIC02",
+    "disciplina": "Microeconomia",
+    "material": "microeconomia_referencia.pdf",
+    "pagina": 2,
+    "assunto": "Maximização de lucro",
+    "texto": "A maximização do lucro em uma solução interior ocorre quando a receita marginal é igual ao custo marginal, respeitadas as condições de máximo. Em concorrência perfeita, a receita marginal corresponde ao preço de mercado."
+  },
+  {
+    "id": "MIC03",
+    "disciplina": "Microeconomia",
+    "material": "microeconomia_referencia.pdf",
+    "pagina": 3,
+    "assunto": "Ponto de fechamento",
+    "texto": "No curto prazo, a condição de encerramento temporário da produção ocorre quando o preço fica abaixo do mínimo do custo variável médio. Uma firma pode operar com lucro econômico negativo enquanto cobre seus custos variáveis e parte dos custos fixos."
+  },
+  {
+    "id": "MIC04",
+    "disciplina": "Microeconomia",
+    "material": "microeconomia_referencia.pdf",
+    "pagina": 4,
+    "assunto": "Monopólio",
+    "texto": "O monopólio caracteriza-se pela existência de um único ofertante em um mercado sem substitutos próximos. Barreiras à entrada dificultam o surgimento de concorrentes e permitem ao monopolista exercer poder de mercado."
+  },
+  {
+    "id": "MIC05",
+    "disciplina": "Microeconomia",
+    "material": "microeconomia_referencia.pdf",
+    "pagina": 5,
+    "assunto": "Índice de Lerner",
+    "texto": "O índice de Lerner mede o poder de mercado pela diferença relativa entre preço e custo marginal. Sua fórmula é L = (P - CMg) / P. Valores maiores indicam margens relativas mais elevadas sobre o custo marginal."
+  },
+  {
+    "id": "MIC06",
+    "disciplina": "Microeconomia",
+    "material": "microeconomia_referencia.pdf",
+    "pagina": 6,
+    "assunto": "Discriminação de preços",
+    "texto": "A discriminação de preços consiste na cobrança de valores diferentes por bens equivalentes quando essas diferenças não são justificadas integralmente pelos custos. Sua implementação exige poder de mercado e limitações à arbitragem."
+  },
+  {
+    "id": "MIC07",
+    "disciplina": "Microeconomia",
+    "material": "microeconomia_referencia.pdf",
+    "pagina": 7,
+    "assunto": "Modelo de Cournot",
+    "texto": "No modelo de Cournot, as empresas escolhem simultaneamente suas quantidades produzidas. Cada participante considera a produção dos concorrentes como dada ao determinar sua melhor resposta."
+  },
+  {
+    "id": "MIC08",
+    "disciplina": "Microeconomia",
+    "material": "microeconomia_referencia.pdf",
+    "pagina": 8,
+    "assunto": "Modelo de Bertrand",
+    "texto": "No modelo clássico de Bertrand, as firmas competem simultaneamente por meio dos preços. Com produtos homogêneos, custos marginais constantes e idênticos e ausência de restrições de capacidade, o equilíbrio pode resultar em preço igual ao custo marginal."
+  },
+  {
+    "id": "MIC09",
+    "disciplina": "Microeconomia",
+    "material": "microeconomia_referencia.pdf",
+    "pagina": 9,
+    "assunto": "Modelo de Stackelberg",
+    "texto": "No modelo de Stackelberg, uma firma líder escolhe sua quantidade antes da seguidora. A líder considera antecipadamente a função de reação da concorrente para determinar sua estratégia."
+  },
+  {
+    "id": "MIC10",
+    "disciplina": "Microeconomia",
+    "material": "microeconomia_referencia.pdf",
+    "pagina": 10,
+    "assunto": "Elasticidade-preço",
+    "texto": "A elasticidade-preço da demanda mede a variação percentual da quantidade demandada diante de uma variação percentual no preço. Em valor absoluto, uma elasticidade superior a um caracteriza demanda elástica."
+  },
+  {
+    "id": "MAC01",
+    "disciplina": "Macroeconomia",
+    "material": "macroeconomia_referencia.pdf",
+    "pagina": 1,
+    "assunto": "Produto Interno Bruto",
+    "texto": "O Produto Interno Bruto corresponde ao valor dos bens e serviços finais produzidos dentro do território econômico durante determinado período. Bens intermediários não são contabilizados separadamente para evitar dupla contagem."
+  },
+  {
+    "id": "MAC02",
+    "disciplina": "Macroeconomia",
+    "material": "macroeconomia_referencia.pdf",
+    "pagina": 2,
+    "assunto": "Inflação",
+    "texto": "A inflação representa o aumento generalizado e persistente do nível de preços. Sua consequência é a redução do poder de compra da moeda quando a renda nominal não acompanha a elevação dos preços."
+  },
+  {
+    "id": "MAC03",
+    "disciplina": "Macroeconomia",
+    "material": "macroeconomia_referencia.pdf",
+    "pagina": 3,
+    "assunto": "Política monetária",
+    "texto": "A política monetária utiliza instrumentos como a taxa básica de juros para influenciar as condições de crédito, a demanda agregada e a inflação. Uma elevação dos juros tende a reduzir o consumo e o investimento."
+  },
+  {
+    "id": "MAC04",
+    "disciplina": "Macroeconomia",
+    "material": "macroeconomia_referencia.pdf",
+    "pagina": 4,
+    "assunto": "Política fiscal",
+    "texto": "A política fiscal envolve decisões governamentais relacionadas aos gastos públicos e à tributação. Uma expansão dos gastos ou redução dos impostos pode estimular a demanda agregada, dependendo das condições econômicas."
+  },
+  {
+    "id": "MAC05",
+    "disciplina": "Macroeconomia",
+    "material": "macroeconomia_referencia.pdf",
+    "pagina": 5,
+    "assunto": "Multiplicador keynesiano",
+    "texto": "No modelo keynesiano simples, sem governo e sem setor externo, o multiplicador dos gastos autônomos é k = 1 / (1 - c), sendo c a propensão marginal a consumir."
+  },
+  {
+    "id": "MAC06",
+    "disciplina": "Macroeconomia",
+    "material": "macroeconomia_referencia.pdf",
+    "pagina": 6,
+    "assunto": "Demanda agregada",
+    "texto": "A demanda agregada representa a quantidade total de bens e serviços demandados na economia para diferentes níveis de preços. Seus componentes incluem consumo, investimento, gastos governamentais e exportações líquidas."
+  },
+  {
+    "id": "MAC07",
+    "disciplina": "Macroeconomia",
+    "material": "macroeconomia_referencia.pdf",
+    "pagina": 7,
+    "assunto": "Oferta agregada",
+    "texto": "A oferta agregada representa a produção total que as empresas estão dispostas a realizar para diferentes níveis de preços. No longo prazo, a produção potencial depende dos fatores produtivos e da tecnologia."
+  },
+  {
+    "id": "MAC08",
+    "disciplina": "Macroeconomia",
+    "material": "macroeconomia_referencia.pdf",
+    "pagina": 8,
+    "assunto": "Desemprego",
+    "texto": "A taxa de desemprego corresponde à proporção da força de trabalho que está desocupada e procura emprego, segundo os critérios estatísticos adotados. Pessoas fora da força de trabalho não integram diretamente seu denominador."
+  },
+  {
+    "id": "MAC09",
+    "disciplina": "Macroeconomia",
+    "material": "macroeconomia_referencia.pdf",
+    "pagina": 9,
+    "assunto": "Taxa de câmbio",
+    "texto": "A taxa de câmbio expressa o preço de uma moeda em relação a outra. Quando expressa em unidades de moeda doméstica por unidade estrangeira, sua elevação representa uma depreciação da moeda doméstica."
+  },
+  {
+    "id": "MAC10",
+    "disciplina": "Macroeconomia",
+    "material": "macroeconomia_referencia.pdf",
+    "pagina": 10,
+    "assunto": "PIB nominal e real",
+    "texto": "O PIB nominal utiliza preços correntes, enquanto o PIB real utiliza medidas de volume que procuram eliminar o efeito das variações de preços. O crescimento real busca representar mudanças na produção."
+  },
+  {
+    "id": "ECO01",
+    "disciplina": "Econometria",
+    "material": "econometria_referencia.pdf",
+    "pagina": 1,
+    "assunto": "Regressão linear",
+    "texto": "A regressão linear simples representa a relação entre uma variável dependente e uma variável explicativa. O modelo populacional pode ser escrito como Y = beta0 + beta1 X + u, sendo u o termo de erro."
+  },
+  {
+    "id": "ECO02",
+    "disciplina": "Econometria",
+    "material": "econometria_referencia.pdf",
+    "pagina": 2,
+    "assunto": "Mínimos quadrados ordinários",
+    "texto": "O método dos mínimos quadrados ordinários estima os parâmetros de uma regressão minimizando a soma dos quadrados dos resíduos, isto é, das diferenças entre os valores observados e ajustados."
+  },
+  {
+    "id": "ECO03",
+    "disciplina": "Econometria",
+    "material": "econometria_referencia.pdf",
+    "pagina": 3,
+    "assunto": "Gauss-Markov",
+    "texto": "Sob as hipóteses clássicas de Gauss-Markov, o estimador de mínimos quadrados ordinários é o melhor estimador linear não viesado. Melhor significa possuir a menor variância dentro dessa classe de estimadores."
+  },
+  {
+    "id": "ECO04",
+    "disciplina": "Econometria",
+    "material": "econometria_referencia.pdf",
+    "pagina": 4,
+    "assunto": "Heterocedasticidade",
+    "texto": "A heterocedasticidade ocorre quando a variância condicional do termo de erro não é constante. Sob exogeneidade, os estimadores de MQO podem permanecer não viesados, mas os erros-padrão convencionais podem ser inadequados."
+  },
+  {
+    "id": "ECO05",
+    "disciplina": "Econometria",
+    "material": "econometria_referencia.pdf",
+    "pagina": 5,
+    "assunto": "Autocorrelação",
+    "texto": "A autocorrelação ocorre quando os termos de erro de diferentes observações apresentam dependência linear. É particularmente relevante em séries temporais e pode comprometer a eficiência e a inferência convencional."
+  },
+  {
+    "id": "ECO06",
+    "disciplina": "Econometria",
+    "material": "econometria_referencia.pdf",
+    "pagina": 6,
+    "assunto": "Multicolinearidade",
+    "texto": "A multicolinearidade caracteriza relações lineares entre variáveis explicativas. Quando elevada, pode aumentar a variância das estimativas individuais. Quando perfeita, impede a identificação única dos coeficientes por MQO."
+  },
+  {
+    "id": "ECO07",
+    "disciplina": "Econometria",
+    "material": "econometria_referencia.pdf",
+    "pagina": 7,
+    "assunto": "Coeficiente de determinação",
+    "texto": "O coeficiente de determinação R² mede a proporção da variação amostral da variável dependente explicada pelo modelo. Em uma regressão por MQO com intercepto, R² = 1 - SQR / SQT."
+  },
+  {
+    "id": "ECO08",
+    "disciplina": "Econometria",
+    "material": "econometria_referencia.pdf",
+    "pagina": 8,
+    "assunto": "Teste t",
+    "texto": "O teste t permite avaliar hipóteses individuais sobre parâmetros de regressão. A estatística é calculada pela diferença entre a estimativa e o valor hipotético, dividida pelo erro-padrão da estimativa."
+  },
+  {
+    "id": "ECO09",
+    "disciplina": "Econometria",
+    "material": "econometria_referencia.pdf",
+    "pagina": 9,
+    "assunto": "Teste F",
+    "texto": "O teste F permite avaliar restrições lineares conjuntas sobre os coeficientes de uma regressão. Em sua formulação clássica, compara a perda de ajuste do modelo restrito em relação ao modelo irrestrito."
+  },
+  {
+    "id": "ECO10",
+    "disciplina": "Econometria",
+    "material": "econometria_referencia.pdf",
+    "pagina": 10,
+    "assunto": "Endogeneidade",
+    "texto": "A endogeneidade ocorre quando uma variável explicativa está correlacionada com o termo de erro. Pode resultar de simultaneidade, variáveis omitidas ou erros de mensuração e comprometer a consistência do estimador de MQO."
+  },
+  {
+    "id": "EST01",
+    "disciplina": "Estatística",
+    "material": "estatistica_referencia.pdf",
+    "pagina": 1,
+    "assunto": "Média aritmética",
+    "texto": "A média aritmética é uma medida de tendência central calculada pela soma dos valores observados dividida pelo número de observações."
+  },
+  {
+    "id": "EST02",
+    "disciplina": "Estatística",
+    "material": "estatistica_referencia.pdf",
+    "pagina": 2,
+    "assunto": "Mediana",
+    "texto": "A mediana é o valor central de um conjunto ordenado de observações. Quando o número de elementos é par, utiliza-se convencionalmente a média dos dois valores centrais."
+  },
+  {
+    "id": "EST03",
+    "disciplina": "Estatística",
+    "material": "estatistica_referencia.pdf",
+    "pagina": 3,
+    "assunto": "Variância",
+    "texto": "A variância mede a dispersão dos valores em relação à média por meio dos desvios quadráticos. A variância amostral corrigida utiliza o denominador n - 1."
+  },
+  {
+    "id": "EST04",
+    "disciplina": "Estatística",
+    "material": "estatistica_referencia.pdf",
+    "pagina": 4,
+    "assunto": "Desvio padrão",
+    "texto": "O desvio padrão corresponde à raiz quadrada da variância. Expressa a dispersão dos dados na mesma unidade de medida das observações originais."
+  },
+  {
+    "id": "EST05",
+    "disciplina": "Estatística",
+    "material": "estatistica_referencia.pdf",
+    "pagina": 5,
+    "assunto": "Probabilidade condicional",
+    "texto": "A probabilidade condicional representa a chance de ocorrência de um evento A sabendo que B ocorreu. Sua fórmula é P(A|B) = P(A interseção B) / P(B), desde que P(B) seja positiva."
+  },
+  {
+    "id": "EST06",
+    "disciplina": "Estatística",
+    "material": "estatistica_referencia.pdf",
+    "pagina": 6,
+    "assunto": "Distribuição normal",
+    "texto": "A distribuição normal é uma distribuição contínua, simétrica e caracterizada por sua média e variância. Sua densidade apresenta formato de sino."
+  },
+  {
+    "id": "EST07",
+    "disciplina": "Estatística",
+    "material": "estatistica_referencia.pdf",
+    "pagina": 7,
+    "assunto": "Distribuição binomial",
+    "texto": "A distribuição binomial descreve o número de sucessos em uma quantidade fixa de ensaios independentes, cada um com dois resultados possíveis e probabilidade de sucesso constante."
+  },
+  {
+    "id": "EST08",
+    "disciplina": "Estatística",
+    "material": "estatistica_referencia.pdf",
+    "pagina": 8,
+    "assunto": "Intervalo de confiança",
+    "texto": "Um intervalo de confiança é construído por um procedimento que, em repetidas amostragens, contém o parâmetro verdadeiro com uma frequência correspondente ao nível de confiança, sob as hipóteses adotadas."
+  },
+  {
+    "id": "EST09",
+    "disciplina": "Estatística",
+    "material": "estatistica_referencia.pdf",
+    "pagina": 9,
+    "assunto": "Teste de hipóteses",
+    "texto": "O teste de hipóteses utiliza evidências amostrais para decidir se uma hipótese nula deve ser rejeitada. O erro do tipo I consiste em rejeitar uma hipótese nula verdadeira."
+  },
+  {
+    "id": "EST10",
+    "disciplina": "Estatística",
+    "material": "estatistica_referencia.pdf",
+    "pagina": 10,
+    "assunto": "Teorema central do limite",
+    "texto": "O teorema central do limite estabelece que, sob condições apropriadas, a distribuição padronizada da média amostral converge para uma distribuição normal à medida que o tamanho da amostra aumenta."
+  },
+  {
+    "id": "MAT01",
+    "disciplina": "Matemática",
+    "material": "matematica_referencia.pdf",
+    "pagina": 1,
+    "assunto": "Derivada",
+    "texto": "A derivada representa a taxa instantânea de variação de uma função. Geometricamente, corresponde à inclinação da reta tangente ao gráfico em um ponto de diferenciabilidade."
+  },
+  {
+    "id": "MAT02",
+    "disciplina": "Matemática",
+    "material": "matematica_referencia.pdf",
+    "pagina": 2,
+    "assunto": "Regra da potência",
+    "texto": "A regra da potência estabelece que a derivada de x elevado a n é n multiplicado por x elevado a n menos um, nos pontos em que a expressão é diferenciável."
+  },
+  {
+    "id": "MAT03",
+    "disciplina": "Matemática",
+    "material": "matematica_referencia.pdf",
+    "pagina": 3,
+    "assunto": "Derivadas parciais",
+    "texto": "Uma derivada parcial mede a variação de uma função de múltiplas variáveis em relação a uma delas, mantendo as demais constantes durante a diferenciação."
+  },
+  {
+    "id": "MAT04",
+    "disciplina": "Matemática",
+    "material": "matematica_referencia.pdf",
+    "pagina": 4,
+    "assunto": "Regra da cadeia",
+    "texto": "A regra da cadeia permite diferenciar funções compostas. Para uma composição f(g(x)), a derivada é f'(g(x)) multiplicada por g'(x)."
+  },
+  {
+    "id": "MAT05",
+    "disciplina": "Matemática",
+    "material": "matematica_referencia.pdf",
+    "pagina": 5,
+    "assunto": "Otimização",
+    "texto": "Na otimização irrestrita de uma função diferenciável, um extremo local interior deve satisfazer a condição de primeira ordem de derivada nula. Uma segunda derivada estritamente negativa nesse ponto é suficiente para um máximo local estrito."
+  },
+  {
+    "id": "MAT06",
+    "disciplina": "Matemática",
+    "material": "matematica_referencia.pdf",
+    "pagina": 6,
+    "assunto": "Multiplicadores de Lagrange",
+    "texto": "O método dos multiplicadores de Lagrange permite encontrar candidatos a extremos de funções sujeitas a restrições de igualdade. A função lagrangiana incorpora a restrição multiplicada por um parâmetro auxiliar."
+  },
+  {
+    "id": "MAT07",
+    "disciplina": "Matemática",
+    "material": "matematica_referencia.pdf",
+    "pagina": 7,
+    "assunto": "Matriz Hessiana",
+    "texto": "A matriz Hessiana reúne as derivadas parciais de segunda ordem de uma função. Em um ponto estacionário, sua definitude positiva ou negativa permite estabelecer condições suficientes para mínimos ou máximos locais."
+  },
+  {
+    "id": "MAT08",
+    "disciplina": "Matemática",
+    "material": "matematica_referencia.pdf",
+    "pagina": 8,
+    "assunto": "Integral definida",
+    "texto": "A integral definida representa a acumulação de uma função em determinado intervalo. Geometricamente, corresponde à área com sinal entre o gráfico da função e o eixo horizontal."
+  },
+  {
+    "id": "MAT09",
+    "disciplina": "Matemática",
+    "material": "matematica_referencia.pdf",
+    "pagina": 9,
+    "assunto": "Logaritmo natural",
+    "texto": "O logaritmo natural possui base e. Para x positivo, sua derivada em relação a x é igual a 1/x."
+  },
+  {
+    "id": "MAT10",
+    "disciplina": "Matemática",
+    "material": "matematica_referencia.pdf",
+    "pagina": 10,
+    "assunto": "Função Cobb-Douglas",
+    "texto": "A função Cobb-Douglas pode ser representada por Q = A K^alfa L^beta. Quando os insumos são positivos e A é constante, a soma dos expoentes determina os retornos de escala da função."
+  }
+]
