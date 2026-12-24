@@ -37,6 +37,7 @@ from conversa import (
     limpar_conversa,
     exibir_conversa
 )
+from formatacao_matematica import normalizar_latex
 
 st.set_page_config(
     page_title="Professor IA",
@@ -458,7 +459,9 @@ Solicitação do aluno:
                             )
 
                             if resposta and resposta.strip():
-                                st.markdown(resposta)
+                                st.markdown(
+                                    normalizar_latex(resposta)
+                                )
 
                                 graficos = processar_graficos(
                                     solicitacoes_graficas

@@ -1,6 +1,8 @@
 
 import streamlit as st
 
+from formatacao_matematica import normalizar_latex
+
 
 def iniciar_conversa():
     if "mensagens" not in st.session_state:
@@ -38,7 +40,9 @@ def exibir_conversa():
 
     for mensagem in st.session_state.mensagens:
         with st.chat_message(mensagem["role"]):
-            st.markdown(mensagem["content"])
+            st.markdown(
+                normalizar_latex(mensagem["content"])
+            )
 
             for grafico in mensagem.get("graficos", []):
                 st.image(
