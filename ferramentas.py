@@ -170,3 +170,75 @@ FERRAMENTAS = [
     gerar_grafico_custos,
     gerar_grafico_lucro
 ]
+
+
+from matematica import (
+    equilibrio_mercado,
+    calcular_excedentes,
+    indicadores_custos
+)
+
+
+def calcular_equilibrio_mercado(
+    a: float, b: float, c: float, d: float
+) -> dict:
+    """
+    Calcula o equilibrio competitivo de mercado.
+
+    Demanda inversa: P = a - b*Q
+    Oferta inversa: P = c + d*Q
+    """
+    resultado = equilibrio_mercado(a, b, c, d)
+
+    return {
+        chave: str(valor)
+        for chave, valor in resultado.items()
+    }
+
+
+def calcular_excedentes_mercado(
+    a: float, b: float, c: float, d: float
+) -> dict:
+    """
+    Calcula os excedentes do consumidor, produtor e total.
+
+    Demanda inversa: P = a - b*Q
+    Oferta inversa: P = c + d*Q
+    """
+    resultado = calcular_excedentes(a, b, c, d)
+
+    return {
+        chave: str(valor)
+        for chave, valor in resultado.items()
+    }
+
+
+def calcular_indicadores_custos(
+    custo_fixo: float,
+    coeficiente_linear: float,
+    coeficiente_quadratico: float
+) -> dict:
+    """
+    Calcula custos marginais, medios e variaveis,
+    custo medio minimo e limite de suspensao.
+
+    CT(q) = custo_fixo + coeficiente_linear*q
+            + coeficiente_quadratico*q**2
+    """
+    resultado = indicadores_custos(
+        custo_fixo,
+        coeficiente_linear,
+        coeficiente_quadratico
+    )
+
+    return {
+        chave: str(valor)
+        for chave, valor in resultado.items()
+    }
+
+
+FERRAMENTAS.extend([
+    calcular_equilibrio_mercado,
+    calcular_excedentes_mercado,
+    calcular_indicadores_custos
+])
