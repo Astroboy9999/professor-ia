@@ -995,10 +995,24 @@ Maximização de lucro:
   ainda precisa de melhorias.
 - A execução das novas ferramentas pela IA ainda
   precisa de confirmação específica pelos logs.
-- Validação em produção ainda pendente.
+- A IA pode gerar gráficos ASCII desnecessários.
+- A geração simultânea de gráficos e explicações
+  pode produzir respostas incompletas.
+- A condição de segunda ordem pode ser omitida.
+
+### Validação em produção
+
+- Gráfico de excedentes econômicos aprovado.
+- Cálculos de equilíbrio e excedentes aprovados.
+- Gráfico de maximização de lucro aprovado.
+- Resolução matemática complementar aprovada.
+- Resposta simultânea de cálculo e gráfico incompleta.
+- Validação funcional concluída com ressalvas.
 
 ### Status
 
 Desenvolvimento concluído.
-Validação local aprovada para os casos testados.
-Publicação e validação em produção pendentes.
+401 testes automatizados aprovados.
+Validação local aprovada.
+Publicação concluída.
+Validação em produção concluída com ressalvas.
