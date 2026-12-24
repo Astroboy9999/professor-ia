@@ -933,3 +933,72 @@ não uma média geral de desempenho.
 Desenvolvimento concluído.
 Validação local aprovada.
 Publicação e validação em produção aprovadas.
+
+---
+
+## v0.13 — Matemática econômica e gráficos avançados
+
+### Objetivo
+
+Aumentar a precisão dos cálculos econômicos e melhorar
+a apresentação matemática e gráfica das aulas.
+
+### Funcionalidades implementadas
+
+- Normalização de expressões matemáticas em LaTeX.
+- Melhoria da renderização de fórmulas na sala de aula.
+- Preservação das mensagens originais do usuário.
+- Normalização das respostas no histórico.
+- Cálculos econômicos com SymPy e valores exatos.
+- Equilíbrio de mercado com oferta e demanda lineares.
+- Cálculo dos excedentes do consumidor e do produtor.
+- Indicadores de custos de produção.
+- Gráfico de excedentes econômicos com áreas sombreadas.
+- Gráfico de maximização de lucro por análise marginal.
+- Integração das novas ferramentas com a inteligência artificial.
+
+### Validação técnica
+
+- 401 testes automatizados aprovados.
+- 49 novos testes em relação à v0.12.
+- Renderização matemática validada visualmente.
+- Gráfico de excedentes econômicos validado localmente.
+- Gráfico de maximização de lucro validado localmente.
+- Compatibilidade inicial com Base44 Code verificada.
+- Desenvolvimento assistido por Base44 e ChatGPT.
+
+### Resultados dos testes econômicos
+
+Equilíbrio de mercado:
+
+- Quantidade de equilíbrio: 20 unidades.
+- Preço de equilíbrio: R$ 60.
+- Excedente do consumidor: R$ 400.
+- Excedente do produtor: R$ 400.
+- Excedente total: R$ 800.
+
+Maximização de lucro:
+
+- Quantidade ótima: 10 unidades.
+- Receita total: R$ 500.
+- Custo total: R$ 400.
+- Lucro econômico: R$ 100.
+
+### Limitações e pendências
+
+- A IA pode apresentar imprecisões conceituais.
+- A descrição textual dos gráficos pode divergir
+  dos limites dos eixos e do formato das curvas.
+- Os modelos econômicos possuem hipóteses específicas.
+- A normalização LaTeX não cobre todas as expressões possíveis.
+- A formatação matemática de exercícios e revisão
+  ainda precisa de melhorias.
+- A execução das novas ferramentas pela IA ainda
+  precisa de confirmação específica pelos logs.
+- Validação em produção ainda pendente.
+
+### Status
+
+Desenvolvimento concluído.
+Validação local aprovada para os casos testados.
+Publicação e validação em produção pendentes.
