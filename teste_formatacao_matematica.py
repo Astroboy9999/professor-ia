@@ -57,7 +57,7 @@ class TesteFormatacaoMatematica(unittest.TestCase):
 
         self.assertEqual(
             normalizar_latex(entrada),
-            r"Derivada: \frac{dQ}{dP} fora da fórmula."
+            entrada
         )
 
     def test_cifrao_monetario_nao_vira_delimitador(self):
@@ -135,6 +135,53 @@ class TesteFormatacaoMatematica(unittest.TestCase):
     def test_texto_vazio(self):
         self.assertEqual(normalizar_latex(""), "")
         self.assertIsNone(normalizar_latex(None))
+
+
+
+    def test_barras_duplicadas_dentro_da_formula(self):
+        self.assertEqual(
+            normalizar_latex(r"$\\frac{1}{2}$"),
+            r"$\frac{1}{2}$"
+        )
+
+    def test_caminho_windows_preservado(self):
+        entrada = r"C:\Users\matheus\documentos"
+        self.assertEqual(normalizar_latex(entrada), entrada)
+
+    def test_caminho_unc_preservado(self):
+        entrada = r"\\servidor\pasta\arquivo.pdf"
+        self.assertEqual(normalizar_latex(entrada), entrada)
+
+    def test_url_preservada(self):
+        entrada = "https://example.com/preco?q=R$50"
+        self.assertEqual(normalizar_latex(entrada), entrada)
+
+    def test_precos_consecutivos(self):
+        self.assertEqual(
+            normalizar_latex("R$50 e R$100"),
+            r"R\$50 e R\$100"
+        )
+
+    def test_precos_com_formula(self):
+        self.assertEqual(
+            normalizar_latex("R$50 e R$100; $Q=10-P$."),
+            r"R\$50 e R\$100; $Q=10-P$."
+        )
+
+    def test_formula_com_espacos(self):
+        self.assertEqual(
+            normalizar_latex("$ Q = 10 - P $"),
+            "$Q = 10 - P$"
+        )
+
+    def test_linhas_em_branco_preservadas(self):
+        entrada = "Introducao\n\n\n\nConclusao"
+        self.assertEqual(normalizar_latex(entrada), entrada)
+
+    def test_moeda_idempotente(self):
+        entrada = "Preco: R$50 e US$100."
+        resultado = normalizar_latex(entrada)
+        self.assertEqual(normalizar_latex(resultado), resultado)
 
 
 if __name__ == "__main__":

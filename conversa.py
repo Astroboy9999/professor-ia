@@ -40,9 +40,12 @@ def exibir_conversa():
 
     for mensagem in st.session_state.mensagens:
         with st.chat_message(mensagem["role"]):
-            st.markdown(
-                normalizar_latex(mensagem["content"])
-            )
+            conteudo = mensagem["content"]
+
+            if mensagem["role"] == "assistant":
+                conteudo = normalizar_latex(conteudo)
+
+            st.markdown(conteudo)
 
             for grafico in mensagem.get("graficos", []):
                 st.image(
