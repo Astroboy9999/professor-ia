@@ -242,3 +242,67 @@ FERRAMENTAS.extend([
     calcular_excedentes_mercado,
     calcular_indicadores_custos
 ])
+
+
+def gerar_grafico_excedentes(
+    a: float, b: float, c: float, d: float
+) -> dict:
+    """
+    Solicita um grafico dos excedentes do consumidor
+    e do produtor.
+
+    Demanda inversa: P = a - b*Q
+    Oferta inversa: P = c + d*Q
+    """
+    calcular_excedentes(a, b, c, d)
+
+    return {
+        "tipo": "excedentes",
+        "parametros": {
+            "a": a,
+            "b": b,
+            "c": c,
+            "d": d
+        }
+    }
+
+
+def gerar_grafico_lucro_marginal(
+    custo_fixo: float,
+    coeficiente_linear: float,
+    coeficiente_quadratico: float,
+    preco: float
+) -> dict:
+    """
+    Solicita um grafico de maximizacao de lucro
+    com preco, CMg, CTMe e CVMe.
+
+    CT(q) = custo_fixo + coeficiente_linear*q
+            + coeficiente_quadratico*q**2
+    """
+    from matematica import numero_economico
+
+    indicadores_custos(
+        custo_fixo,
+        coeficiente_linear,
+        coeficiente_quadratico
+    )
+
+    if numero_economico(preco) < 0:
+        raise ValueError("Preco invalido.")
+
+    return {
+        "tipo": "lucro_marginal",
+        "parametros": {
+            "cf": custo_fixo,
+            "b": coeficiente_linear,
+            "c": coeficiente_quadratico,
+            "preco": preco
+        }
+    }
+
+
+FERRAMENTAS.extend([
+    gerar_grafico_excedentes,
+    gerar_grafico_lucro_marginal
+])

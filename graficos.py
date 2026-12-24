@@ -384,3 +384,149 @@ def grafico_maximizacao_lucro(cf, b, c, preco):
     fig.tight_layout()
 
     return fig
+
+
+def grafico_excedentes(a, b, c, d):
+    """Representa os excedentes em um mercado competitivo."""
+    from matematica import calcular_excedentes
+
+    resultado = calcular_excedentes(a, b, c, d)
+
+    a, b, c, d = map(float, (a, b, c, d))
+
+    qe = float(resultado["quantidade_equilibrio"])
+    pe = float(resultado["preco_equilibrio"])
+    ec = float(resultado["excedente_consumidor"])
+    ep = float(resultado["excedente_produtor"])
+
+    q = np.linspace(0, min(qe * 2, a / b), 300)
+    area = np.linspace(0, qe, 200)
+
+    fig, ax = plt.subplots(figsize=(9, 6))
+
+    ax.plot(q, a - b*q, color=COR_DEMANDA,
+            linewidth=2.5, label="Demanda")
+
+    ax.plot(q, c + d*q, color=COR_OFERTA,
+            linewidth=2.5, label="Oferta")
+
+    ax.fill_between(
+        area, pe, a - b*area,
+        color=COR_DEMANDA, alpha=0.22,
+        label=f"Excedente do consumidor: {ec:.2f}"
+    )
+
+    ax.fill_between(
+        area, c + d*area, pe,
+        color=COR_OFERTA, alpha=0.22,
+        label=f"Excedente do produtor: {ep:.2f}"
+    )
+
+    ax.scatter(qe, pe, color=COR_EQUILIBRIO,
+               s=90, zorder=5)
+
+    ax.vlines(qe, 0, pe, colors="gray",
+              linestyles="dashed")
+
+    ax.hlines(pe, 0, qe, colors="gray",
+              linestyles="dashed")
+
+    ax.annotate(
+        f"E ({qe:.2f}, {pe:.2f})",
+        (qe, pe), xytext=(12, 12),
+        textcoords="offset points"
+    )
+
+    ax.set_title("Excedentes Econômicos",
+                 fontsize=16, fontweight="bold")
+
+    ax.set_xlabel("Quantidade (Q)")
+    ax.set_ylabel("Preço (P)")
+    ax.set_xlim(left=0)
+    ax.set_ylim(bottom=0)
+    ax.grid(alpha=0.2)
+    ax.legend()
+    fig.tight_layout()
+
+    return fig
+
+
+def grafico_lucro_marginal(cf, b, c, preco):
+    """Representa a decisao de producao pela analise marginal."""
+    from matematica import indicadores_custos, numero_economico
+
+    resultado = indicadores_custos(cf, b, c)
+    preco = numero_economico(preco)
+
+    if preco < 0:
+        raise ValueError("O preco nao pode ser negativo.")
+
+    cf, b, c, preco = map(float, (cf, b, c, preco))
+
+    qo = max(0, (preco - b) / (2*c))
+    qm = float(resultado["quantidade_ctme_minimo"])
+
+    qmax = max(qo * 1.5, qm * 2.5, 1)
+    qmin = min(qm * 0.1, qo * 0.5) if qo > 0 else qm * 0.1
+
+    q = np.linspace(qmin, qmax, 400)
+    cmg = b + 2*c*q
+    cvme = b + c*q
+    ctme = cf/q + cvme
+
+    fig, ax = plt.subplots(figsize=(9, 6))
+
+    ax.plot(q, cmg, color=COR_OFERTA,
+            linewidth=2.5, label="CMg")
+
+    ax.plot(q, ctme, color=COR_DEMANDA,
+            linewidth=2.5, label="CTMe")
+
+    ax.plot(q, cvme, color="#ea580c",
+            linewidth=2.5, label="CVMe")
+
+    ax.axhline(preco, color="#9333ea",
+               linewidth=2, label="Preço = RMg")
+
+    if qo > 0:
+        custo_medio = cf/qo + b + c*qo
+        lucro = (preco - custo_medio)*qo
+
+        ax.scatter(qo, preco, color=COR_EQUILIBRIO,
+                   s=90, zorder=5)
+
+        ax.axvline(qo, color="gray", linestyle="--")
+
+        ax.fill_between(
+            [0, qo], preco, custo_medio,
+            color="#16a34a" if lucro >= 0 else "#dc2626",
+            alpha=0.18,
+            label=f"Lucro econômico: R$ {lucro:.2f}"
+        )
+
+        ax.annotate(
+            f"Q* = {qo:.2f}",
+            (qo, preco), xytext=(10, 12),
+            textcoords="offset points"
+        )
+
+    else:
+        ax.text(
+            0.03, 0.95,
+            f"Produção suspensa: Q* = 0\nPrejuízo: R$ {cf:.2f}",
+            transform=ax.transAxes,
+            verticalalignment="top"
+        )
+
+    ax.set_title("Maximização de Lucro — Análise Marginal",
+                 fontsize=15, fontweight="bold")
+
+    ax.set_xlabel("Quantidade produzida (Q)")
+    ax.set_ylabel("Preço e custo unitário (R$)")
+    ax.set_xlim(left=0)
+    ax.set_ylim(bottom=0)
+    ax.grid(alpha=0.2)
+    ax.legend()
+    fig.tight_layout()
+
+    return fig

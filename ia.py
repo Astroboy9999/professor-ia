@@ -126,6 +126,20 @@ Quando um gráfico for relevante:
 - Não afirme ter gerado um gráfico se ele não
   tiver sido efetivamente produzido.
 
+- Para representar excedentes do consumidor e
+  produtor, utilize gerar_grafico_excedentes.
+- Para representar a maximizacao pela igualdade
+  entre preco e custo marginal, utilize
+  gerar_grafico_lucro_marginal.
+- Diferencie graficos de valores totais dos
+  graficos de custos unitarios.
+- Utilize as ferramentas de equilibrio,
+  excedentes e indicadores de custos quando
+  forem aplicaveis.
+- Nao invente links Markdown para imagens.
+- Uma solicitacao grafica nao confirma que
+  a imagem foi renderizada pelo aplicativo.
+
 MODOS DE APRENDIZAGEM
 
 Aula completa:
@@ -288,7 +302,9 @@ def preparar_ferramentas(solicitacoes):
                 if tipo in {
                     "oferta_demanda",
                     "custos",
-                    "lucro"
+                    "lucro",
+                    "excedentes",
+                    "lucro_marginal"
                 }:
                     if resultado not in solicitacoes:
                         solicitacoes.append(resultado)

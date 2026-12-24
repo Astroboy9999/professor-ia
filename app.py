@@ -12,7 +12,9 @@ from desempenho import carregar_painel
 from graficos import (
     grafico_oferta_demanda,
     grafico_custos_producao,
-    grafico_maximizacao_lucro
+    grafico_maximizacao_lucro,
+    grafico_excedentes,
+    grafico_lucro_marginal
 )
 from biblioteca import (
     listar_materiais as listar_materiais_privados,
@@ -90,6 +92,14 @@ def processar_graficos(solicitacoes):
         "lucro": (
             grafico_maximizacao_lucro,
             "Maximização de Lucro"
+        ),
+        "excedentes": (
+            grafico_excedentes,
+            "Excedentes Econômicos"
+        ),
+        "lucro_marginal": (
+            grafico_lucro_marginal,
+            "Maximização de Lucro — Análise Marginal"
         )
     }
 
