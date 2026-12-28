@@ -26,3 +26,6 @@ htmlcov/
 # Cache local de embeddings
 benchmarks/cache_*.json
 benchmarks/cache_*.tmp
+
+# Protecao de materiais academicos privados
+*.[pP][dD][fF]

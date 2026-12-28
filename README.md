@@ -1243,3 +1243,36 @@ Consumo total dos tres fluxos validados: 18555 tokens.
 - Formatacao LaTeX irregular no modulo de exercicios.
 - OpenAI e Claude ainda sem validacao real de API.
 - Validacao restrita ao ambiente local.
+
+### v1.0 — Decisao arquitetural sobre embeddings
+
+Decisao registrada em 27/12/2026.
+
+A Fase 4 (embeddings multimodelo) foi adiada.
+
+A arquitetura de geracao de respostas permanece
+independente do mecanismo de embeddings.
+
+O estudante pode selecionar os provedores de geracao
+disponiveis, enquanto o Gemini permanece responsavel
+pelos embeddings e pela recuperacao semantica.
+
+Motivos da decisao:
+
+- Preservar o RAG hibrido previamente validado.
+- Preservar os indices e caches existentes.
+- Evitar recalibracoes desnecessarias.
+- Reduzir riscos de regressao e custos de desenvolvimento.
+- Priorizar melhorias na experiencia academica.
+
+A implementacao futura de embeddings multimodelo
+devera considerar isolamento dos indices por modelo,
+compatibilidade vetorial, versionamento do cache,
+migracao e validacao comparativa da recuperacao.
+
+O ciclo de implementacao multimodelo da v1.0
+encerra-se na Fase 3, com 498 testes aprovados.
+
+A validacao real de OpenAI e Claude, a auditoria
+financeira e a validacao em producao permanecem
+pendentes.
