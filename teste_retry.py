@@ -1,5 +1,7 @@
-
+import unittest
 from unittest.mock import patch, MagicMock
+
+from google.genai import types
 from ia import gerar_resposta
 
 
@@ -7,26 +9,51 @@ class ErroSimulado(Exception):
     code = 503
 
 
-cliente = MagicMock()
+class TesteRetry(unittest.TestCase):
 
-cliente.models.generate_content.side_effect = [
-    ErroSimulado("Servidor indisponível"),
-    ErroSimulado("Servidor indisponível"),
-    MagicMock(text="Professor IA funcionando!")
-]
+    @patch("ia.time.sleep")
+    @patch("ia.criar_cliente")
+    def test_retry_com_espera_exponencial(
+        self, mock_criar, espera
+    ):
+        cliente = MagicMock()
+        mock_criar.return_value = cliente
 
-
-with patch("ia.criar_cliente", return_value=cliente):
-    with patch("ia.time.sleep") as espera:
+        cliente.models.generate_content.side_effect = [
+            ErroSimulado("Servidor indisponivel"),
+            ErroSimulado("Servidor indisponivel"),
+            types.GenerateContentResponse(
+                candidates=[
+                    types.Candidate(
+                        content=types.Content(
+                            role="model",
+                            parts=[
+                                types.Part(
+                                    text="Professor IA funcionando!"
+                                )
+                            ]
+                        )
+                    )
+                ]
+            )
+        ]
 
         resposta = gerar_resposta("Pergunta de teste")
 
-        assert resposta == "Professor IA funcionando!"
-        assert cliente.models.generate_content.call_count == 3
-        assert espera.call_count == 2
-        assert espera.call_args_list[0].args == (2,)
-        assert espera.call_args_list[1].args == (4,)
+        self.assertEqual(
+            resposta, "Professor IA funcionando!"
+        )
+        self.assertEqual(
+            cliente.models.generate_content.call_count, 3
+        )
+        self.assertEqual(espera.call_count, 2)
+        self.assertEqual(
+            espera.call_args_list[0].args, (2,)
+        )
+        self.assertEqual(
+            espera.call_args_list[1].args, (4,)
+        )
 
-        print("Resposta:", resposta)
-        print("Tentativas realizadas:", 3)
-        print("TESTE APROVADO!")
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

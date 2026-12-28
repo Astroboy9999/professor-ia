@@ -95,3 +95,86 @@ class ProvedorEmbeddings(Protocol):
     ) -> RespostaEmbedding:
         """Gera vetores para os textos informados."""
         ...
+
+
+@dataclass(frozen=True)
+class ChamadaFerramenta:
+    """Solicitacao de ferramenta feita pelo modelo."""
+
+    nome: str
+    argumentos: dict[str, Any]
+    identificador: Optional[str] = None
+
+
+@dataclass(frozen=True)
+class ResultadoFerramenta:
+    """Resultado da execucao controlada de uma ferramenta."""
+
+    nome: str
+    resultado: dict[str, Any]
+    identificador: Optional[str] = None
+    sucesso: bool = True
+
+
+@dataclass(frozen=True)
+class UsoTokens:
+    """Metadados normalizados de consumo."""
+
+    entrada: Optional[int] = None
+    saida: Optional[int] = None
+    total: Optional[int] = None
+    raciocinio: Optional[int] = None
+    cache: Optional[int] = None
+    ferramentas: Optional[int] = None
+
+
+@dataclass(frozen=True)
+class RespostaRodada:
+    """Resposta de uma rodada de comunicacao com o modelo."""
+
+    texto: Optional[str] = None
+    chamadas: Sequence[ChamadaFerramenta] = field(
+        default_factory=tuple
+    )
+    uso: UsoTokens = field(default_factory=UsoTokens)
+
+
+class ErroProvedor(RuntimeError):
+    """Erro normalizado de comunicacao com um provedor."""
+
+    def __init__(self, mensagem, codigo=None):
+        super().__init__(mensagem)
+        self.code = codigo
+
+
+class ErroTemporario(ErroProvedor):
+    """Falha potencialmente recuperavel."""
+
+
+class ErroLimite(ErroProvedor):
+    """Limite de utilizacao atingido."""
+
+
+class ErroPermanente(ErroProvedor):
+    """Falha que nao deve ser repetida automaticamente."""
+
+
+class ErroOrquestracao(RuntimeError):
+    """Falha ou limite do fluxo de orquestracao."""
+
+
+@runtime_checkable
+class SessaoGeracao(Protocol):
+    """Sessao de comunicacao controlada pelo orquestrador."""
+
+    def gerar(
+        self,
+        permitir_ferramentas: bool = True
+    ) -> RespostaRodada:
+        ...
+
+    def adicionar_resultados(
+        self,
+        resultados: Sequence[ResultadoFerramenta]
+    ) -> None:
+        ...

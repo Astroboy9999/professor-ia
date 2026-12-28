@@ -3,6 +3,7 @@ import unittest
 from unittest.mock import patch, MagicMock
 
 import ia
+from google.genai import types
 
 
 class Erro429(Exception):
@@ -19,10 +20,19 @@ class TesteFallback(unittest.TestCase):
 
         mock_criar_cliente.return_value = cliente
 
-        resposta_secundaria = MagicMock()
-
-        resposta_secundaria.text = (
-            "Professor IA funcionando com fallback!"
+        resposta_secundaria = types.GenerateContentResponse(
+            candidates=[
+                types.Candidate(
+                    content=types.Content(
+                        role="model",
+                        parts=[
+                            types.Part(
+                                text="Professor IA funcionando com fallback!"
+                            )
+                        ]
+                    )
+                )
+            ]
         )
 
         cliente.models.generate_content.side_effect = [

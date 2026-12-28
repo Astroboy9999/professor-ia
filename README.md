@@ -1016,3 +1016,85 @@ Desenvolvimento concluído.
 Validação local aprovada.
 Publicação concluída.
 Validação em produção concluída com ressalvas.
+
+---
+
+## v1.0 — Arquitetura multimodelo
+
+### Fase 0 — Contratos e adaptador Gemini
+
+- Contratos independentes de provedor.
+- Registro de provedores de inteligencia artificial.
+- Adaptador Gemini com comportamento preservado.
+- Desacoplamento da geracao de respostas.
+- 429 testes automatizados aprovados.
+
+Status: concluida na branch de desenvolvimento.
+
+### Fase 1 — Orquestrador proprio
+
+#### Funcionalidades implementadas
+
+- Orquestracao independente do provedor.
+- Controle explicito das chamadas de ferramentas.
+- Desativacao do function calling automatico do SDK.
+- Registro e validacao das nove ferramentas economicas.
+- Validacao de argumentos numericos.
+- Limites de chamadas, execucoes e rodadas.
+- Deduplicacao de execucoes de ferramentas.
+- Taxonomia de erros dos provedores.
+- Retry com espera exponencial.
+- Fallback entre modelos com orcamento compartilhado.
+- Isolamento de resultados graficos entre sessoes.
+- Contabilizacao acumulada de tokens.
+- Preservacao de identificadores e thought signatures.
+- Integracao com a interface existente.
+
+#### Validacao tecnica
+
+- 449 testes automatizados aprovados.
+- 20 testes adicionais em relacao a Fase 0.
+- Tempo de execucao da suite: 2,067 segundos.
+- Dois testes funcionais aprovados com a API real.
+- Equilibrio de mercado calculado corretamente.
+- Excedentes economicos calculados corretamente.
+- Grafico e explicacao matematica entregues juntos.
+- Execucao das ferramentas confirmada pelos logs.
+- Cache e recuperacao hibrida do RAG preservados.
+
+#### Consumo observado
+
+Teste 1 - Equilibrio de mercado:
+
+- Chamadas ao modelo: 2.
+- Execucoes de ferramentas: 1.
+- Tokens de entrada: 9085.
+- Tokens de saida: 766.
+- Total: 9851 tokens.
+
+Teste 2 - Excedentes economicos e grafico:
+
+- Chamadas ao modelo: 2.
+- Execucoes de ferramentas: 2.
+- Tokens de entrada: 10818.
+- Tokens de saida: 1394.
+- Total: 12212 tokens.
+
+#### Limitacoes e pendencias
+
+- Metadados de raciocinio, cache de tokens e ferramentas
+  indisponiveis nos testes reais.
+- Requisicoes internas do SDK ainda nao auditadas.
+- Custo efetivamente faturado ainda nao verificado.
+- Referencias bibliograficas da IA nao auditadas.
+- Fallback e retry validados por testes simulados.
+- Otimizacao de prompts e historico reservada a Fase 3.
+- Adaptadores OpenAI e Claude reservados a Fase 2.
+- RAG e modelo de embeddings mantidos sem recalibracao.
+
+#### Status
+
+Implementacao concluida.
+Validacao automatizada aprovada.
+Validacao funcional local aprovada.
+Publicacao em producao reservada para etapa posterior.

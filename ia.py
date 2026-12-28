@@ -8,6 +8,8 @@ from ferramentas import FERRAMENTAS
 import ia_registro
 from ia_contratos import RequisicaoGeracao
 from ia_gemini import ProvedorGemini
+from ferramentas_esquema import RegistroFerramentas
+from ia_orquestrador import OrquestradorIA, OrcamentoGeracao
 
 
 # Configuracoes da inteligencia artificial
@@ -344,7 +346,6 @@ def gerar_resposta(
     solicitacoes_graficas=None
 ):
     cliente = criar_cliente()
-
     provedor = criar_provedor(cliente)
 
     prompt = montar_prompt(
@@ -353,81 +354,83 @@ def gerar_resposta(
         historico
     )
 
-    modelos = [MODELO, MODELO_FALLBACK]
+    registro = RegistroFerramentas()
+    esquemas = registro.esquemas()
 
-    for modelo in modelos:
+    orcamento = OrcamentoGeracao()
 
-        for tentativa in range(MAX_TENTATIVAS):
+    orquestrador = OrquestradorIA(
+        registro,
+        esperar=time.sleep
+    )
 
-            solicitacoes_tentativa = []
+    def criar_sessao(modelo):
+        print(f"[IA] Utilizando modelo: {modelo}")
 
-            ferramentas_ativas = (
-                preparar_ferramentas(solicitacoes_tentativa)
-                if solicitacoes_graficas is not None
-                else FERRAMENTAS
-            )
+        return provedor.criar_sessao(
+            RequisicaoGeracao(
+                prompt=prompt,
+                instrucao_sistema=PROMPT_PROFESSOR,
+                modelo=modelo
+            ),
+            esquemas
+        )
 
-            try:
+    fabricas = [
+        lambda modelo=modelo: criar_sessao(modelo)
+        for modelo in (MODELO, MODELO_FALLBACK)
+    ]
 
-                print(f"[IA] Utilizando modelo: {modelo}")
+    try:
+        resposta = orquestrador.executar_com_fallback(
+            fabricas,
+            orcamento
+        )
 
-                resposta = provedor.gerar(
-                    RequisicaoGeracao(
-                        prompt=prompt,
-                        instrucao_sistema=PROMPT_PROFESSOR,
-                        modelo=modelo,
-                        ferramentas=ferramentas_ativas
+        if solicitacoes_graficas is not None:
+
+            tipos_graficos = {
+                "oferta_demanda",
+                "custos",
+                "lucro",
+                "excedentes",
+                "lucro_marginal"
+            }
+
+            for resultado in orcamento.resultados_sessao:
+
+                tipo = resultado.get("tipo")
+
+                if (
+                    tipo in tipos_graficos
+                    and resultado not in solicitacoes_graficas
+                ):
+                    solicitacoes_graficas.append(resultado)
+
+                    print(
+                        f"[GRAFICOS] Solicitacao: {tipo}",
+                        flush=True
                     )
-                )
 
-                registrar_tokens(resposta, modelo)
+        return resposta
 
-                texto = resposta.texto
+    finally:
+        uso = orcamento.uso_acumulado()
 
-                if not texto or not texto.strip():
-                    raise RuntimeError(
-                        "A inteligência artificial retornou "
-                        "uma resposta vazia."
-                    )
+        print(f"[IA] Chamadas: {orcamento.chamadas}")
+        print(f"[IA] Execucoes: {orcamento.execucoes}")
 
-                if solicitacoes_graficas is not None:
-                    solicitacoes_graficas.extend(
-                        solicitacoes_tentativa
-                    )
+        campos = {
+            "Entrada": uso.entrada,
+            "Saida": uso.saida,
+            "Total": uso.total,
+            "Raciocinio": uso.raciocinio,
+            "Cache": uso.cache,
+            "Ferramentas": uso.ferramentas
+        }
 
-                return texto
+        for nome, valor in campos.items():
+            if valor is None:
+                valor = "Indisponivel"
 
-            except Exception as erro:
-
-                codigo = getattr(erro, "code", None)
-
-                ultimo_modelo = modelo == modelos[-1]
-
-                ultima_tentativa = (
-                    tentativa == MAX_TENTATIVAS - 1
-                )
-
-                if str(codigo) == "429":
-
-                    print(f"[IA] Limite atingido: {modelo}")
-
-                    if ultimo_modelo:
-                        raise
-
-                    print("[IA] Ativando fallback...")
-                    break
-
-                if not erro_temporario(erro):
-                    raise
-
-                if ultima_tentativa:
-
-                    if ultimo_modelo:
-                        raise
-
-                    print("[IA] Ativando fallback...")
-                    break
-
-                espera = 2 ** (tentativa + 1)
-
-                time.sleep(espera)
+            print(f"[TOKENS] {nome}: {valor}")
