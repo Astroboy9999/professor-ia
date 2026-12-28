@@ -1276,3 +1276,74 @@ encerra-se na Fase 3, com 498 testes aprovados.
 A validacao real de OpenAI e Claude, a auditoria
 financeira e a validacao em producao permanecem
 pendentes.
+
+### v1.0 — Validacao final em producao
+
+Data: 27/12/2026.
+
+Ambiente: Streamlit Cloud.
+Commit funcional publicado: 95ae6c9.
+
+#### Resultados
+
+1. Inicializacao e autenticacao: aprovadas.
+   Seletor de IA disponivel e Gemini selecionado.
+   Materiais academicos anteriores preservados.
+
+2. Sala de aula: aprovada com ressalvas.
+   Demanda P = 100 - 2Q e oferta P = 20 + 2Q.
+   Equilibrio correto: Q = 20 e P = 60.
+   Resolucao matematica e grafico corretos.
+   Referencias academicas apresentadas.
+
+3. Geracao de exercicio: aprovada.
+   Exercicio matematico sobre equilibrio de mercado.
+   Demanda P = 100 - 2Q e oferta P = 10 + Q.
+   Enunciado valido e equacoes renderizadas.
+
+4. Correcao automatica: aprovada.
+   Equilibrio correto: Q = 30 e P = 40.
+   Nota atribuida: 100%.
+   Feedback e gabarito matematicamente corretos.
+
+5. Persistencia: indicadores preservados na
+   verificacao final informada pelo usuario.
+   - 20 questoes respondidas.
+   - 14 acertos e 6 erros.
+   - Aproveitamento de 70%.
+   - 8 listas praticadas e 12 geradas.
+   - 2 disciplinas e 6 assuntos estudados.
+   - Historico de evolucao academica preservado.
+
+#### Balanco da versao
+
+- 498 testes automatizados aprovados localmente.
+- 97 novos testes em relacao a v0.13.
+- 5 fluxos funcionais verificados em producao.
+- Gemini validado com chamadas reais.
+- OpenAI e Claude integrados experimentalmente.
+- RAG hibrido e embeddings Gemini preservados.
+- Controle de consumo e orcamento implementados.
+- Fase 4 de embeddings multimodelo adiada.
+
+#### Limitacoes e melhorias futuras
+
+- OpenAI e Claude sem validacao real de API.
+- Tarifas financeiras reais nao configuradas.
+- Consumo em producao nao auditado pelos logs.
+- Orcamento de tokens nao garante teto financeiro.
+- Reducao de tokens baseada em teste local pontual.
+- Referencias aos PDFs nao auditadas individualmente.
+- Imprecisoes conceituais pontuais na sala de aula.
+- Formulacao inadequada sobre excesso de oferta
+  e excesso de demanda na resposta validada.
+- Quebras de linha e formatacao matematica
+  inconsistentes nas respostas e gabaritos.
+- Diversidade dos exercicios nao avaliada.
+- Correcao de respostas incorretas e parcialmente
+  corretas nao testada em producao nesta versao.
+- Auditoria de seguranca preliminar, nao exaustiva.
+
+A v1.0 consolida a arquitetura multimodelo.
+As proximas evolucoes deverao priorizar a
+experiencia academica e a qualidade da interface.
