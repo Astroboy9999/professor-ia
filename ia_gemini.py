@@ -109,6 +109,12 @@ def normalizar_erro(erro):
 class SessaoGemini:
     """Sessao com execucao explicita de ferramentas."""
 
+    provedor = "gemini"
+
+    @property
+    def modelo(self):
+        return self._requisicao.modelo
+
     def __init__(self, cliente, requisicao, esquemas):
         self._cliente = cliente
         self._requisicao = requisicao

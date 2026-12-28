@@ -1110,3 +1110,136 @@ Publicacao em producao reservada para etapa posterior.
 - 13982 tokens de entrada e 1081 de saida.
 - Total registrado: 15063 tokens.
 - Nenhuma falha de encerramento observada.
+
+### v1.0 — Fase 2: integracao multimodelo
+
+- Integracao dos provedores Google Gemini, OpenAI e Claude.
+- Selecao individual do provedor pela interface.
+- Disponibilidade condicionada as credenciais configuradas.
+- Fallback entre modelos do mesmo provedor.
+- Encerramento seguro dos clientes apos a geracao.
+- Cache de revisao separado por provedor.
+- Gemini permanece responsavel pelos embeddings.
+- 462 testes aprovados ao final da fase, em duas execucoes.
+- Gemini validado em ambiente local.
+- OpenAI e Claude validados por simulacoes, sem chamadas reais.
+
+### v1.0 — Fase 3: otimizacao de consumo e custos
+
+Validacao local: 27/12/2026.
+
+#### Implementacoes
+
+- Registro estruturado de consumo por chamada, modelo e provedor.
+- Identificacao individual de cada geracao.
+- Registro de duracao, sucesso, falhas e tokens conhecidos.
+- Estimativa financeira em USD mediante tarifas configuradas.
+- Distincao entre valores desconhecidos e valores iguais a zero.
+- Historico limitado a 8 mensagens e 8000 caracteres.
+- Preservacao do historico integral armazenado.
+- Aviso quando parte do historico for omitida.
+- Compactacao do prompt principal.
+- Prompts especializados para geracao e correcao de exercicios.
+- Exclusao das ferramentas graficas nas operacoes de exercicios.
+- Preservacao das quatro ferramentas matematicas.
+- Orcamento de 60000 tokens conhecidos por geracao.
+- Orcamento compartilhado entre tentativas e fallback.
+- Preservacao do contexto academico dos exercicios.
+- Nenhuma alteracao no banco de dados ou no algoritmo RAG.
+
+#### Reducao de contexto fixo
+
+| Componente | Antes | Depois | Reducao |
+|---|---:|---:|---:|
+| Prompt principal | 5310 | 2738 | 48,44% |
+| Prompt de geracao de exercicios | 5310 | 486 | 90,85% |
+| Prompt de correcao de exercicios | 5310 | 518 | 90,24% |
+| Esquemas de ferramentas dos exercicios | 4709 | 2040 | 56,68% |
+| Contexto fixo da geracao de exercicios | 10019 | 2526 | 74,79% |
+| Contexto fixo da correcao de exercicios | 10019 | 2558 | 74,47% |
+
+Valores em caracteres. O contexto fixo considera as
+instrucoes de sistema e os esquemas de ferramentas,
+sem incluir perguntas, respostas ou material academico.
+
+#### Validacao comparativa da sala de aula
+
+Modelo: gemini-3.5-flash-lite.
+
+Problema de equilibrio de mercado:
+demanda P = 100 - 2Q e oferta P = 20 + 2Q.
+
+Resultado correto: Q = 20 e P = 60.
+
+| Indicador | Fase 1 | Fase 2 | Fase 3 |
+|---|---:|---:|---:|
+| Tokens de entrada | 9085 | 13982 | 11774 |
+| Tokens de saida | 766 | 1081 | 1097 |
+| Total de tokens | 9851 | 15063 | 12871 |
+| Chamadas | 2 | 3 | 3 |
+| Execucoes de ferramentas | 1 | 2 | 2 |
+
+Reducao observada frente a Fase 2:
+
+- Tokens de entrada: 15,79%.
+- Total de tokens: 14,55%.
+- Economia observada: 2192 tokens.
+- Orcamento utilizado: 21,45%.
+- Duracao acumulada das chamadas: 10,51 segundos.
+- Grafico e resolucao matematica apresentados corretamente.
+
+#### Validacao dos exercicios especializados
+
+Exercicio matematico de nivel intermediario.
+
+Demanda P = 100 - 2Q e oferta P = 10 + Q.
+
+Resultado correto: Q = 30 e P = 40.
+
+Resposta do aluno corrigida com nota de 100%.
+
+| Indicador | Geracao | Correcao |
+|---|---:|---:|
+| Tokens de entrada | 2265 | 2935 |
+| Tokens de saida | 359 | 125 |
+| Total de tokens | 2624 | 3060 |
+| Chamadas | 2 | 2 |
+| Execucoes matematicas | 1 | 1 |
+| Orcamento utilizado | 4,37% | 5,10% |
+
+Consumo do ciclo completo do exercicio: 5684 tokens.
+
+Consumo total dos tres fluxos validados: 18555 tokens.
+
+#### Testes automatizados
+
+- 6 testes de registro de consumo.
+- 8 testes de estimativa financeira.
+- 9 testes de limitacao de historico.
+- 4 testes de especializacao.
+- 9 testes de controle de orcamento.
+- Total de novos testes: 36.
+- Suite completa: 498 testes aprovados em 2,580 segundos.
+
+#### Limitacoes conhecidas
+
+- A reducao observada de tokens nao representa uma media
+  estatistica nem uma economia financeira comprovada.
+- O consumo da Fase 3 foi superior ao teste da Fase 1,
+  que utilizou menos chamadas.
+- Nao existe medicao anterior equivalente para os exercicios.
+- Tarifas reais ainda nao configuradas.
+- Estimativas financeiras nao auditadas contra faturamento.
+- Metadados de cache, raciocinio e ferramentas podem faltar.
+- Chamadas internas dos SDKs nao sao integralmente auditadas.
+- O limite de tokens nao constitui teto financeiro garantido.
+- Uma chamada pode ultrapassar o limite antes de retornar.
+- Tokens desconhecidos nao integram o limite conhecido.
+- Novas geracoes possuem orcamentos independentes.
+- Mensagens muito extensas podem ser omitidas integralmente.
+- Referencias ao PDF nao foram auditadas individualmente.
+- Imprecisao conceitual pontual na explicacao da formacao
+  do preco de equilibrio, apesar dos calculos corretos.
+- Formatacao LaTeX irregular no modulo de exercicios.
+- OpenAI e Claude ainda sem validacao real de API.
+- Validacao restrita ao ambiente local.

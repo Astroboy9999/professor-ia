@@ -122,7 +122,8 @@ Escape barras de LaTeX corretamente no JSON.'''
     for tentativa in range(2):
         resposta = gerador(
             pergunta=prompt,
-            contexto=contexto
+            contexto=contexto,
+            finalidade="geracao_exercicios"
         )
 
         try:
@@ -187,7 +188,11 @@ def corrigir(questao, resposta, gerador, contexto):
     )
 
     r = ler_json(
-        gerador(pergunta=prompt, contexto=contexto)
+        gerador(
+            pergunta=prompt,
+            contexto=contexto,
+            finalidade="correcao_exercicios"
+        )
     )
 
     if (

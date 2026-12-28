@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 import json
 from fractions import Fraction
 import time
+from ia_consumo import RegistroConsumo, RegistroChamada
 
 from ia_contratos import (
     ResultadoFerramenta,
@@ -18,6 +19,7 @@ MAX_RODADAS = 4
 MAX_CHAMADAS = 10
 MAX_EXECUCOES = 16
 MAX_TENTATIVAS = 3
+MAX_TOKENS_GERACAO = 60000
 
 
 @dataclass
@@ -27,8 +29,34 @@ class OrcamentoGeracao:
     usos: list[UsoTokens] = field(default_factory=list)
     resultados: dict = field(default_factory=dict)
     resultados_sessao: list = field(default_factory=list)
+    consumo: RegistroConsumo = field(default_factory=RegistroConsumo)
+
+    limite_tokens: int = MAX_TOKENS_GERACAO
+
+    def __post_init__(self):
+        if (
+            type(self.limite_tokens) is not int
+            or self.limite_tokens <= 0
+        ):
+            raise ValueError("Limite de tokens invalido.")
+
+    def tokens_conhecidos(self):
+        return sum(
+            uso.total
+            for uso in self.usos
+            if type(uso.total) is int
+            and uso.total >= 0
+        )
+
+    def verificar_tokens(self):
+        if self.tokens_conhecidos() >= self.limite_tokens:
+            raise ErroOrquestracao(
+                "Limite de tokens da geracao atingido."
+            )
 
     def registrar_chamada(self):
+        self.verificar_tokens()
+
         if self.chamadas >= MAX_CHAMADAS:
             raise ErroOrquestracao(
                 "Limite global de chamadas atingido."
@@ -81,26 +109,68 @@ class OrquestradorIA:
         orcamento,
         permitir_ferramentas
     ):
+        provedor = getattr(sessao, "provedor", None)
+        modelo = getattr(sessao, "modelo", None)
+
+        if not isinstance(provedor, str):
+            provedor = "desconhecido"
+
+        if not isinstance(modelo, str):
+            modelo = "desconhecido"
+
         for tentativa in range(MAX_TENTATIVAS):
 
             orcamento.registrar_chamada()
+            inicio = time.perf_counter()
+
+            uso = UsoTokens()
+            status = "erro"
+            erro_nome = None
 
             try:
                 resposta = sessao.gerar(
                     permitir_ferramentas
                 )
 
-                orcamento.usos.append(resposta.uso)
-                return resposta
+                uso = resposta.uso
+                orcamento.usos.append(uso)
+                status = "sucesso"
 
-            except ErroTemporario:
+            except Exception as erro:
+
+                erro_nome = type(erro).__name__
+
+                if not isinstance(erro, ErroTemporario):
+                    raise
+
                 if (
                     tentativa == MAX_TENTATIVAS - 1
                     or orcamento.chamadas >= MAX_CHAMADAS
                 ):
                     raise
 
-                self._esperar(2 ** (tentativa + 1))
+            finally:
+
+                duracao = (
+                    time.perf_counter() - inicio
+                ) * 1000
+
+                orcamento.consumo.registrar(
+                    RegistroChamada(
+                        numero=orcamento.chamadas,
+                        provedor=provedor,
+                        modelo=modelo,
+                        duracao_ms=round(duracao, 3),
+                        status=status,
+                        uso=uso,
+                        erro=erro_nome
+                    )
+                )
+
+            if status == "sucesso":
+                return resposta
+
+            self._esperar(2 ** (tentativa + 1))
 
     def _executar(self, chamada, orcamento):
 
@@ -202,6 +272,8 @@ class OrquestradorIA:
                 raise ErroOrquestracao(
                     "Quantidade excessiva de ferramentas."
                 )
+
+            orcamento.verificar_tokens()
 
             resultados = [
                 self._executar(chamada, orcamento)

@@ -87,6 +87,12 @@ class ProvedorOpenAI:
 
 class SessaoOpenAI:
 
+    provedor = "openai"
+
+    @property
+    def modelo(self):
+        return self._requisicao.modelo
+
     def __init__(self, cliente, requisicao, esquemas):
         self._cliente = cliente
         self._requisicao = requisicao

@@ -43,7 +43,8 @@ def normalizar_uso(uso):
         entrada=entrada,
         saida=saida,
         total=total,
-        cache=cache_leitura
+        cache=cache_leitura,
+        cache_criacao=cache_criacao
     )
 
 
@@ -94,6 +95,12 @@ class ProvedorClaude:
 
 
 class SessaoClaude:
+
+    provedor = "claude"
+
+    @property
+    def modelo(self):
+        return self._requisicao.modelo
 
     def __init__(self, cliente, requisicao, esquemas):
 

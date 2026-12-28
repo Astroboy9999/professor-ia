@@ -126,6 +126,7 @@ class UsoTokens:
     raciocinio: Optional[int] = None
     cache: Optional[int] = None
     ferramentas: Optional[int] = None
+    cache_criacao: Optional[int] = None
 
 
 @dataclass(frozen=True)
