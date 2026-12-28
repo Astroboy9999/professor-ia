@@ -3,14 +3,21 @@ import time
 from functools import wraps
 import streamlit as st
 from google import genai
-from google.genai import types
 from ferramentas import FERRAMENTAS
+
+import ia_registro
+from ia_contratos import RequisicaoGeracao
+from ia_gemini import ProvedorGemini
 
 
 # Configuracoes da inteligencia artificial
 MODELO = "gemini-3.5-flash-lite"
 MODELO_FALLBACK = "gemini-3.1-flash-lite"
 MAX_TENTATIVAS = 3
+
+PROVEDOR_PADRAO = "gemini"
+
+ia_registro.registrar_provedor(PROVEDOR_PADRAO, ProvedorGemini)
 
 
 # Diretrizes permanentes do professor
@@ -192,6 +199,11 @@ def criar_cliente():
     )
 
 
+# Criacao do provedor de geracao de texto
+def criar_provedor(cliente):
+    return ia_registro.obter_provedor(PROVEDOR_PADRAO)(cliente)
+
+
 # Organizacao do historico da conversa
 def formatar_historico(historico):
     if not historico:
@@ -333,6 +345,8 @@ def gerar_resposta(
 ):
     cliente = criar_cliente()
 
+    provedor = criar_provedor(cliente)
+
     prompt = montar_prompt(
         pergunta,
         contexto,
@@ -357,18 +371,18 @@ def gerar_resposta(
 
                 print(f"[IA] Utilizando modelo: {modelo}")
 
-                resposta = cliente.models.generate_content(
-                    model=modelo,
-                    contents=prompt,
-                    config=types.GenerateContentConfig(
-                        system_instruction=PROMPT_PROFESSOR,
-                        tools=ferramentas_ativas
+                resposta = provedor.gerar(
+                    RequisicaoGeracao(
+                        prompt=prompt,
+                        instrucao_sistema=PROMPT_PROFESSOR,
+                        modelo=modelo,
+                        ferramentas=ferramentas_ativas
                     )
                 )
 
                 registrar_tokens(resposta, modelo)
 
-                texto = resposta.text
+                texto = resposta.texto
 
                 if not texto or not texto.strip():
                     raise RuntimeError(
