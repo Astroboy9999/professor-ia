@@ -1098,3 +1098,15 @@ Implementacao concluida.
 Validacao automatizada aprovada.
 Validacao funcional local aprovada.
 Publicacao em producao reservada para etapa posterior.
+
+#### Validacao funcional complementar
+
+- Gemini validado na sala de aula com API real.
+- Equilibrio de mercado correto: Q = 20 e P = 60.
+- Grafico de oferta e demanda gerado corretamente.
+- RAG hibrido recuperou cinco fragmentos.
+- Contexto reduzido de 14780 para 4488 caracteres.
+- Tres chamadas ao modelo e duas execucoes de ferramentas.
+- 13982 tokens de entrada e 1081 de saida.
+- Total registrado: 15063 tokens.
+- Nenhuma falha de encerramento observada.

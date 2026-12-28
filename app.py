@@ -1,7 +1,9 @@
 from datas import formatar_data_brasilia
 import streamlit as st
 from io import BytesIO
-from ia import gerar_resposta, criar_cliente
+from functools import partial
+from ia import gerar_resposta as gerar_resposta_ia, criar_cliente
+from ia_configuracao import provedores_disponiveis
 from exercicios import exibir_exercicios
 import matplotlib.pyplot as plt
 from autenticacao import exigir_autenticacao
@@ -172,6 +174,28 @@ iniciar_conversa()
 
 # Menu lateral
 st.sidebar.title("🎓 Professor IA")
+
+opcoes_ia = provedores_disponiveis(st.secrets)
+
+if st.session_state.get("provedor_ia") not in opcoes_ia:
+    st.session_state["provedor_ia"] = "gemini"
+
+provedor_selecionado = st.sidebar.selectbox(
+    "Inteligência artificial",
+    options=list(opcoes_ia),
+    format_func=lambda nome: opcoes_ia[nome],
+    key="provedor_ia"
+)
+
+gerar_resposta = partial(
+    gerar_resposta_ia,
+    provedor_nome=provedor_selecionado
+)
+
+st.sidebar.caption(
+    "A IA selecionada será utilizada nas atividades de estudo."
+)
+
 
 pagina = st.sidebar.radio(
     "Menu de estudos",
@@ -663,7 +687,8 @@ elif pagina == "Revisão inteligente":
             chave_revisao = (
                 usuario_id,
                 selecionado["disciplina"],
-                selecionado["assunto"]
+                selecionado["assunto"],
+                provedor_selecionado
             )
 
             if st.button(

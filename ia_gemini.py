@@ -25,6 +25,12 @@ class ProvedorGemini:
         """Cliente Gemini usado nas chamadas."""
         return self._cliente
 
+    def fechar(self):
+        fechar = getattr(self._cliente, "close", None)
+
+        if callable(fechar):
+            fechar()
+
     def criar_sessao(self, requisicao, esquemas):
         return SessaoGemini(
             self._cliente,

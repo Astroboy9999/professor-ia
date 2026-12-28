@@ -8,6 +8,9 @@ from ferramentas import FERRAMENTAS
 import ia_registro
 from ia_contratos import RequisicaoGeracao
 from ia_gemini import ProvedorGemini
+from ia_openai import ProvedorOpenAI
+from ia_claude import ProvedorClaude
+from ia_configuracao import obter_configuracoes
 from ferramentas_esquema import RegistroFerramentas
 from ia_orquestrador import OrquestradorIA, OrcamentoGeracao
 
@@ -20,6 +23,8 @@ MAX_TENTATIVAS = 3
 PROVEDOR_PADRAO = "gemini"
 
 ia_registro.registrar_provedor(PROVEDOR_PADRAO, ProvedorGemini)
+ia_registro.registrar_provedor("openai", ProvedorOpenAI)
+ia_registro.registrar_provedor("claude", ProvedorClaude)
 
 
 # Diretrizes permanentes do professor
@@ -206,6 +211,57 @@ def criar_provedor(cliente):
     return ia_registro.obter_provedor(PROVEDOR_PADRAO)(cliente)
 
 
+# Selecao do provedor de geracao
+def selecionar_provedor(nome):
+
+    if nome == PROVEDOR_PADRAO:
+        return (
+            criar_provedor(criar_cliente()),
+            (MODELO, MODELO_FALLBACK)
+        )
+
+    configuracoes = obter_configuracoes(st.secrets)
+
+    if nome not in configuracoes:
+        raise ValueError(
+            "Provedor de IA indisponivel ou nao configurado."
+        )
+
+    configuracao = configuracoes[nome]
+
+    if nome == "openai":
+        from openai import OpenAI
+
+        cliente = OpenAI(
+            api_key=st.secrets[configuracao.chave],
+            max_retries=0
+        )
+
+    elif nome == "claude":
+        from anthropic import Anthropic
+
+        cliente = Anthropic(
+            api_key=st.secrets[configuracao.chave],
+            max_retries=0
+        )
+
+    else:
+        raise ValueError("Provedor nao suportado.")
+
+    provedor = ia_registro.obter_provedor(nome)(cliente)
+
+    modelos = tuple(dict.fromkeys(
+        modelo
+        for modelo in (
+            configuracao.modelo,
+            configuracao.fallback
+        )
+        if modelo
+    ))
+
+    return provedor, modelos
+
+
 # Organizacao do historico da conversa
 def formatar_historico(historico):
     if not historico:
@@ -343,94 +399,105 @@ def gerar_resposta(
     pergunta,
     contexto="",
     historico=None,
-    solicitacoes_graficas=None
+    solicitacoes_graficas=None,
+    provedor_nome=PROVEDOR_PADRAO
 ):
-    cliente = criar_cliente()
-    provedor = criar_provedor(cliente)
-
-    prompt = montar_prompt(
-        pergunta,
-        contexto,
-        historico
+    provedor, modelos = selecionar_provedor(
+        provedor_nome
     )
-
-    registro = RegistroFerramentas()
-    esquemas = registro.esquemas()
-
-    orcamento = OrcamentoGeracao()
-
-    orquestrador = OrquestradorIA(
-        registro,
-        esperar=time.sleep
-    )
-
-    def criar_sessao(modelo):
-        print(f"[IA] Utilizando modelo: {modelo}")
-
-        return provedor.criar_sessao(
-            RequisicaoGeracao(
-                prompt=prompt,
-                instrucao_sistema=PROMPT_PROFESSOR,
-                modelo=modelo
-            ),
-            esquemas
-        )
-
-    fabricas = [
-        lambda modelo=modelo: criar_sessao(modelo)
-        for modelo in (MODELO, MODELO_FALLBACK)
-    ]
 
     try:
-        resposta = orquestrador.executar_com_fallback(
-            fabricas,
-            orcamento
+        print(f"[IA] Provedor: {provedor_nome}")
+
+        prompt = montar_prompt(
+            pergunta,
+            contexto,
+            historico
         )
 
-        if solicitacoes_graficas is not None:
+        registro = RegistroFerramentas()
+        esquemas = registro.esquemas()
 
-            tipos_graficos = {
-                "oferta_demanda",
-                "custos",
-                "lucro",
-                "excedentes",
-                "lucro_marginal"
+        orcamento = OrcamentoGeracao()
+
+        orquestrador = OrquestradorIA(
+            registro,
+            esperar=time.sleep
+        )
+
+        def criar_sessao(modelo):
+            print(f"[IA] Utilizando modelo: {modelo}")
+
+            return provedor.criar_sessao(
+                RequisicaoGeracao(
+                    prompt=prompt,
+                    instrucao_sistema=PROMPT_PROFESSOR,
+                    modelo=modelo
+                ),
+                esquemas
+            )
+
+        fabricas = [
+            lambda modelo=modelo: criar_sessao(modelo)
+            for modelo in modelos
+        ]
+
+        try:
+            resposta = orquestrador.executar_com_fallback(
+                fabricas,
+                orcamento
+            )
+
+            if solicitacoes_graficas is not None:
+
+                tipos_graficos = {
+                    "oferta_demanda",
+                    "custos",
+                    "lucro",
+                    "excedentes",
+                    "lucro_marginal"
+                }
+
+                for resultado in orcamento.resultados_sessao:
+
+                    tipo = resultado.get("tipo")
+
+                    if (
+                        tipo in tipos_graficos
+                        and resultado not in solicitacoes_graficas
+                    ):
+                        solicitacoes_graficas.append(resultado)
+
+                        print(
+                            f"[GRAFICOS] Solicitacao: {tipo}",
+                            flush=True
+                        )
+
+            return resposta
+
+        finally:
+            uso = orcamento.uso_acumulado()
+
+            print(f"[IA] Chamadas: {orcamento.chamadas}")
+            print(f"[IA] Execucoes: {orcamento.execucoes}")
+
+            campos = {
+                "Entrada": uso.entrada,
+                "Saida": uso.saida,
+                "Total": uso.total,
+                "Raciocinio": uso.raciocinio,
+                "Cache": uso.cache,
+                "Ferramentas": uso.ferramentas
             }
 
-            for resultado in orcamento.resultados_sessao:
+            for nome, valor in campos.items():
+                if valor is None:
+                    valor = "Indisponivel"
 
-                tipo = resultado.get("tipo")
-
-                if (
-                    tipo in tipos_graficos
-                    and resultado not in solicitacoes_graficas
-                ):
-                    solicitacoes_graficas.append(resultado)
-
-                    print(
-                        f"[GRAFICOS] Solicitacao: {tipo}",
-                        flush=True
-                    )
-
-        return resposta
+                print(f"[TOKENS] {nome}: {valor}")
 
     finally:
-        uso = orcamento.uso_acumulado()
-
-        print(f"[IA] Chamadas: {orcamento.chamadas}")
-        print(f"[IA] Execucoes: {orcamento.execucoes}")
-
-        campos = {
-            "Entrada": uso.entrada,
-            "Saida": uso.saida,
-            "Total": uso.total,
-            "Raciocinio": uso.raciocinio,
-            "Cache": uso.cache,
-            "Ferramentas": uso.ferramentas
-        }
-
-        for nome, valor in campos.items():
-            if valor is None:
-                valor = "Indisponivel"
-
-            print(f"[TOKENS] {nome}: {valor}")
+        try:
+            provedor.fechar()
+        except Exception:
+            print("[IA] Falha ao encerrar cliente.")

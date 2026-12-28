@@ -178,3 +178,17 @@ class SessaoGeracao(Protocol):
         resultados: Sequence[ResultadoFerramenta]
     ) -> None:
         ...
+
+
+@runtime_checkable
+class ProvedorOrquestrado(Protocol):
+    """Provedor compativel com o orquestrador multimodelo."""
+
+    nome: str
+
+    def criar_sessao(
+        self,
+        requisicao: RequisicaoGeracao,
+        esquemas: Sequence[dict[str, Any]]
+    ) -> SessaoGeracao:
+        ...
