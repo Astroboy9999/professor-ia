@@ -1437,3 +1437,60 @@ As cores serao complementadas por textos e simbolos.
 
 A v1.1 nao contempla migracao de frontend,
 recalibracao do RAG ou embeddings multimodelo.
+
+### Fase 1 — Design system e temas
+
+Status: concluida com ressalvas.
+
+#### Implementacoes
+
+- Temas Midnight Bordeaux e Bordeaux Light.
+- Alternancia pelo menu nativo do Streamlit.
+- Paletas institucionais e pedagogicas.
+- Ajustes de contraste das cores funcionais.
+- Camada visual reutilizavel em interface.py.
+- Cabecalhos, cartoes e indicadores academicos.
+- Selos, barras de progresso e estados vazios.
+- Mensagens e icones padronizados.
+- Prototipo independente com dados ficticios.
+
+#### Validacao
+
+- 32 novos testes automatizados.
+- Suite completa: 530 testes aprovados localmente.
+- Validacao visual dos dois temas.
+- Verde para acertos preservado.
+- Vermelho para erros preservado.
+- Amarelo para acertos parciais preservado.
+- Azul para informacoes preservado.
+- Nenhuma nova dependencia adicionada.
+- Infraestrutura academica preservada.
+
+#### Integracao
+
+- Apoio do Base44 na implementacao.
+- Pull Request #3 revisado e integrado.
+- Commit da implementacao: 846983f.
+- Commit de integracao: 49efabe.
+- Branch: desenvolvimento-v1.1.
+- Main e versao v1.0 preservadas.
+
+#### Limitacoes e pendencias
+
+- Identificacao do tema pode ficar defasada
+  ate o recarregamento da pagina.
+- Persistencia individual da preferencia visual
+  ainda nao comprovada.
+- Contraste do preenchimento do botao principal
+  na barra lateral clara: 2,09:1.
+- Alguns titulos de indicadores aparecem cortados.
+- Distribuicao de espaco precisa ser aprimorada.
+- Responsividade em dispositivos moveis pendente.
+- Acessibilidade integral ainda nao certificada.
+- Preview do app principal no Base44 bloqueado
+  por credenciais ficticias do Supabase.
+- Componentes ainda nao integrados ao app.py.
+- Indicadores do prototipo sao demonstrativos.
+
+A Fase 2 utilizara o design system na aplicacao
+real, preservando as regras de negocio existentes.
