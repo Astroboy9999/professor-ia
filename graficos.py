@@ -530,3 +530,79 @@ def grafico_lucro_marginal(cf, b, c, preco):
     fig.tight_layout()
 
     return fig
+
+
+def aplicar_tema_grafico(fig, tema="light"):
+    """Adapta a apresentacao de uma figura ao tema ativo."""
+    from matplotlib.colors import to_hex
+
+    escuro = tema == "dark"
+
+    fundo = "#151E30" if escuro else "#FFFFFF"
+    texto = "#F8FAFC" if escuro else "#25202A"
+    borda = "#64748B" if escuro else "#8B8592"
+    grade = "#64748B" if escuro else "#CBD5E1"
+
+    cores = {
+        "#2563eb": "#60A5FA",
+        "#dc2626": "#F87171",
+        "#16a34a": "#34D399",
+        "#ea580c": "#FDBA74",
+        "#9333ea": "#C4B5FD",
+        "#808080": "#94A3B8",
+    } if escuro else {
+        "#808080": "#64748B",
+    }
+
+    def adaptar_cor(cor):
+        return cores.get(to_hex(cor).lower(), cor)
+
+    fig.set_facecolor(fundo)
+
+    for ax in fig.axes:
+        ax.set_facecolor(fundo)
+        ax.title.set_color(texto)
+        ax.xaxis.label.set_color(texto)
+        ax.yaxis.label.set_color(texto)
+        ax.tick_params(colors=texto)
+
+        for spine in ax.spines.values():
+            spine.set_color(borda)
+
+        for anotacao in ax.texts:
+            anotacao.set_color(texto)
+
+        for linha in ax.lines:
+            linha.set_color(adaptar_cor(linha.get_color()))
+
+        for colecao in ax.collections:
+            for obter, definir in (
+                (colecao.get_facecolors, colecao.set_facecolors),
+                (colecao.get_edgecolors, colecao.set_edgecolors),
+            ):
+                originais = obter()
+
+                if len(originais):
+                    from matplotlib.colors import to_rgba
+                    novas = [
+                        to_rgba(adaptar_cor(cor), alpha=cor[3])
+                        for cor in originais
+                    ]
+                    definir(novas)
+
+        for linha in ax.get_xgridlines() + ax.get_ygridlines():
+            linha.set_color(grade)
+
+        legenda = ax.get_legend()
+
+        if legenda is not None:
+            legenda.remove()
+            legenda = ax.legend()
+            legenda.get_frame().set_facecolor(fundo)
+            legenda.get_frame().set_edgecolor(borda)
+
+            for item in legenda.get_texts():
+                item.set_color(texto)
+
+    fig.tight_layout()
+    return fig

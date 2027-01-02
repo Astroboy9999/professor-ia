@@ -1555,3 +1555,46 @@ utilizada na validacao, sem valores ficticios.
 A Fase 3 sera dedicada a reformulacao da sala
 de aula, preservando a infraestrutura academica,
 o RAG e a arquitetura multimodelo existentes.
+
+### Fase 3 — Sala de aula
+
+Status: concluida e validada localmente em 02/01/2027.
+
+Implementacoes:
+- Modularizacao da sala de aula em pagina_sala_aula.py.
+- Controles academicos reorganizados.
+- Seletor segmentado com quatro modos de aprendizagem.
+- Identidade visual do professor nas mensagens.
+- Historico recolhivel e gerenciamento de conversas.
+- Renderizacao compartilhada de respostas e graficos.
+- Graficos adaptados aos temas Midnight Bordeaux e Bordeaux Light.
+- Bloqueio de novas perguntas durante pendencias de salvamento.
+- Ajuste da hierarquia dos titulos.
+- Ocultacao visual de blocos JSON graficos reconhecidos.
+
+Validacao:
+- 560 testes aprovados em 4,287 segundos.
+- 11 novos testes automatizados.
+- Cinco tipos de graficos testados nos dois temas.
+- Preservacao dos dados das curvas testada.
+- Controles validados visualmente nos dois temas.
+- Geracao real com Gemini aprovada.
+- Equilibrio: quantidade 20 e preco 60.
+- Excedentes: consumidor 400, produtor 400 e total 800.
+- Renderizacao LaTeX e grafico tematico aprovados.
+- Conversa e grafico recuperados apos novo login.
+- Remocao visual do JSON confirmada.
+
+Limitacoes e pendencias:
+- Graficos armazenados mantem o tema original.
+- Contraste e responsividade serao tratados na Fase 6.
+- Persistencia segura do login apos F5 prevista para a Fase 7.
+- Falhas reais de salvamento ainda nao foram simuladas.
+- Graficos novos no tema claro testados automaticamente,
+  sem nova geracao real pela IA.
+- Referencias bibliograficas nao auditadas nesta fase.
+- Filtragem visual limitada aos formatos JSON reconhecidos.
+- Validacao local, sem publicacao em producao.
+
+RAG, prompts, arquitetura multimodelo, calculos economicos
+e estrutura do Supabase preservados.

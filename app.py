@@ -1,4 +1,3 @@
-from datas import formatar_data_brasilia
 import streamlit as st
 from io import BytesIO
 from functools import partial
@@ -9,11 +8,11 @@ import matplotlib.pyplot as plt
 from autenticacao import exigir_autenticacao, exibir_logout
 from navegacao import exibir_navegacao
 from pagina_inicio import exibir_inicio
-from memoria import salvar_conversa, carregar_conversas
-from uuid import uuid4
+from pagina_sala_aula import exibir_sala_aula
 from revisao import carregar_diagnostico, montar_prompt_revisao
 from desempenho import carregar_painel
 from graficos import (
+    aplicar_tema_grafico,
     grafico_oferta_demanda,
     grafico_custos_producao,
     grafico_maximizacao_lucro,
@@ -36,14 +35,7 @@ from rag import (
 from rag_integrado import (
     recuperar_fragmentos_integrados
 )
-from conversa import (
-    iniciar_conversa,
-    adicionar_mensagem,
-    obter_historico,
-    limpar_conversa,
-    exibir_conversa
-)
-from formatacao_matematica import normalizar_latex
+from conversa import iniciar_conversa
 
 st.set_page_config(
     page_title="Professor IA",
@@ -120,6 +112,18 @@ def processar_graficos(solicitacoes):
             funcao, titulo = funcoes[tipo]
 
             fig = funcao(**parametros)
+
+            contexto_tema = st.context.theme
+            tema = (
+                contexto_tema.get("type")
+                if isinstance(contexto_tema, dict)
+                else getattr(contexto_tema, "type", None)
+            )
+
+            if tema not in ("light", "dark"):
+                tema = st.get_option("theme.base")
+
+            aplicar_tema_grafico(fig, tema)
 
             buffer = BytesIO()
 
@@ -259,248 +263,16 @@ elif pagina == "Meus materiais":
 
 # Sala de aula conversacional
 elif pagina == "Sala de aula":
-    st.title("🎓 Professor IA")
-    st.caption("Seu professor particular de Economia")
-
-    disciplina = st.selectbox(
-        "Selecione a disciplina",
-        DISCIPLINAS
+    exibir_sala_aula(
+        cliente=cliente,
+        usuario_id=usuario_id,
+        DISCIPLINAS=DISCIPLINAS,
+        listar_materiais=listar_materiais,
+        ler_material=ler_material,
+        recuperar_fragmentos=recuperar_fragmentos,
+        gerar_resposta=gerar_resposta,
+        processar_graficos=processar_graficos,
     )
-
-    arquivos = listar_materiais(disciplina)
-
-    if not arquivos:
-        st.warning(
-            "Nenhum material cadastrado nesta disciplina."
-        )
-
-    else:
-        material = st.selectbox(
-            "Material de referência",
-            arquivos,
-            format_func=lambda arquivo: arquivo.name
-        )
-
-        modo = st.radio(
-            "Modo de aprendizagem",
-            [
-                "Aula completa",
-                "Tirar dúvidas",
-                "Resolver exercícios",
-                "Revisão para prova"
-            ],
-            horizontal=True
-        )
-
-        sessao_atual = (disciplina, material.name)
-        if st.session_state.get("sessao_estudos") != sessao_atual:
-            if st.session_state.get("conversa_pendente"):
-                st.warning("Volte ao material anterior e salve a conversa pendente antes de trocar.")
-                st.stop()
-            try:
-                registros = carregar_conversas(cliente, usuario_id)
-            except Exception:
-                st.error("Não foi possível recuperar o histórico. Tente novamente.")
-                st.stop()
-            registros = [r for r in registros if (r["disciplina"], r["material"]) == sessao_atual]
-            st.session_state.conversas_material = registros
-            st.session_state.conversa_id = registros[0]["id"] if registros else str(uuid4())
-            st.session_state.mensagens = registros[0]["mensagens"] if registros else []
-            st.session_state.sessao_estudos = sessao_atual
-            st.session_state.conversa_pendente = False
-
-        def persistir_conversa():
-            try:
-                salvar_conversa(cliente, usuario_id, disciplina, material.name,
-                                st.session_state.mensagens, st.session_state.conversa_id)
-                st.session_state.conversa_pendente = False
-                return True
-            except Exception:
-                st.session_state.conversa_pendente = True
-                st.warning("Conversa mantida nesta sessão, mas não salva no banco.")
-                return False
-
-        if st.session_state.get("conversa_pendente"):
-            st.warning("Há mensagens ainda não salvas. Não feche a página.")
-            if st.button("Tentar salvar novamente"):
-                if persistir_conversa():
-                    st.rerun()
-
-        if st.button("➕ Nova conversa", disabled=st.session_state.get("conversa_pendente", False)):
-            limpar_conversa()
-            st.session_state.conversa_id = str(uuid4())
-            st.rerun()
-
-        if st.button("Consultar conversas anteriores", disabled=st.session_state.get("conversa_pendente", False)):
-            try:
-                st.session_state.conversas_material = [r for r in carregar_conversas(cliente, usuario_id)
-                    if (r["disciplina"], r["material"]) == sessao_atual]
-            except Exception:
-                st.warning("Não foi possível consultar as conversas.")
-        for registro in st.session_state.get("conversas_material", []):
-            if registro["id"] != st.session_state.conversa_id:
-                if st.button("Abrir conversa — " + formatar_data_brasilia(registro.get("atualizado_em"), incluir_hora=True), key="abrir_" + registro["id"], disabled=st.session_state.get("conversa_pendente", False)):
-                    st.session_state.conversa_id = registro["id"]
-                    st.session_state.mensagens = registro["mensagens"]
-                    st.rerun()
-
-        st.divider()
-
-        # Mensagem inicial
-        if not obter_historico():
-            with st.chat_message("assistant"):
-                st.markdown(
-                    f"""
-Olá! Sou seu professor particular de **{disciplina}**.
-
-Vamos estudar utilizando o seguinte material:
-
-📚 **{material.name}**
-
-Você pode pedir explicações, resolver exercícios,
-revisar conceitos ou aprofundar um assunto.
-
-**O que vamos aprender hoje?**
-"""
-                )
-
-        # Mostrar as mensagens anteriores
-        exibir_conversa()
-
-        # Campo de conversa
-        pergunta = st.chat_input(
-            "Digite sua pergunta ao professor..."
-        )
-
-        if pergunta and pergunta.strip():
-
-            # Recuperar o histórico anterior
-            historico = obter_historico()
-
-            with st.chat_message("user"):
-                st.markdown(pergunta)
-
-            with st.chat_message("assistant"):
-
-                try:
-                    with st.spinner(
-                        "O professor está preparando sua resposta..."
-                    ):
-
-                        contexto_original = ler_material(material)
-
-                        fragmentos = dividir_material(
-                            contexto_original,
-                            material.name
-                        )
-
-                        resultados = recuperar_fragmentos(
-                            pergunta,
-                            fragmentos
-                        )
-
-                        contexto = montar_contexto_rag(resultados)
-
-
-
-                        # Monitoramento da reducao do contexto
-                        print(f"[RAG] Contexto original: {len(contexto_original)} caracteres")
-                        print(f"[RAG] Contexto selecionado: {len(contexto)} caracteres")
-                        print(f"[RAG] Fragmentos recuperados: {len(resultados)}")
-
-                        if not contexto.strip():
-                            st.warning(
-                                "Nenhum trecho relevante foi encontrado. "
-                                "Tente reformular sua pergunta ou selecionar outro material."
-                            )
-
-                        elif len(contexto) > 100000:
-                            st.warning(
-                                "Material muito extenso para esta versão. "
-                                "Selecione um PDF menor."
-                            )
-
-                        else:
-                            instrucao = f"""
-Disciplina: {disciplina}
-Modo de aprendizagem: {modo}
-Material: {material.name}
-
-Priorize o material fornecido.
-Indique as páginas que fundamentam a resposta.
-Não invente referências.
-Explique os cálculos passo a passo.
-Apresente as fórmulas em LaTeX.
-Utilize $ para fórmulas em linha.
-Utilize $$ para fórmulas em destaque.
-Diferencie o material de conhecimentos complementares.
-Considere as mensagens anteriores.
-Evite repetir conteúdos desnecessariamente.
-
-Solicitação do aluno:
-{pergunta}
-"""
-
-
-                            solicitacoes_graficas = []
-
-                            resposta = gerar_resposta(
-                                pergunta=instrucao,
-                                contexto=contexto,
-                                historico=historico,
-                                solicitacoes_graficas=solicitacoes_graficas
-                            )
-
-                            if resposta and resposta.strip():
-                                st.markdown(
-                                    normalizar_latex(resposta)
-                                )
-
-                                graficos = processar_graficos(
-                                    solicitacoes_graficas
-                                )
-
-                                for grafico in graficos:
-                                    st.image(
-                                        grafico["imagem"],
-                                        caption=grafico["titulo"],
-                                        width="stretch"
-                                    )
-
-                                # Salvar a conversa na memória
-                                adicionar_mensagem(
-                                    "user",
-                                    pergunta
-                                )
-
-                                adicionar_mensagem(
-                                    "assistant",
-                                    resposta,
-                                    graficos=graficos
-                                )
-                                persistir_conversa()
-
-
-                            else:
-                                st.warning(
-                                    "O professor não retornou uma resposta. "
-                                    "Tente novamente."
-                                )
-
-                except Exception as erro:
-                    st.error(
-                        "Não foi possível gerar a resposta. "
-                        "Verifique a conexão e a disponibilidade da API."
-                    )
-                    print(f"[ERRO IA] {type(erro).__name__}")
-                    codigo = getattr(erro, "code", None)
-
-                    if codigo == 429:
-                        st.warning(
-                            "Limite de utilização da API atingido. "
-                            "Aguarde e tente novamente."
-                        )
-
 
 
 # Exercícios
