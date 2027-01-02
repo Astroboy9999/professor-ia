@@ -3,11 +3,12 @@ from io import BytesIO
 from functools import partial
 from ia import gerar_resposta as gerar_resposta_ia, criar_cliente
 from ia_configuracao import provedores_disponiveis
-from exercicios import exibir_exercicios
 import matplotlib.pyplot as plt
 from autenticacao import exigir_autenticacao, exibir_logout
 from navegacao import exibir_navegacao
 from pagina_inicio import exibir_inicio
+from pagina_materiais import exibir_materiais
+from pagina_exercicios import exibir_exercicios
 from pagina_sala_aula import exibir_sala_aula
 from revisao import carregar_diagnostico, montar_prompt_revisao
 from desempenho import carregar_painel
@@ -22,10 +23,7 @@ from graficos import (
 from biblioteca import (
     listar_materiais as listar_materiais_privados,
     ler_material as ler_material_privado,
-    listar_todos_materiais,
-    salvar_material,
-    excluir_material,
-    validar_pdf
+    listar_todos_materiais
 )
 from rag import (
     dividir_material,
@@ -203,62 +201,13 @@ if pagina == "Início":
 
 # Biblioteca privada
 elif pagina == "Meus materiais":
-    st.title("📚 Minha biblioteca")
-    st.caption("Seus materiais privados, disponíveis na sua conta.")
-    disciplina = st.selectbox("Disciplina", DISCIPLINAS)
-    arquivo = st.file_uploader("Envie seu material em PDF (até 20 MB)", type=["pdf"])
-
-    if arquivo is not None:
-        try:
-            dados = arquivo.getvalue()
-            leitor = validar_pdf(arquivo.name, dados)
-            texto = "\n\n".join(p.extract_text() or "" for p in leitor.pages)
-            col1, col2 = st.columns(2)
-            col1.metric("Páginas", len(leitor.pages))
-            col2.metric("Palavras extraídas", len(texto.split()))
-            if texto.strip():
-                with st.expander("Visualizar texto extraído"):
-                    st.text_area("Prévia do conteúdo", texto[:10000], height=300, disabled=True)
-            else:
-                st.warning("O PDF não possui texto extraível.")
-            if st.button("Salvar na biblioteca"):
-                try:
-                    salvar_material(cliente, usuario_id, disciplina, arquivo.name, dados)
-                    st.success("Material salvo com sucesso!")
-                except Exception:
-                    st.error("Não foi possível salvar. Verifique a conexão e se já existe um arquivo com esse nome.")
-        except Exception:
-            st.error("Não foi possível ler o PDF. Verifique o formato, tamanho e proteção por senha.")
-
-    st.divider()
-    st.subheader("Materiais cadastrados")
-    materiais = todos_materiais()
-    if not materiais:
-        st.info("Sua biblioteca ainda está vazia.")
-    for material in materiais:
-        with st.expander(f"📄 {material.name} — {material.disciplina}"):
-            st.write(f"Disciplina: {material.disciplina}")
-            if st.button("Consultar conteúdo", key=f"ler_{material.caminho}"):
-                try:
-                    texto = ler_material(material)
-                    if texto.strip():
-                        st.text_area("Conteúdo do material", texto[:20000], height=300,
-                                     key=f"texto_{material.caminho}", disabled=True)
-                    else:
-                        st.warning("Nenhum texto extraível.")
-                except Exception:
-                    st.error("Não foi possível ler o material.")
-            confirmar = st.checkbox("Confirmar exclusão do PDF", key=f"confirmar_{material.caminho}")
-            if st.button("Excluir material", key=f"excluir_{material.caminho}", disabled=not confirmar):
-                if st.session_state.get("conversa_pendente"):
-                    st.warning("Salve a conversa pendente antes de excluir materiais.")
-                else:
-                    try:
-                        excluir_material(cliente, usuario_id, material)
-                    except Exception:
-                        st.error("Não foi possível excluir o material.")
-                    else:
-                        st.rerun()
+    exibir_materiais(
+        cliente=cliente,
+        usuario_id=usuario_id,
+        disciplinas=DISCIPLINAS,
+        listar_materiais=listar_materiais,
+        ler_material=ler_material,
+    )
 
 
 # Sala de aula conversacional
