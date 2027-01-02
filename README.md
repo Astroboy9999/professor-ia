@@ -1347,3 +1347,93 @@ Commit funcional publicado: 95ae6c9.
 A v1.0 consolida a arquitetura multimodelo.
 As proximas evolucoes deverao priorizar a
 experiencia academica e a qualidade da interface.
+
+## v1.1 — Reformulacao visual e experiencia do usuario
+
+Inicio do planejamento: 01/01/2027.
+Versao de referencia: v1.0.
+Commit de referencia: 562c478.
+
+### Objetivos
+
+- Modernizar a interface academica.
+- Melhorar navegacao e usabilidade.
+- Aprimorar a apresentacao matematica.
+- Preservar a infraestrutura da v1.0.
+- Melhorar responsividade e acessibilidade.
+
+### Identidade visual aprovada
+
+Cor oficial da marca: bordo.
+
+Tema escuro: Midnight Bordeaux.
+- Fundo: #0B1120.
+- Menu lateral: #111827.
+- Superficies: #151E30.
+- Bordo institucional: #800020.
+- Destaques: #C86B85.
+- Texto: #F8FAFC.
+
+Tema claro: Bordeaux Light.
+- Fundo: #F7F5F2.
+- Menu lateral: #800020.
+- Superficies: #FFFFFF.
+- Destaques: #800020.
+- Texto: #25202A.
+
+Cores pedagogicas:
+- Verde: acertos e sucesso.
+- Vermelho: erros e falhas.
+- Amarelo: acertos parciais e atencao.
+- Azul: informacoes e orientacoes.
+
+O estudante devera poder escolher seu tema.
+As cores serao complementadas por textos e simbolos.
+
+### Roadmap
+
+- Fase 0: diagnostico e planejamento.
+- Fase 1: design system e temas.
+- Fase 2: modularizacao, navegacao e inicio.
+- Fase 3: sala de aula.
+- Fase 4: biblioteca e exercicios.
+- Fase 5: revisao e desempenho.
+- Fase 6: responsividade e acessibilidade.
+- Fase 7: validacao e publicacao.
+
+### Decisoes tecnologicas
+
+- Manter Streamlit 1.67.0 como base inicial.
+- Priorizar configuracoes e componentes nativos.
+- Evitar CSS dependente de estruturas internas.
+- Utilizar Base44 como apoio opcional a prototipacao.
+- Preservar arquitetura multimodelo, RAG e Supabase.
+- Preservar motores matematico e grafico.
+- Preservar controle de consumo de IA.
+- Desenvolver em branch independente da main.
+
+### Fase 0 — Diagnostico
+
+- Ambiente e repositorio verificados.
+- Componentes da interface mapeados.
+- Seis telas analisadas visualmente.
+- app.py possui 1104 linhas.
+- exercicios.py possui 626 linhas.
+- desempenho.py possui 287 linhas.
+- Configuracoes independentes de temas identificadas.
+- Cores semanticas configuraveis identificadas.
+- Branch desenvolvimento-v1.1 criada.
+
+### Pendencias de validacao
+
+- Alternancia individual dos temas.
+- Persistencia da preferencia visual.
+- Contraste e acessibilidade.
+- Diagnostico da tela de login.
+- Responsividade em dispositivos moveis.
+- Consistencia dos indicadores academicos.
+- Viabilidade dos prototipos no Streamlit.
+- Disponibilidade de creditos no Base44.
+
+A v1.1 nao contempla migracao de frontend,
+recalibracao do RAG ou embeddings multimodelo.
