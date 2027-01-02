@@ -1,2 +1,42 @@
 [server]
 maxUploadSize = 20
+
+[theme]
+base = "dark"
+font = "sans serif"
+baseRadius = "0.5rem"
+buttonRadius = "0.5rem"
+showWidgetBorder = true
+
+[theme.dark]
+primaryColor = "#C86B85"
+backgroundColor = "#0B1120"
+secondaryBackgroundColor = "#151E30"
+textColor = "#F8FAFC"
+borderColor = "#29364B"
+greenColor = "#34D399"
+redColor = "#F87171"
+yellowColor = "#FBBF24"
+blueColor = "#60A5FA"
+
+[theme.dark.sidebar]
+backgroundColor = "#111827"
+secondaryBackgroundColor = "#151E30"
+textColor = "#F8FAFC"
+
+[theme.light]
+primaryColor = "#800020"
+backgroundColor = "#F7F5F2"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#25202A"
+borderColor = "#E4DCE0"
+greenColor = "#15803D"
+redColor = "#B91C1C"
+yellowColor = "#A16207"
+blueColor = "#1D4ED8"
+
+[theme.light.sidebar]
+backgroundColor = "#800020"
+secondaryBackgroundColor = "#692039"
+textColor = "#FFFFFF"
+primaryColor = "#FFFFFF"
