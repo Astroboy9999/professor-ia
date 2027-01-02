@@ -1598,3 +1598,51 @@ Limitacoes e pendencias:
 
 RAG, prompts, arquitetura multimodelo, calculos economicos
 e estrutura do Supabase preservados.
+
+### Fase 4 — Biblioteca de materiais e exercicios
+
+Status: concluida e validada localmente em 02/01/2027.
+
+Implementacoes:
+- Biblioteca modularizada em pagina_materiais.py, fora do app.py.
+- Materiais agrupados por disciplina, com contagem por grupo.
+- Indicadores de materiais e de disciplinas com arquivos.
+- Envio com revisao do PDF antes de salvar (paginas e palavras).
+- Estados vazio, de carregamento, de sucesso e de erro padronizados.
+- Confirmacao de exclusao mantida e bloqueio por conversa pendente.
+- Validacoes de PDF, limite de 20 MB e isolamento por usuario preservados.
+- Exercicios reorganizados em pagina_exercicios.py em quatro etapas:
+  configuracao, resolucao, correcao e resultados.
+- Controles de disciplina, material, assunto, dificuldade, tipo e quantidade
+  com chaves proprias, preservando as escolhas entre interacoes.
+- Alternativas em formulario e respostas discursivas em area de texto.
+- Formulas normalizadas por formatacao_matematica em enunciados, gabaritos,
+  explicacoes e feedbacks.
+- Selos semanticos a partir da nota ja calculada: verde para acertos,
+  amarelo para acertos parciais e vermelho para erros.
+- Historico de listas em secao recolhivel, com abertura de listas anteriores.
+- Correcao pendente com nova tentativa de salvamento preservada.
+- exercicios.py mantem apenas o dominio: geracao, validacao e correcao.
+
+Validacao:
+- 598 testes aprovados (560 anteriores e 38 novos).
+- 16 novos testes para a biblioteca e 22 para exercicios.
+- Estados vazios, PDF invalido, falhas de leitura e de salvamento cobertos.
+- Exclusao testada com e sem confirmacao e com conversa pendente.
+- Contratos de persistencia verificados por teste
+  (salvar_exercicio, salvar_resultado e recuperar_lista).
+- Paginas validadas visualmente nos temas Midnight Bordeaux e Bordeaux Light.
+- git diff --check sem erros.
+
+Limitacoes e pendencias:
+- Validacao visual feita com dados ficticios, sem login real no Supabase.
+- Revisao inteligente e desempenho ainda dentro do app.py.
+- Responsividade em dispositivos moveis pendente.
+- Upload real de PDF nao testado automaticamente (depende do Supabase).
+- Historico limitado ao que a consulta inicial carrega.
+- Persistencia individual do tema nao comprovada.
+- Validacao local, sem publicacao em producao.
+
+RAG, embeddings, prompts, arquitetura multimodelo, calculos economicos,
+regras de geracao e correcao dos exercicios, estrutura do Supabase,
+RLS e autenticacao preservados.
