@@ -1494,3 +1494,64 @@ Status: concluida com ressalvas.
 
 A Fase 2 utilizara o design system na aplicacao
 real, preservando as regras de negocio existentes.
+
+### Fase 2 — Modularizacao, navegacao e inicio
+
+Status: implementada e validada localmente.
+
+#### Implementacoes
+
+- Modulo independente navegacao.py.
+- Modulo independente pagina_inicio.py.
+- Navegacao organizada por grupos funcionais.
+- Identificacao visual da pagina ativa.
+- Icones institucionais padronizados.
+- Reformulacao visual do login.
+- Logout reposicionado na barra lateral.
+- Nova pagina inicial com indicadores reais.
+- Consulta do desempenho persistido.
+- Atalhos funcionais para as paginas academicas.
+- Integracao dos componentes do design system.
+- Ajustes de alinhamento e hierarquia visual.
+- Preservacao dos provedores de IA existentes.
+
+#### Validacao
+
+- 8 novos testes de navegacao.
+- 11 novos testes da pagina inicial.
+- 11 testes de autenticacao preservados e adaptados.
+- Suite completa: 549 testes aprovados.
+- Tempo de execucao local: 2,702 segundos.
+- Nenhuma falha ou erro na suite final.
+- Validacao visual dos dois temas.
+- Navegacao pelas seis paginas verificada.
+- Login valido, invalido e campos vazios verificados.
+- Indicadores corretos imediatamente apos login.
+- Botao de acesso a sala de aula funcional.
+- Quatro atalhos academicos funcionais.
+
+#### Indicadores observados na validacao
+
+- 1 material cadastrado.
+- 20 questoes respondidas.
+- 70% de aproveitamento.
+- 2 disciplinas estudadas.
+
+Os indicadores correspondem aos dados da conta
+utilizada na validacao, sem valores ficticios.
+
+#### Limitacoes e pendencias
+
+- Modularizacao das demais paginas ainda pendente.
+- Responsividade em dispositivos moveis pendente.
+- Acessibilidade integral ainda nao certificada.
+- Persistencia individual do tema nao comprovada.
+- Contraste do item ativo no menu claro pendente.
+- Desempenho das consultas iniciais nao mensurado.
+- Validacao realizada localmente, nao em producao.
+- Testes de autenticacao nao constituem nova
+  auditoria de seguranca do Supabase.
+
+A Fase 3 sera dedicada a reformulacao da sala
+de aula, preservando a infraestrutura academica,
+o RAG e a arquitetura multimodelo existentes.

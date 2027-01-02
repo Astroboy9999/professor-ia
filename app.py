@@ -6,7 +6,9 @@ from ia import gerar_resposta as gerar_resposta_ia, criar_cliente
 from ia_configuracao import provedores_disponiveis
 from exercicios import exibir_exercicios
 import matplotlib.pyplot as plt
-from autenticacao import exigir_autenticacao
+from autenticacao import exigir_autenticacao, exibir_logout
+from navegacao import exibir_navegacao
+from pagina_inicio import exibir_inicio
 from memoria import salvar_conversa, carregar_conversas
 from uuid import uuid4
 from revisao import carregar_diagnostico, montar_prompt_revisao
@@ -173,69 +175,26 @@ DISCIPLINAS = [
 iniciar_conversa()
 
 # Menu lateral
-st.sidebar.title("🎓 Professor IA")
-
 opcoes_ia = provedores_disponiveis(st.secrets)
 
-if st.session_state.get("provedor_ia") not in opcoes_ia:
-    st.session_state["provedor_ia"] = "gemini"
-
-provedor_selecionado = st.sidebar.selectbox(
-    "Inteligência artificial",
-    options=list(opcoes_ia),
-    format_func=lambda nome: opcoes_ia[nome],
-    key="provedor_ia"
-)
+pagina, provedor_selecionado = exibir_navegacao(opcoes_ia)
+exibir_logout(cliente)
 
 gerar_resposta = partial(
     gerar_resposta_ia,
     provedor_nome=provedor_selecionado
 )
 
-st.sidebar.caption(
-    "A IA selecionada será utilizada nas atividades de estudo."
-)
-
-
-pagina = st.sidebar.radio(
-    "Menu de estudos",
-    [
-        "Início",
-        "Meus materiais",
-        "Sala de aula",
-        "Exercícios",
-        "Revisão inteligente",
-        "Meu desempenho"
-    ]
-)
 
 # Página inicial
 if pagina == "Início":
-    st.title("🎓 Professor IA")
-    st.caption("Seu ambiente pessoal de aprendizagem inteligente.")
-
-    st.header("Bem-vindo ao seu ambiente de estudos!")
-
-    col1, col2, col3 = st.columns(3)
-
-    materiais = todos_materiais()
-    disciplinas_ativas = {arquivo.disciplina for arquivo in materiais}
-
-    col1.metric("Disciplinas", len(disciplinas_ativas))
-    col2.metric("Materiais", len(materiais))
-    col3.metric("Exercícios respondidos", len(st.session_state.get("resultados_exercicios", [])))
-
-    st.divider()
-
-    st.subheader("O que vamos estudar hoje?")
-
-    disciplina = st.selectbox(
-        "Selecione uma disciplina",
-        DISCIPLINAS
+    exibir_inicio(
+        cliente,
+        usuario_id,
+        lambda: listar_todos_materiais(
+            cliente, usuario_id, DISCIPLINAS
+        ),
     )
-
-    if st.button("Iniciar estudos"):
-        st.success(f"Disciplina selecionada: {disciplina}")
 
 
 # Biblioteca privada

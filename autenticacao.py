@@ -1,6 +1,7 @@
 
 import streamlit as st
 from supabase import create_client
+from interface import cabecalho, secao
 
 
 def exigir_autenticacao():
@@ -13,17 +14,46 @@ def exigir_autenticacao():
     cliente = st.session_state.cliente_supabase
 
     if "usuario_id" not in st.session_state:
-        st.title("🎓 Professor IA")
-        st.caption("Seu ambiente pessoal de aprendizagem.")
+        _, centro, _ = st.columns([1, 2, 1])
 
-        with st.form("form_login"):
-            email = st.text_input("E-mail")
-            senha = st.text_input("Senha", type="password")
-            entrar = st.form_submit_button("Entrar")
+        with centro:
+            cabecalho(
+                "Professor IA",
+                "Seu ambiente acadêmico de Economia",
+                icone="school",
+            )
+
+            with st.form("form_login", border=True):
+                secao(
+                    "Acesse sua conta",
+                    "Entre para continuar seus estudos.",
+                )
+
+                email = st.text_input(
+                    "E-mail",
+                    placeholder="Seu e-mail",
+                )
+
+                senha = st.text_input(
+                    "Senha",
+                    type="password",
+                )
+
+                entrar = st.form_submit_button(
+                    "Entrar",
+                    type="primary",
+                    width="stretch",
+                )
+
+            aviso_login = st.empty()
+
+            st.caption(
+                "Ambiente pessoal de aprendizagem"
+            )
 
         if entrar:
             if not email.strip() or not senha:
-                st.warning("Preencha o e-mail e a senha.")
+                aviso_login.warning("Preencha o e-mail e a senha.")
             else:
                 try:
                     resposta = cliente.auth.sign_in_with_password({
@@ -36,11 +66,20 @@ def exigir_autenticacao():
                         st.rerun()
 
                 except Exception:
-                    st.error("Não foi possível entrar. Confira suas credenciais.")
+                    aviso_login.error("Não foi possível entrar. Confira suas credenciais.")
 
         st.stop()
 
-    if st.sidebar.button("Sair da conta"):
+    return cliente, st.session_state.usuario_id
+
+
+def exibir_logout(cliente):
+    if st.sidebar.button(
+        "Sair da conta",
+        icon=":material/logout:",
+        width="stretch",
+        key="logout_conta",
+    ):
         try:
             cliente.auth.sign_out()
         except Exception:
@@ -49,5 +88,3 @@ def exigir_autenticacao():
             st.session_state.clear()
 
         st.rerun()
-
-    return cliente, st.session_state.usuario_id

@@ -2,7 +2,7 @@
 import unittest
 from unittest.mock import MagicMock, patch
 
-from autenticacao import exigir_autenticacao
+from autenticacao import exigir_autenticacao, exibir_logout
 
 
 class InterromperExecucao(BaseException):
@@ -43,6 +43,23 @@ class TesteAutenticacao(unittest.TestCase):
         self.criar_cliente.return_value = self.cliente
 
         self.st.session_state = EstadoSessao()
+
+        self.st.columns.return_value = [
+            MagicMock(),
+            MagicMock(),
+            MagicMock(),
+        ]
+
+        self.aviso_login = MagicMock()
+        self.st.empty.return_value = self.aviso_login
+
+        for componente in ("cabecalho", "secao"):
+            substituicao = patch(
+                f"autenticacao.{componente}"
+            )
+            substituicao.start()
+            self.addCleanup(substituicao.stop)
+
 
         self.st.secrets = {
             "SUPABASE_URL": "https://teste.example.com",
@@ -131,7 +148,7 @@ class TesteAutenticacao(unittest.TestCase):
         with self.assertRaises(InterromperExecucao):
             exigir_autenticacao()
 
-        self.st.error.assert_called_once()
+        self.aviso_login.error.assert_called_once()
 
         self.assertNotIn(
             "usuario_id",
@@ -144,7 +161,7 @@ class TesteAutenticacao(unittest.TestCase):
         with self.assertRaises(InterromperExecucao):
             exigir_autenticacao()
 
-        self.st.warning.assert_called_once()
+        self.aviso_login.warning.assert_called_once()
 
         self.cliente.auth.sign_in_with_password \
             .assert_not_called()
@@ -155,7 +172,7 @@ class TesteAutenticacao(unittest.TestCase):
         with self.assertRaises(InterromperExecucao):
             exigir_autenticacao()
 
-        self.st.warning.assert_called_once()
+        self.aviso_login.warning.assert_called_once()
 
         self.cliente.auth.sign_in_with_password \
             .assert_not_called()
@@ -222,7 +239,7 @@ class TesteAutenticacao(unittest.TestCase):
         self.st.sidebar.button.return_value = True
 
         with self.assertRaises(ReiniciarAplicacao):
-            exigir_autenticacao()
+            exibir_logout(self.cliente)
 
         self.cliente.auth.sign_out.assert_called_once()
 
@@ -241,7 +258,7 @@ class TesteAutenticacao(unittest.TestCase):
         )
 
         with self.assertRaises(ReiniciarAplicacao):
-            exigir_autenticacao()
+            exibir_logout(self.cliente)
 
         self.st.warning.assert_called_once()
 
